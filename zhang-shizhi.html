@@ -38,6 +38,26 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 .preview-description{display:block;margin-bottom:18px;color:#806d52;font-size:16px}
 .preview-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 22px;border:1px solid #9c7849;border-radius:12px;background:linear-gradient(#765034,#56351f);color:#fff8e8;font-weight:900}
 @media(max-width:650px){header{min-height:80px}main{width:calc(100% - 22px);margin:16px auto 42px}.page-actions{align-items:stretch}.page-links{width:100%;justify-content:space-between}.page-actions a{flex:1;min-width:0;padding:9px 8px;font-size:13px}.mode-picker{margin:0 0 0 auto}.mode-picker button{min-height:36px;padding:7px 10px;font-size:13px}.tabs{gap:5px;padding:4px}.tabs button{min-height:50px;padding:9px 3px;font-size:14px}.panel{padding:18px 14px;border-radius:17px}.preview-art{min-height:160px}}
+.quiz{max-width:760px;margin:0 auto;color:#513923}
+.quiz-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#80633e;font-size:15px;font-weight:900}
+.progress-track{height:9px;margin:12px 0 20px;overflow:hidden;border-radius:99px;background:#eadfc8}
+.progress-track div{height:100%;width:0;border-radius:99px;background:#b68b4d;transition:width .2s}
+.question-card{padding:22px 16px;border:1px solid #e1cfaa;border-radius:17px;background:linear-gradient(145deg,#fffdf6,#f6ebd3);text-align:center}
+.question-label{color:#8b7658;font-size:14px}
+.question-prompt{margin:12px 0;font-size:clamp(30px,6vw,44px);font-weight:900;line-height:1.5;letter-spacing:.05em}
+.speak-button{min-height:38px;padding:7px 13px;border:1px solid #d3bd91;border-radius:10px;background:#fff8e9;color:#765034;font-weight:900;cursor:pointer}
+.answer-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:18px 0}
+.answer-option{min-height:58px;padding:12px;border:2px solid #dfcfad;border-radius:13px;background:#fffaf0;color:#543a25;font-family:inherit;font-size:clamp(19px,3vw,24px);font-weight:900;cursor:pointer}
+.answer-option:disabled{cursor:default;opacity:1}
+.answer-option.correct{border-color:#53835b;background:#e9f4e7;color:#285b32}
+.answer-option.wrong{border-color:#bd7770;background:#fae9e5;color:#873c35}
+.feedback{min-height:32px;margin:6px 0 12px;text-align:center;font-size:18px;font-weight:900}
+.feedback.good{color:#367443}.feedback.bad{color:#9a5148}
+.quiz-controls{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.quiz-controls button{min-height:44px;padding:10px 20px;border:1px solid #9c7849;border-radius:11px;background:linear-gradient(#765034,#56351f);color:#fff8e8;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer}
+.quiz-controls button:disabled{border-color:#c9bea8;background:#ded6c8;color:#837966;cursor:not-allowed}
+.quiz-controls .restart-button{border-color:#d3bd91;background:#fff8e9;color:#765034}
+@media(max-width:460px){.answer-options{gap:8px}.answer-option{min-height:54px;padding:9px 5px;font-size:18px}.question-card{padding:18px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -71,7 +91,25 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
   <span class="preview-cta">↗ 點選開啟遊戲</span>
  </a>
 </section>
-<section class="panel" id="zhuyin"><h3>🔤 國字注音</h3><div class="placeholder"><b>國字注音練習</b>生難字、注音與互動練習，待後續新增。</div></section>
+<section class="panel" id="zhuyin">
+ <h3>🔤 國字注音練習</h3>
+ <p class="muted">共 17 題，依序練習「看國字選注音」與「看注音選國字」。答題後會立即顯示結果。</p>
+ <div class="quiz" id="zhuyinQuiz">
+  <div class="quiz-top"><span id="quizDirection">看國字選注音</span><span id="quizCount">第 1 / 17 題</span></div>
+  <div class="progress-track"><div id="quizProgress"></div></div>
+  <div class="question-card">
+   <div class="question-label">請選出正確答案</div>
+   <div class="question-prompt" id="quizPrompt">乘「輿」</div>
+   <button type="button" class="speak-button" id="speakQuestion" aria-label="聽題目">🔊 聽題目</button>
+  </div>
+  <div class="answer-options" id="quizOptions"></div>
+  <div class="feedback" id="quizFeedback" aria-live="polite"></div>
+  <div class="quiz-controls">
+   <button type="button" id="nextQuestion" disabled>下一題 →</button>
+   <button type="button" id="restartQuiz" class="restart-button">重新練習</button>
+  </div>
+ </div>
+</section>
 <section class="panel" id="meaning"><h3>📚 語詞解釋</h3><div class="placeholder"><b>課文注釋與語詞理解</b>課文注釋、語詞理解與練習，待後續新增。</div></section>
 <section class="panel" id="shapeMeaning"><h3>🔎 形音義練習</h3><div class="placeholder"><b>形音義練習區</b>形近字、字音與字義活動，待後續新增。</div></section>
 </main>
@@ -80,6 +118,75 @@ document.querySelectorAll('.tabs button').forEach(button=>button.addEventListene
  document.querySelectorAll('.tabs button').forEach(item=>item.classList.toggle('active',item===button));
  document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
 }));
+const questions = [
+ {dir:'字音',prompt:'乘「輿」',answer:'ㄩˊ',choices:['ㄩˊ','ㄩˇ','ㄩˋ','ㄩ']},
+ {dir:'字音',prompt:'「屬」之廷尉',answer:'ㄓㄨˇ',choices:['ㄕㄨˇ','ㄓㄨˇ','ㄓㄨˋ','ㄕㄨˋ']},
+ {dir:'字音',prompt:'聞「蹕」',answer:'ㄅㄧˋ',choices:['ㄆㄧˋ','ㄅㄧˇ','ㄅㄧˋ','ㄅㄧ']},
+ {dir:'字音',prompt:'「奏」當',answer:'ㄗㄡˋ',choices:['ㄗㄡ','ㄗㄡˇ','ㄓㄡˋ','ㄗㄡˋ']},
+ {dir:'字音',prompt:'立「誅」之',answer:'ㄓㄨ',choices:['ㄓㄨ','ㄓㄨˇ','ㄓㄨˋ','ㄗㄨ']},
+ {dir:'字音',prompt:'「陛」下',answer:'ㄅㄧˋ',choices:['ㄅㄧ','ㄆㄧˋ','ㄅㄧˇ','ㄅㄧˋ']},
+ {dir:'字音',prompt:'「匿」橋下',answer:'ㄋㄧˋ',choices:['ㄋㄧˇ','ㄋㄧˋ','ㄌㄧˋ','ㄋㄧ']},
+ {dir:'字音',prompt:'「固」不敗傷',answer:'ㄍㄨˋ',choices:['ㄍㄨ','ㄎㄨˋ','ㄍㄨˇ','ㄍㄨˋ']},
+ {dir:'字音',prompt:'上「行」',answer:'ㄒㄧㄥˊ',choices:['ㄏㄤˊ','ㄒㄧㄥˋ','ㄒㄧㄥˊ','ㄒㄧㄣˊ']},
+ {dir:'字形',prompt:'乘「ㄩˊ」',answer:'輿',choices:['與','輿','譽','舉']},
+ {dir:'字形',prompt:'「ㄓㄨˇ」之廷尉',answer:'屬',choices:['囑','矚','屬','燭']},
+ {dir:'字形',prompt:'聞「ㄅㄧˋ」',answer:'蹕',choices:['壁','璧','避','蹕']},
+ {dir:'字形',prompt:'「ㄗㄡˋ」當',answer:'奏',choices:['秦','奏','湊','揍']},
+ {dir:'字形',prompt:'立「ㄓㄨ」之',answer:'誅',choices:['株','珠','誅','蛛']},
+ {dir:'字形',prompt:'「ㄅㄧˋ」下',answer:'陛',choices:['陛','避','閉','弊']},
+ {dir:'字形',prompt:'「ㄋㄧˋ」橋下',answer:'匿',choices:['溺','膩','匿','逆']},
+ {dir:'字形',prompt:'隊「ㄏㄤˊ」已過',answer:'行',choices:['形','型','行','航']}
+];
+let quizIndex=0, quizAnswered=false, quizScore=0;
+const $=id=>document.getElementById(id);
+function renderQuestion(){
+ const q=questions[quizIndex]; quizAnswered=false;
+ $('quizDirection').textContent=q.dir==='字音'?'看國字選注音':'看注音選國字';
+ $('quizCount').textContent='第 '+(quizIndex+1)+' / '+questions.length+' 題';
+ $('quizProgress').style.width=(quizIndex/questions.length*100)+'%';
+ $('quizPrompt').textContent=q.prompt;
+ $('quizFeedback').textContent=''; $('quizFeedback').className='feedback';
+ $('nextQuestion').disabled=true;
+ $('nextQuestion').textContent=quizIndex===questions.length-1?'查看結果':'下一題 →';
+ $('quizOptions').innerHTML='';
+ q.choices.forEach((choice,i)=>{
+  const b=document.createElement('button'); b.type='button'; b.className='answer-option';
+  b.textContent=String.fromCharCode(65+i)+'. '+choice;
+  b.addEventListener('click',()=>chooseAnswer(choice,b)); $('quizOptions').appendChild(b);
+ });
+}
+function chooseAnswer(choice,button){
+ if(quizAnswered)return; quizAnswered=true;
+ const q=questions[quizIndex], correct=choice===q.answer;
+ if(correct)quizScore++;
+ document.querySelectorAll('.answer-option').forEach(b=>{
+  b.disabled=true; if(b.textContent.slice(3)===q.answer)b.classList.add('correct');
+ });
+ if(!correct)button.classList.add('wrong');
+ $('quizFeedback').textContent=correct?'答對了！太棒了！':'再記一次，正確答案是：'+q.answer;
+ $('quizFeedback').className='feedback '+(correct?'good':'bad');
+ $('quizProgress').style.width=((quizIndex+1)/questions.length*100)+'%';
+ $('nextQuestion').disabled=false;
+}
+$('nextQuestion').addEventListener('click',()=>{
+ if(!quizAnswered)return;
+ if(quizIndex===questions.length-1){
+  $('quizPrompt').textContent='完成練習！';
+  $('quizDirection').textContent='本次練習結果';
+  $('quizCount').textContent='答對 '+quizScore+' / '+questions.length+' 題';
+  $('quizProgress').style.width='100%'; $('quizOptions').innerHTML='';
+  $('quizFeedback').textContent='你完成了 17 題國字注音練習！';
+  $('quizFeedback').className='feedback good'; $('nextQuestion').disabled=true;
+ }else{quizIndex++;renderQuestion();}
+});
+$('restartQuiz').addEventListener('click',()=>{quizIndex=0;quizScore=0;renderQuestion();});
+$('speakQuestion').addEventListener('click',()=>{
+ if(!('speechSynthesis' in window))return;
+ window.speechSynthesis.cancel();
+ const utterance=new SpeechSynthesisUtterance($('quizPrompt').textContent);
+ utterance.lang='zh-TW'; window.speechSynthesis.speak(utterance);
+});
+renderQuestion();
 ['challenge','apprentice'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
  ['challenge','apprentice'].forEach(other=>document.getElementById(other).setAttribute('aria-pressed',String(other===id)));
 }));

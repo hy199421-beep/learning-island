@@ -85,6 +85,10 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 .quiz-controls .restart-button{border-color:#d3bd91;background:#fff8e9;color:#765034}
 @media(max-width:460px){.answer-options{gap:8px}.answer-option{min-height:54px;padding:9px 5px;font-size:18px}.question-card{padding:18px 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.meaning-quiz{max-width:760px;margin:0 auto;color:#513923}
+.meaning-quiz .question-prompt{font-size:clamp(27px,5vw,38px)}
+.meaning-quiz .answer-option{font-size:clamp(16px,2.4vw,20px);line-height:1.5}
 </style>
 </head>
 <body>
@@ -153,7 +157,24 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
   </div>
  </div>
 </section>
-<section class="panel" id="meaning"><h3>📚 語詞解釋</h3><div class="placeholder"><b>課文注釋與語詞理解</b>課文注釋、語詞理解與練習，待後續新增。</div></section>
+<section class="panel" id="meaning">
+ <h3>📚 語詞解釋｜精選 15 題</h3>
+ <p class="muted">看詞語，選出最適合的解釋。每題作答後會立即顯示答案與提示。</p>
+ <div class="meaning-quiz" id="meaningQuiz">
+  <div class="quiz-top"><span>📖 語詞理解</span><span id="meaningCount">第 1／15 題</span></div>
+  <div class="progress-track"><div id="meaningProgress"></div></div>
+  <div class="question-card">
+   <div class="question-label">這個詞語的意思是？</div>
+   <div class="question-prompt" id="meaningPrompt">廷尉</div>
+  </div>
+  <div class="answer-options" id="meaningOptions"></div>
+  <div class="feedback" id="meaningFeedback" aria-live="polite"></div>
+  <div class="quiz-controls">
+   <button type="button" id="meaningNext" disabled>下一題 →</button>
+   <button type="button" id="meaningRestart" class="restart-button">重新練習</button>
+  </div>
+ </div>
+</section>
 <section class="panel" id="shapeMeaning"><h3>🔎 形音義練習</h3><div class="placeholder"><b>形音義練習區</b>形近字、字音與字義活動，待後續新增。</div></section>
 </main>
 <script>
@@ -262,6 +283,82 @@ $('challenge').addEventListener('click',()=>setMode('challenge'));
 $('apprentice').addEventListener('click',()=>setMode('apprentice'));
 renderQuestion();
 setMode('apprentice');
+</script>
+
+<script>
+(()=>{
+ const items=[
+  {term:'廷尉',answer:'漢代主管司法的最高官吏。',wrong:['審問','依照法律判罪','向皇上報告判決結果。']},
+  {term:'上行',answer:'皇上出巡。',wrong:['君王坐的車子','禁止人車通行的交通管制','正當那個時候。']},
+  {term:'乘輿',answer:'君王坐的車子。',wrong:['漢代主管司法的最高官吏','皇上出巡','上位者交付任務給下位者。']},
+  {term:'屬',answer:'交付。',wrong:['判決、斷罪','假使','何處、哪裡。']},
+  {term:'蹕',answer:'帝王出巡時，禁止人車通行的交通管制。',wrong:['君王坐的車子','天下執法的標準','依法斷罪。']},
+  {term:'奏當',answer:'向皇上報告判決結果。',wrong:['審問','判決、斷罪','執法偏斜不正。']},
+  {term:'當',answer:'判決、斷罪。',wrong:['幸虧、憑藉','假使','立刻殺了他。']},
+  {term:'賴',answer:'幸虧、憑藉。',wrong:['竟然、居然','何處、哪裡','天下執法的標準。']},
+  {term:'令',answer:'假使。',wrong:['依照法律判罪','交付','正當那個時候。']},
+  {term:'乃',answer:'竟然、居然。',wrong:['幸虧、憑藉','君王坐的車子','審問。']},
+  {term:'方其時',answer:'正當那個時候。',wrong:['皇上出巡','天下執法的標準','向皇上報告判決結果。']},
+  {term:'立誅之',answer:'立刻殺了他。',wrong:['依照法律判罪','判決、斷罪','禁止人車通行的交通管制。']},
+  {term:'下',answer:'指上位者交付任務給下位者。',wrong:['何處、哪裡','竟然、居然','君王坐的車子。']},
+  {term:'天下之平',answer:'天下執法的標準。',wrong:['執法偏斜不正','漢代主管司法的最高官吏','正當那個時候。']},
+  {term:'安所',answer:'何處、哪裡。',wrong:['假使','幸虧、憑藉','向皇上報告判決結果。']}
+ ];
+ let index=0,score=0,answered=false;
+ const $=id=>document.getElementById(id);
+ function render(){
+  answered=false;
+  const q=items[index];
+  $('meaningCount').textContent='第 '+(index+1)+'／'+items.length+' 題';
+  $('meaningProgress').style.width=(index/items.length*100)+'%';
+  $('meaningPrompt').textContent='「'+q.term+'」';
+  $('meaningFeedback').textContent='';
+  $('meaningFeedback').className='feedback';
+  $('meaningNext').disabled=true;
+  $('meaningNext').textContent=index===items.length-1?'查看結果':'下一題 →';
+  const choices=[q.answer,...q.wrong];
+  // 每題以固定輪替方式調整選項位置，避免答案固定在同一格
+  const shift=index%choices.length;
+  const ordered=choices.slice(shift).concat(choices.slice(0,shift));
+  $('meaningOptions').innerHTML='';
+  ordered.forEach((choice,i)=>{
+   const b=document.createElement('button');
+   b.type='button';b.className='answer-option';
+   b.textContent=String.fromCharCode(65+i)+'. '+choice;
+   b.addEventListener('click',()=>choose(choice,b));
+   $('meaningOptions').appendChild(b);
+  });
+ }
+ function choose(choice,button){
+  if(answered)return;
+  answered=true;
+  const q=items[index],correct=choice===q.answer;
+  if(correct)score++;
+  document.querySelectorAll('#meaningOptions .answer-option').forEach(b=>{
+   b.disabled=true;
+   if(b.textContent.slice(3)===q.answer)b.classList.add('correct');
+  });
+  if(!correct)button.classList.add('wrong');
+  $('meaningFeedback').textContent=correct?'答對了！理解得很好！':'再記一次，正確解釋是：'+q.answer;
+  $('meaningFeedback').className='feedback '+(correct?'good':'bad');
+  $('meaningProgress').style.width=((index+1)/items.length*100)+'%';
+  $('meaningNext').disabled=false;
+ }
+ $('meaningNext').addEventListener('click',()=>{
+  if(!answered)return;
+  if(index===items.length-1){
+   $('meaningPrompt').textContent='🎉 完成 15 題！';
+   $('meaningCount').textContent='答對 '+score+'／'+items.length+' 題';
+   $('meaningOptions').innerHTML='';
+   $('meaningFeedback').textContent='你完成了張釋之執法語詞解釋練習！';
+   $('meaningFeedback').className='feedback good';
+   $('meaningNext').disabled=true;
+   $('meaningProgress').style.width='100%';
+  }else{index++;render();}
+ });
+ $('meaningRestart').addEventListener('click',()=>{index=0;score=0;render();});
+ render();
+})();
 </script>
 </body>
 </html>

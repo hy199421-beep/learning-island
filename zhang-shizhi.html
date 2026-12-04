@@ -159,8 +159,24 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 </section>
 <section class="panel" id="meaning">
  <h3>📚 語詞解釋｜精選 15 題</h3>
- <p class="muted">看詞語，選出最適合的解釋。每題作答後會立即顯示答案與提示。</p>
- <div class="meaning-quiz" id="meaningQuiz">
+ <p class="muted">學徒模式會先看詞語和正確解釋，5 秒後翻牌作答；也可以切換挑戰模式直接練習。</p>
+ <div class="mode-picker" role="group" aria-label="解釋練習模式" style="width:max-content;margin:0 auto 16px">
+  <button type="button" id="meaningApprentice" aria-pressed="true">🎓 學徒模式</button>
+  <button type="button" id="meaningChallenge" aria-pressed="false">🏆 挑戰模式</button>
+ </div>
+ <div class="flashcard-stage" id="meaningStudy">
+  <div class="flashcard-heading">🎓 學徒閃卡｜先看詞語與解釋</div>
+  <div class="flashcard-count" id="meaningStudyCount">閃卡 1／15｜記住詞語意思</div>
+  <div class="flashcard-countdown" aria-label="倒數五秒">
+   <svg class="flashcard-hourglass" viewBox="0 0 60 84" aria-hidden="true"><path class="glass-frame" d="M9 4H51 M9 80H51 M13 6C13 24 23 29 30 42C37 55 47 60 47 78 M47 6C47 24 37 29 30 42C23 55 13 60 13 78"/><path class="sand sand-top" d="M16 10H44C43 22 36 28 30 36C24 28 17 22 16 10Z"/><path class="sand sand-bottom" d="M30 48C36 57 43 63 44 74H16C17 63 24 57 30 48Z"/><path class="sand sand-stream" d="M29 35H31V51H29Z"/></svg>
+  </div>
+  <div class="flashcard-face" id="meaningStudyFace">
+   <div class="flashcard-front" id="meaningStudyTerm">廷尉</div>
+   <div class="flashcard-answer" id="meaningStudyAnswer">漢代主管司法的最高官吏。</div>
+   <div class="flashcard-note">先讀一讀，5 秒後翻牌選答案！</div>
+  </div>
+ </div>
+ <div class="meaning-quiz" id="meaningQuiz" hidden>
   <div class="quiz-top"><span>📖 語詞理解</span><span id="meaningCount">第 1／15 題</span></div>
   <div class="progress-track"><div id="meaningProgress"></div></div>
   <div class="question-card">
@@ -288,25 +304,41 @@ setMode('apprentice');
 <script>
 (()=>{
  const items=[
-  {term:'廷尉',answer:'漢代主管司法的最高官吏。',wrong:['漢代地方主管司法的官吏。','漢代主管禮儀事務的官吏。','漢代負責管理軍隊的官吏。']},
-  {term:'上行',answer:'皇上出巡。',wrong:['皇上返回宮中。','皇上發布命令。','皇上接受臣子朝見。']},
-  {term:'乘輿',answer:'君王坐的車子。',wrong:['皇帝出巡時的儀仗隊伍。','皇帝居住的宮殿。','皇帝使用的印信。']},
-  {term:'屬',answer:'交付。',wrong:['連接在一起。','依附、跟隨。','歸屬於某人。']},
-  {term:'蹕',answer:'帝王出巡時，禁止人車通行的交通管制。',wrong:['帝王出巡時，沿路清除障礙。','帝王出巡時，隨行保護的衛兵。','帝王出巡時，前方引導的隊伍。']},
-  {term:'奏當',answer:'向皇上報告判決結果。',wrong:['向皇上報告案件發生的經過。','向皇上請示是否要進行審問。','向皇上提出修改法律的建議。']},
-  {term:'當',answer:'判決、斷罪。',wrong:['審問犯人、查明案情。','判定證據是否可信。','執行已經決定的刑罰。']},
-  {term:'賴',answer:'幸虧、憑藉。',wrong:['依照、按照。','因為、由於。','依靠、仰仗。']},
-  {term:'令',answer:'假使。',wrong:['命令、指示。','讓、使得。','法令、規定。']},
-  {term:'乃',answer:'竟然、居然。',wrong:['於是、因此。','才、這才。','就是、正是。']},
-  {term:'方其時',answer:'正當那個時候。',wrong:['在那件事情發生以前。','等到那件事情結束以後。','從那個時候開始。']},
-  {term:'立誅之',answer:'立刻殺了他。',wrong:['立即逮捕他。','當場審問他。','依法判處他的罪刑。']},
-  {term:'下',answer:'指上位者交付任務給下位者。',wrong:['上位者向下位者詢問。','上位者命令下位者退下。','上位者將犯人交給下級審理。']},
-  {term:'天下之平',answer:'天下執法的標準。',wrong:['讓天下百姓安定的政策。','天下百姓共同遵守的禮俗。','治理國家、維持秩序的方法。']},
-  {term:'安所',answer:'何處、哪裡。',wrong:['何時、什麼時候。','為什麼、什麼原因。','怎麼可能、如何能夠。']}
+  {term:'廷尉',answer:'漢代主管司法的最高官吏。',wrong:['漢代負責管理軍隊的官吏。','漢代負責收稅的官吏。','漢代負責教書的官吏。']},
+  {term:'上行',answer:'皇上出巡。',wrong:['皇上回到皇宮。','皇上召見大臣。','皇上下令辦事。']},
+  {term:'乘輿',answer:'君王坐的車子。',wrong:['君王住的宮殿。','君王穿的衣服。','君王使用的印章。']},
+  {term:'屬',answer:'交付、交給。',wrong:['拿走、取走。','拒絕、不接受。','藏起來、不讓人看見。']},
+  {term:'蹕',answer:'皇帝出巡時，禁止人車通行。',wrong:['皇帝出巡時，大家一起歡迎。','皇帝出巡時，前面有人帶路。','皇帝出巡時，安排人保護。']},
+  {term:'奏當',answer:'向皇上報告判決結果。',wrong:['向皇上報告出巡的消息。','向皇上請求增加官員。','向皇上介紹新的法律。']},
+  {term:'當',answer:'判決、判定罪行。',wrong:['詢問事情的經過。','尋找事情的證據。','逮捕犯人。']},
+  {term:'賴',answer:'幸虧、多虧。',wrong:['故意、特別。','立刻、馬上。','一起、共同。']},
+  {term:'令',answer:'假使、如果。',wrong:['命令、要求。','讓別人去做。','法律、規定。']},
+  {term:'乃',answer:'竟然、居然。',wrong:['因此、所以。','以前、從前。','後來、最後。']},
+  {term:'方其時',answer:'正當那個時候。',wrong:['事情還沒發生以前。','事情已經結束以後。','過了很久以後。']},
+  {term:'立誅之',answer:'立刻處死他。',wrong:['立刻逮捕他。','立刻審問他。','立刻放了他。']},
+  {term:'下',answer:'上位者把事情交給下位者辦。',wrong:['上位者向下位者請教。','上位者請下位者離開。','上位者和下位者一起商量。']},
+  {term:'天下之平',answer:'天下共同遵守的公平執法標準。',wrong:['讓百姓吃飽的生活方法。','讓國家變得富有的辦法。','大家一起遵守的節日習俗。']},
+  {term:'安所',answer:'哪裡、什麼地方。',wrong:['什麼時候、何時。','為什麼、什麼原因。','怎麼做、用什麼方法。']}
  ];
- let index=0,score=0,answered=false;
+ let index=0,score=0,answered=false,meaningMode='apprentice',meaningTimer=null,meaningToken=0;
  const $=id=>document.getElementById(id);
- function render(){
+ function stopMeaningTimer(){meaningToken++;clearTimeout(meaningTimer);}
+ function showMeaningStudy(){
+  stopMeaningTimer();
+  const token=meaningToken,q=items[index];
+  $('meaningStudyCount').textContent='閃卡 '+(index+1)+'／'+items.length+'｜記住詞語意思';
+  $('meaningStudyTerm').textContent='「'+q.term+'」';
+  $('meaningStudyAnswer').textContent=q.answer;
+  $('meaningStudy').hidden=false;$('meaningQuiz').hidden=true;
+  $('meaningStudyFace').classList.remove('flashcard-flip-in');void $('meaningStudyFace').offsetWidth;$('meaningStudyFace').classList.add('flashcard-flip-in');
+  meaningTimer=setTimeout(()=>{
+   if(token!==meaningToken||meaningMode!=='apprentice')return;
+   renderQuestion();
+   $('meaningStudy').hidden=true;$('meaningQuiz').hidden=false;
+   $('meaningQuiz').classList.remove('flashcard-reveal');void $('meaningQuiz').offsetWidth;$('meaningQuiz').classList.add('flashcard-reveal');
+  },5000);
+ }
+ function renderQuestion(){
   answered=false;
   const q=items[index];
   $('meaningCount').textContent='第 '+(index+1)+'／'+items.length+' 題';
@@ -317,13 +349,11 @@ setMode('apprentice');
   $('meaningNext').disabled=true;
   $('meaningNext').textContent=index===items.length-1?'查看結果':'下一題 →';
   const choices=[q.answer,...q.wrong];
-  // 每題以固定輪替方式調整選項位置，避免答案固定在同一格
   const shift=index%choices.length;
   const ordered=choices.slice(shift).concat(choices.slice(0,shift));
   $('meaningOptions').innerHTML='';
   ordered.forEach((choice,i)=>{
-   const b=document.createElement('button');
-   b.type='button';b.className='answer-option';
+   const b=document.createElement('button');b.type='button';b.className='answer-option';
    b.textContent=String.fromCharCode(65+i)+'. '+choice;
    b.addEventListener('click',()=>choose(choice,b));
    $('meaningOptions').appendChild(b);
@@ -335,8 +365,7 @@ setMode('apprentice');
   const q=items[index],correct=choice===q.answer;
   if(correct)score++;
   document.querySelectorAll('#meaningOptions .answer-option').forEach(b=>{
-   b.disabled=true;
-   if(b.textContent.slice(3)===q.answer)b.classList.add('correct');
+   b.disabled=true;if(b.textContent.slice(3)===q.answer)b.classList.add('correct');
   });
   if(!correct)button.classList.add('wrong');
   $('meaningFeedback').textContent=correct?'答對了！理解得很好！':'再記一次，正確解釋是：'+q.answer;
@@ -344,6 +373,16 @@ setMode('apprentice');
   $('meaningProgress').style.width=((index+1)/items.length*100)+'%';
   $('meaningNext').disabled=false;
  }
+ function setMeaningMode(mode){
+  meaningMode=mode;stopMeaningTimer();
+  $('meaningApprentice').setAttribute('aria-pressed',String(mode==='apprentice'));
+  $('meaningChallenge').setAttribute('aria-pressed',String(mode==='challenge'));
+  index=0;score=0;
+  if(mode==='apprentice')showMeaningStudy();
+  else{$('meaningStudy').hidden=true;$('meaningQuiz').hidden=false;renderQuestion();}
+ }
+ $('meaningApprentice').addEventListener('click',()=>setMeaningMode('apprentice'));
+ $('meaningChallenge').addEventListener('click',()=>setMeaningMode('challenge'));
  $('meaningNext').addEventListener('click',()=>{
   if(!answered)return;
   if(index===items.length-1){
@@ -352,12 +391,11 @@ setMode('apprentice');
    $('meaningOptions').innerHTML='';
    $('meaningFeedback').textContent='你完成了張釋之執法語詞解釋練習！';
    $('meaningFeedback').className='feedback good';
-   $('meaningNext').disabled=true;
-   $('meaningProgress').style.width='100%';
-  }else{index++;render();}
+   $('meaningNext').disabled=true;$('meaningProgress').style.width='100%';
+  }else{index++;if(meaningMode==='apprentice')showMeaningStudy();else renderQuestion();}
  });
- $('meaningRestart').addEventListener('click',()=>{index=0;score=0;render();});
- render();
+ $('meaningRestart').addEventListener('click',()=>{index=0;score=0;if(meaningMode==='apprentice')showMeaningStudy();else renderQuestion();});
+ setMeaningMode('apprentice');
 })();
 </script>
 </body>

@@ -251,22 +251,7 @@ function setMode(mode){
  if(apprentice){studyIndex=0;quizIndex=0;quizScore=0;renderStudy();}
  else{quizIndex=0;quizScore=0;renderQuestion();}
 }
-$('prevStudy').addEventListener('click',()=>{if(studyIndex>0){studyIndex--;renderStudy();}});
-$('nextStudy').addEventListener('click',()=>{
- if(studyIndex<questions.length-1){studyIndex++;renderStudy();}
- else{
-  quizIndex=0;quizScore=0;renderQuestion();
-  $('studyArea').hidden=true;$('zhuyinQuiz').hidden=false;
-  $('modeDescription').textContent='先修完成！現在開始 17 題練習。';
- }
-});
-$('speakStudy').addEventListener('click',()=>{
- if(!('speechSynthesis' in window))return;
- window.speechSynthesis.cancel();
- const q=questions[studyIndex];
- const utterance=new SpeechSynthesisUtterance(q.dir==='字音'?q.prompt+'，'+q.answer:q.answer);
- utterance.lang='zh-TW';window.speechSynthesis.speak(utterance);
-});
+// 舊版手動翻頁按鈕已移除；學徒模式由 5 秒倒數自動進入作答。 
 $('challenge').addEventListener('click',()=>setMode('challenge'));
 $('apprentice').addEventListener('click',()=>setMode('apprentice'));
 renderQuestion();

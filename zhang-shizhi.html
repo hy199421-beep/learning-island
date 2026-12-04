@@ -38,7 +38,27 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 .preview-description{display:block;margin-bottom:18px;color:#806d52;font-size:16px}
 .preview-cta{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 22px;border:1px solid #9c7849;border-radius:12px;background:linear-gradient(#765034,#56351f);color:#fff8e8;font-weight:900}
 @media(max-width:650px){header{min-height:80px}main{width:calc(100% - 22px);margin:16px auto 42px}.page-actions{align-items:stretch}.page-links{width:100%;justify-content:space-between}.page-actions a{flex:1;min-width:0;padding:9px 8px;font-size:13px}.mode-picker{margin:0 0 0 auto}.mode-picker button{min-height:36px;padding:7px 10px;font-size:13px}.tabs{gap:5px;padding:4px}.tabs button{min-height:50px;padding:9px 3px;font-size:14px}.panel{padding:18px 14px;border-radius:17px}.preview-art{min-height:160px}}
-.study-area{max-width:760px;margin:0 auto;color:#513923}
+.flashcard-stage{max-width:760px;margin:18px auto 22px;padding:clamp(18px,3vw,28px);border:2px solid #d8c18d;border-radius:22px;background:linear-gradient(145deg,#fffaf0,#f4e8cb);box-shadow:0 6px 0 #e2d3ae;color:#513923}
+.flashcard-stage[hidden],.quiz[hidden]{display:none!important}
+.flashcard-heading{text-align:center;font-size:20px;font-weight:900;color:#76502e;margin:0 0 8px}
+.flashcard-count{text-align:center;color:#8a795d;font-weight:800;margin-bottom:12px}
+.flashcard-face{position:relative;min-height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;border:2px solid #e0cfaa;border-radius:18px;background:#fffdf6;text-align:center;perspective:1000px;transform-style:preserve-3d}
+.flashcard-face.flashcard-flip-in{animation:flashcardFlipIn .65s cubic-bezier(.2,.75,.25,1) both}
+.flashcard-countdown{display:flex;align-items:center;justify-content:center;width:66px;height:82px;margin:0 auto 10px}
+.flashcard-hourglass{width:58px;height:78px;overflow:visible}
+.flashcard-hourglass .sand-top{transform-box:fill-box;transform-origin:50% 0%;animation:sandDrain 5s linear forwards}
+.flashcard-hourglass .sand-bottom{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(.08);animation:sandCollect 5s linear forwards}
+.flashcard-hourglass .sand-stream{animation:sandStream 5s linear forwards}
+.flashcard-hourglass .glass-frame{fill:none;stroke:#987343;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.flashcard-hourglass .sand{fill:#d6ad62}
+@keyframes sandDrain{from{transform:scaleY(1)}to{transform:scaleY(0)}}
+@keyframes sandCollect{from{transform:scaleY(.08)}to{transform:scaleY(1)}}
+@keyframes sandStream{0%,92%{opacity:1}100%{opacity:0}}
+@keyframes flashcardFlipIn{0%{opacity:0;transform:rotateY(-88deg) scale(.92)}70%{opacity:1;transform:rotateY(10deg) scale(1.02)}100%{opacity:1;transform:rotateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.flashcard-face.flashcard-flip-in,.flashcard-hourglass .sand-top,.flashcard-hourglass .sand-bottom,.flashcard-hourglass .sand-stream{animation:none!important}}
+.flashcard-front{font-size:clamp(20px,3vw,27px);font-weight:900;line-height:1.7;color:#4f4438}
+.flashcard-answer{font-size:clamp(22px,3.4vw,31px);font-weight:900;line-height:1.6;color:#38734a}
+.flashcard-note{font-size:16px;line-height:1.7;color:#806c50}
 .study-card{padding:26px 16px;border:1px solid #e1cfaa;border-radius:17px;background:linear-gradient(145deg,#fffdf6,#f6ebd3);text-align:center}
 .study-prompt{margin:12px 0;font-size:clamp(28px,5.5vw,42px);font-weight:900;line-height:1.5}
 .study-answer{margin:8px 0 18px;color:#8a5c27;font-size:clamp(30px,6vw,44px);font-weight:900}
@@ -99,20 +119,17 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 <section class="panel" id="zhuyin">
  <h3>🔤 國字注音練習</h3>
  <p class="muted" id="modeDescription">學徒模式：先看過每個生字的正確讀音與字形，再開始 17 題練習。</p>
- <div class="study-area" id="studyArea">
-  <div class="quiz-top"><span id="studyDirection">字音先修</span><span id="studyCount">複習 1 / 17</span></div>
-  <div class="progress-track"><div id="studyProgress"></div></div>
-  <div class="study-card">
-   <div class="question-label">先認識正確答案</div>
-   <div class="study-prompt" id="studyPrompt">乘「輿」</div>
-   <div class="study-answer" id="studyAnswer">ㄩˊ</div>
-   <button type="button" class="speak-button" id="speakStudy">🔊 聽讀音</button>
+ <div class="flashcard-stage" id="studyArea">
+  <div class="flashcard-heading">🎓 學徒閃卡｜先看答案，5 秒後翻牌作答</div>
+  <div class="flashcard-count" id="studyCount">閃卡 1／17｜記住正確讀音</div>
+  <div class="flashcard-countdown" id="studyCountdown" aria-label="倒數五秒">
+   <svg class="flashcard-hourglass" viewBox="0 0 60 84" aria-hidden="true"><path class="glass-frame" d="M9 4H51 M9 80H51 M13 6C13 24 23 29 30 42C37 55 47 60 47 78 M47 6C47 24 37 29 30 42C23 55 13 60 13 78"/><path class="sand sand-top" d="M16 10H44C43 22 36 28 30 36C24 28 17 22 16 10Z"/><path class="sand sand-bottom" d="M30 48C36 57 43 63 44 74H16C17 63 24 57 30 48Z"/><path class="sand sand-stream" d="M29 35H31V51H29Z"/></svg>
   </div>
-  <div class="quiz-controls study-controls">
-   <button type="button" id="prevStudy" class="restart-button" disabled>← 上一個</button>
-   <button type="button" id="nextStudy">下一個 →</button>
+  <div class="flashcard-face" id="studyFace">
+   <div class="flashcard-front" id="studyPrompt">乘「輿」</div>
+   <div class="flashcard-answer" id="studyAnswer">正確注音：ㄩˊ</div>
+   <div class="flashcard-note">請先記住答案，5 秒後翻牌挑戰！</div>
   </div>
-  <p class="muted study-tip">看清楚字形與讀音，熟悉後再進入測驗。</p>
  </div>
  <div class="quiz" id="zhuyinQuiz" hidden>
   <div class="quiz-top"><span id="quizDirection">看國字選注音</span><span id="quizCount">第 1 / 17 題</span></div>
@@ -157,7 +174,7 @@ const questions = [
  {dir:'字形',prompt:'「ㄋㄧˋ」橋下',answer:'匿',choices:['溺','膩','匿','逆']},
  {dir:'字形',prompt:'隊「ㄏㄤˊ」已過',answer:'行',choices:['形','型','行','航']}
 ];
-let quizIndex=0, quizAnswered=false, quizScore=0, studyIndex=0, currentMode='apprentice';
+let quizIndex=0, quizAnswered=false, quizScore=0, studyIndex=0, currentMode='apprentice', studyTimer=null, studyToken=0;
 const $=id=>document.getElementById(id);
 function renderQuestion(){
  const q=questions[quizIndex]; quizAnswered=false;
@@ -197,33 +214,41 @@ $('nextQuestion').addEventListener('click',()=>{
   $('quizProgress').style.width='100%'; $('quizOptions').innerHTML='';
   $('quizFeedback').textContent='你完成了 17 題國字注音練習！';
   $('quizFeedback').className='feedback good'; $('nextQuestion').disabled=true;
- }else{quizIndex++;renderQuestion();}
+ }else{quizIndex++;if(currentMode==='apprentice'){studyIndex=quizIndex;renderStudy();}else renderQuestion();}
 });
-$('restartQuiz').addEventListener('click',()=>{quizIndex=0;quizScore=0;renderQuestion();});
+$('restartQuiz').addEventListener('click',()=>{quizIndex=0;quizScore=0;if(currentMode==='apprentice'){studyIndex=0;renderStudy();}else renderQuestion();});
 $('speakQuestion').addEventListener('click',()=>{
  if(!('speechSynthesis' in window))return;
  window.speechSynthesis.cancel();
  const utterance=new SpeechSynthesisUtterance($('quizPrompt').textContent);
  utterance.lang='zh-TW'; window.speechSynthesis.speak(utterance);
 });
+function stopStudyTimer(){studyToken++;clearTimeout(studyTimer);}
 function renderStudy(){
+ stopStudyTimer();
+ const token=studyToken;
  const q=questions[studyIndex];
- $('studyDirection').textContent=q.dir==='字音'?'字音先修｜看國字認讀音':'字形先修｜看注音認國字';
- $('studyCount').textContent='複習 '+(studyIndex+1)+' / '+questions.length;
- $('studyProgress').style.width=((studyIndex+1)/questions.length*100)+'%';
+ $('studyCount').textContent='閃卡 '+(studyIndex+1)+'／'+questions.length+'｜記住正確答案';
  $('studyPrompt').textContent=q.prompt;
- $('studyAnswer').textContent=q.answer;
- $('prevStudy').disabled=studyIndex===0;
- $('nextStudy').textContent=studyIndex===questions.length-1?'開始 17 題練習 →':'下一個 →';
+ $('studyAnswer').textContent=(q.dir==='字音'?'正確注音：':'正確國字：')+q.answer;
+ $('studyFace').classList.remove('flashcard-flip-in');void $('studyFace').offsetWidth;$('studyFace').classList.add('flashcard-flip-in');
+ $('studyArea').hidden=false;$('zhuyinQuiz').hidden=true;
+ studyTimer=setTimeout(()=>{
+  if(token!==studyToken||currentMode!=='apprentice')return;
+  quizIndex=studyIndex;quizScore=studyIndex===0?0:quizScore;
+  renderQuestion();
+  $('studyArea').hidden=true;$('zhuyinQuiz').hidden=false;
+  $('zhuyinQuiz').classList.remove('flashcard-reveal');void $('zhuyinQuiz').offsetWidth;$('zhuyinQuiz').classList.add('flashcard-reveal');
+ },5000);
 }
 function setMode(mode){
- currentMode=mode;
+ currentMode=mode;stopStudyTimer();
  ['challenge','apprentice'].forEach(id=>$(id).setAttribute('aria-pressed',String(id===mode)));
  const apprentice=mode==='apprentice';
  $('studyArea').hidden=!apprentice;
  $('zhuyinQuiz').hidden=apprentice;
  $('modeDescription').textContent=apprentice?'學徒模式：先看過每個生字的正確讀音與字形，再開始 17 題練習。':'挑戰模式：直接開始 17 題測驗。';
- if(apprentice){studyIndex=0;renderStudy();}
+ if(apprentice){studyIndex=0;quizIndex=0;quizScore=0;renderStudy();}
  else{quizIndex=0;quizScore=0;renderQuestion();}
 }
 $('prevStudy').addEventListener('click',()=>{if(studyIndex>0){studyIndex--;renderStudy();}});

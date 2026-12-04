@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f3e8d4">
+<title>張釋之執法｜課文學習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:repeating-linear-gradient(90deg,rgba(164,127,73,.045) 0,rgba(164,127,73,.045) 1px,transparent 1px,transparent 22px),linear-gradient(135deg,#f7efd9,#efe1c1);color:#38271d;font-family:"Noto Serif TC","Microsoft JhengHei",serif}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,42px);background:linear-gradient(110deg,#583622,#321d14);color:#fff0cf;border-bottom:4px solid #c9a65e;box-shadow:0 5px 14px #4b2b1d33}header h1{margin:0;font-size:clamp(24px,3vw,32px);letter-spacing:.12em}header p{margin:6px 0 0;color:#f5dfb3;font-size:14px}
+main{width:min(1000px,calc(100% - 36px));margin:24px auto 64px}.page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.page-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:13px;text-decoration:none;font-size:15px;font-weight:800;border:1px solid #d5c092;background:#fffaf0;color:#765034}.page-actions .home{background:linear-gradient(135deg,#64894d,#3d6843);color:#fff8e8;border-color:#d4c18a}
+h2{text-align:center;margin:10px 0 18px;font-size:clamp(27px,4vw,36px)}h2:after{content:"";display:block;width:76px;height:3px;margin:12px auto 0;border-radius:5px;background:#c7a66a}
+.mode-picker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:780px;margin:0 auto 18px;padding:16px;border:1px solid #dfcfaa;border-radius:18px;background:rgba(255,251,240,.96);box-shadow:0 3px 0 #e6d9bc}.mode-picker strong,.mode-picker p{grid-column:1/-1;text-align:center;margin:0}.mode-picker strong{font-size:17px}.mode-picker p{font-size:13px;color:#806d52}.mode-picker button{min-height:68px;padding:12px;border:1px solid #d4c095;border-radius:13px;background:#fffdf7;color:#634a31;font-weight:900;font-size:16px;cursor:pointer}.mode-picker button[aria-pressed=true]{border:2px solid #b78d4e;background:linear-gradient(#fff2d4,#f2dfb5)}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:900px;margin:0 auto 16px;padding:6px;border:1px solid #dfcfaa;border-radius:17px;background:#eee3ca}.tabs button{min-width:0;min-height:56px;padding:12px 8px;border:1px solid #c7ad7a;border-radius:13px;background:#fdf7e9;color:#553923;font-weight:800;font-size:16px;cursor:pointer}.tabs button.active{background:linear-gradient(#69452e,#432819);color:#fff1d1}
+.panel{display:none;padding:clamp(24px,4vw,40px);border:2px solid #d5c092;border-radius:26px;background:rgba(255,251,240,.96);box-shadow:0 7px 0 #d7c59c,0 12px 26px #53351c18;line-height:2}.panel.active{display:block}.placeholder{padding:22px;border:1px dashed #c8ad78;border-radius:18px;background:linear-gradient(110deg,#fff8e7,#f4e8c9);text-align:center;color:#765b3c}.placeholder b{display:block;font-size:20px;margin-bottom:8px}.progress{height:12px;margin:14px 0 6px;border-radius:20px;background:#e2d5b9;overflow:hidden}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,#e6bd62,#79a66d)}@media(max-width:650px){header{align-items:flex-start;flex-direction:column}.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.mode-picker{padding:12px}.panel{padding:20px 15px}}
+</style>
+</head>
+<body>
+<header><div><h1>國文書坊｜張釋之執法</h1><p>課程模板已建立，教學內容待規劃</p></div></header>
+<main>
+<nav class="page-actions" aria-label="頁面導覽"><a class="home" href="./index.html">🏝️ 返回學習島</a><a href="./index.html" onclick="sessionStorage.setItem('openVillageAfterReturn','cn')">📖 返回國文村</a></nav>
+<h2 id="lessonTitle">張釋之執法</h2>
+<section class="mode-picker"><strong>選擇學習模式</strong><button type="button" id="challenge" aria-pressed="true">🏆 挑戰模式<small>依照課程內容進行練習</small></button><button type="button" id="apprentice" aria-pressed="false">🎓 學徒模式<small>先學習，再進行練習</small></button><p>目前先建立版型，題目與教材將於後續規劃。</p></section>
+<nav class="tabs" aria-label="課文學習區塊"><button class="active" data-tab="text">📖 課文</button><button data-tab="zhuyin">🔤 國字注音</button><button data-tab="meaning">📚 解釋</button><button data-tab="shapeMeaning">🔎 形音義練習</button></nav>
+<section class="panel active" id="text"><div class="placeholder"><b>📖 課文學習區</b>張釋之執法的課文、段落導讀與閱讀活動，待後續新增。</div></section>
+<section class="panel" id="zhuyin"><div class="placeholder"><b>🔤 國字注音區</b>生難字、注音與互動練習，待後續新增。</div></section>
+<section class="panel" id="meaning"><div class="placeholder"><b>📚 語詞解釋區</b>課文注釋、語詞理解與練習，待後續新增。</div></section>
+<section class="panel" id="shapeMeaning"><div class="placeholder"><b>🔎 形音義練習區</b>形近字、字音與字義活動，待後續新增。</div></section>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(item=>item.classList.toggle('active',item===button));
+ document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
+}));
+['challenge','apprentice'].forEach(id=>document.getElementById(id).addEventListener('click',()=>{
+ ['challenge','apprentice'].forEach(other=>document.getElementById(other).setAttribute('aria-pressed',String(other===id)));
+}));
+</script>
+</body></html>

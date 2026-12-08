@@ -99,7 +99,7 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
   <a class="back-island" href="./index.html">🏝 返回學習島</a>
   <a class="back" href="./index.html" onclick="sessionStorage.setItem('openVillageAfterReturn','cn')">📖 返回國文村</a>
  </div>
- <div class="mode-picker" role="group" aria-label="切換學習方式">
+ <div class="mode-picker" id="zhuyinModePicker" role="group" aria-label="國字注音學習方式">
   <button type="button" id="apprentice" aria-pressed="true" title="先學習，再進行練習">🎓 學徒模式</button>
   <button type="button" id="challenge" aria-pressed="false" title="直接開始挑戰">🏆 挑戰模式</button>
  </div>
@@ -197,7 +197,10 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('.tabs button').forEach(item=>item.classList.toggle('active',item===button));
  document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
+ // 頁面上方的模式切換只屬於「國字注音」；解釋區使用自己的模式按鈕。
+ document.getElementById('zhuyinModePicker').hidden=button.dataset.tab!=='zhuyin';
 }));
+document.getElementById('zhuyinModePicker').hidden=document.querySelector('.tabs button.active')?.dataset.tab!=='zhuyin';
 const questions = [
  {dir:'字音',prompt:'乘「輿」',answer:'ㄩˊ',choices:['ㄩˊ','ㄩˇ','ㄩˋ','ㄩ']},
  {dir:'字音',prompt:'「屬」之廷尉',answer:'ㄓㄨˇ',choices:['ㄕㄨˇ','ㄓㄨˇ','ㄓㄨˋ','ㄕㄨˋ']},

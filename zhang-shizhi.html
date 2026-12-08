@@ -160,10 +160,6 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 <section class="panel" id="meaning">
  <h3>📚 語詞解釋｜精選 15 題</h3>
  <p class="muted">學徒模式會先看詞語和正確解釋，5 秒後翻牌作答；也可以切換挑戰模式直接練習。</p>
- <div class="mode-picker" role="group" aria-label="解釋練習模式" style="width:max-content;margin:0 auto 16px">
-  <button type="button" id="meaningApprentice" aria-pressed="true">🎓 學徒模式</button>
-  <button type="button" id="meaningChallenge" aria-pressed="false">🏆 挑戰模式</button>
- </div>
  <div class="flashcard-stage" id="meaningStudy">
   <div class="flashcard-heading">🎓 學徒閃卡｜先看詞語與解釋</div>
   <div class="flashcard-count" id="meaningStudyCount">閃卡 1／15｜記住詞語意思</div>
@@ -197,10 +193,10 @@ h2#lessonTitle:after{content:"";display:block;width:76px;height:3px;margin:12px 
 document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{
  document.querySelectorAll('.tabs button').forEach(item=>item.classList.toggle('active',item===button));
  document.querySelectorAll('.panel').forEach(panel=>panel.classList.toggle('active',panel.id===button.dataset.tab));
- // 頁面上方的模式切換只屬於「國字注音」；解釋區使用自己的模式按鈕。
- document.getElementById('zhuyinModePicker').hidden=button.dataset.tab!=='zhuyin';
+ // 國字注音與解釋共用同一組上方模式按鈕。
+ document.getElementById('zhuyinModePicker').hidden=!['zhuyin','meaning'].includes(button.dataset.tab);
 }));
-document.getElementById('zhuyinModePicker').hidden=document.querySelector('.tabs button.active')?.dataset.tab!=='zhuyin';
+document.getElementById('zhuyinModePicker').hidden=!['zhuyin','meaning'].includes(document.querySelector('.tabs button.active')?.dataset.tab);
 const questions = [
  {dir:'字音',prompt:'乘「輿」',answer:'ㄩˊ',choices:['ㄩˊ','ㄩˇ','ㄩˋ','ㄩ']},
  {dir:'字音',prompt:'「屬」之廷尉',answer:'ㄓㄨˇ',choices:['ㄕㄨˇ','ㄓㄨˇ','ㄓㄨˋ','ㄕㄨˋ']},
@@ -298,8 +294,8 @@ function setMode(mode){
  else{quizIndex=0;quizScore=0;renderQuestion();}
 }
 // 舊版手動翻頁按鈕已移除；學徒模式由 5 秒倒數自動進入作答。 
-$('challenge').addEventListener('click',()=>setMode('challenge'));
-$('apprentice').addEventListener('click',()=>setMode('apprentice'));
+$('challenge').addEventListener('click',()=>{setMode('challenge');window.setMeaningMode?.('challenge');});
+$('apprentice').addEventListener('click',()=>{setMode('apprentice');window.setMeaningMode?.('apprentice');});
 renderQuestion();
 setMode('apprentice');
 </script>
@@ -378,14 +374,10 @@ setMode('apprentice');
  }
  function setMeaningMode(mode){
   meaningMode=mode;stopMeaningTimer();
-  $('meaningApprentice').setAttribute('aria-pressed',String(mode==='apprentice'));
-  $('meaningChallenge').setAttribute('aria-pressed',String(mode==='challenge'));
   index=0;score=0;
   if(mode==='apprentice')showMeaningStudy();
   else{$('meaningStudy').hidden=true;$('meaningQuiz').hidden=false;renderQuestion();}
  }
- $('meaningApprentice').addEventListener('click',()=>setMeaningMode('apprentice'));
- $('meaningChallenge').addEventListener('click',()=>setMeaningMode('challenge'));
  $('meaningNext').addEventListener('click',()=>{
   if(!answered)return;
   if(index===items.length-1){
@@ -398,6 +390,7 @@ setMode('apprentice');
   }else{index++;if(meaningMode==='apprentice')showMeaningStudy();else renderQuestion();}
  });
  $('meaningRestart').addEventListener('click',()=>{index=0;score=0;if(meaningMode==='apprentice')showMeaningStudy();else renderQuestion();});
+ window.setMeaningMode=setMeaningMode;
  setMeaningMode('apprentice');
 })();
 </script>

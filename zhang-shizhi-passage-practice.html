@@ -1,38 +1,969 @@
 <!doctype html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>張釋之執法｜課文填空練習</title>
-<style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(180deg,#dff0ec,#f8f1e3);color:#4a3728;font-family:"標楷體","Noto Sans TC",sans-serif}.wrap{max-width:850px;margin:auto}.panel{background:#fffaf0;border:2px solid #e6d5b8;border-radius:24px;padding:clamp(18px,4vw,30px);margin:14px 0;box-shadow:0 4px 12px #765a3020}h1{text-align:center;font-size:clamp(24px,4vw,34px)}.muted{color:#7c6450}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f6ebd4;padding:14px;border-radius:16px;font-weight:bold}.bar{height:12px;background:#e5d6b8;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:#4ea868;width:0}.tag{display:inline-block;background:#4a90b8;color:white;padding:7px 12px;border-radius:20px;font-weight:bold}.passage{background:#f6ebd4;border-radius:16px;padding:16px;line-height:1.8;margin:16px 0}.sentence{font-size:clamp(19px,3vw,25px);line-height:2.2;font-weight:bold;background:white;border:2px solid #ebd9b9;border-radius:16px;padding:18px}.blank{display:inline-block;background:#fff3d6;border:2px dashed #c97b16;border-radius:12px;padding:2px 12px;color:#c97b16}.opts{display:grid;gap:10px;margin:18px 0}.opts button,button{font:inherit;font-weight:bold;border:2px solid #d4b88c;border-radius:14px;padding:13px;background:#fff3d6;color:#4a3728;cursor:pointer}.opts button{text-align:left;background:white;font-size:18px}.opts button:disabled{opacity:.75;cursor:default}.opts button.correct{background:#e2f6e8;border-color:#4ea868}.opts button.wrong{background:#fde8e4;border-color:#e06352}.actions{display:flex;justify-content:space-between;gap:12px}.primary{background:#f4a236;color:white;border:0}.feedback{padding:14px;border-radius:14px;margin:12px 0;font-weight:bold}.good{background:#e2f6e8;color:#286339}.bad{background:#fde8e4;color:#992d1f}.summary{text-align:center}.review{text-align:left;background:#f6ebd4;padding:12px;border-radius:12px;margin:8px 0}@media(max-width:520px){.actions button{padding:11px 9px}.sentence{padding:12px}}
-</style></head><body><div class="wrap">
-<div class="panel"><h1>⚖️〈張釋之執法〉課文填空遊戲</h1><p class="muted" style="text-align:center">資源班互動闖關｜讀一讀、聽一聽，再選出正確答案！</p><div class="top"><span id="count">第 1 題／共 19 題</span><span>⭐ 星星：<b id="stars">0</b> 顆</span></div><div class="bar"><span id="bar"></span></div></div>
-<section class="panel" id="game"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag" id="title"></span><button id="read">🔊 唸出這一句</button></div><div class="passage" id="passage"></div><div class="sentence" id="sentence"></div><div class="opts" id="opts"></div><div id="feedback" aria-live="polite"></div><div class="actions"><button id="prev">← 上一題</button><button class="primary" id="next" disabled>下一題 →</button></div></section>
-<section class="panel summary" id="summary" hidden><div style="font-size:48px">🎉</div><h2>完成課文填空挑戰！</h2><p id="result"></p><div id="review"></div><button class="primary" id="again">再玩一次</button></section>
-</div><script>
-const Q=[
-["第 1 句關鍵字：釋之為廷尉","釋之為廷尉。","釋之為","。（關鍵字：掌管刑罰審判的官員）",["廷尉","中渭橋","罰金"],0,"看第 1 句原文：「釋之為_____。」"],
-["第 2 句關鍵字：上行","上行出中渭橋。","","出中渭橋。（關鍵字：皇上出巡）",["上行","匿橋下","奏當"],0,"看這句開頭缺了哪兩個字：_____出中渭橋，"],
-["第 3 句關鍵字：乘輿馬驚","有一人從橋下走出，乘輿馬驚。","有一人從橋下走出，","。（關鍵字：皇帝的馬受到驚嚇）",["乘輿馬驚","聞蹕","立誅之"],0,"看第 3 句後半段：「有一人從橋下走出，_____。」"],
-["第 4 句關鍵字：屬之廷尉","於是使騎捕，屬之廷尉。","於是使騎捕，","。（關鍵字：把人交給廷尉處理）",["即走耳","屬之廷尉","柔和"],1,"看第 4 句後半段：「於是使騎捕，_____。」"],
-["第 5 句關鍵字：聞蹕","縣人來，聞蹕，匿橋下。","縣人來，","，匿橋下。（關鍵字：聽見禁止通行的喝令）",["聞蹕","奏當","更重之"],0,"看縣人說的話：「縣人來，_____，匿橋下。」"],
-["第 6 句關鍵字：匿橋下","縣人來，聞蹕，匿橋下。","縣人聽見喝令後，就","。（關鍵字：躲藏在橋下）",["當是也","匿橋下","天下公共"],1,"看縣人躲在哪裡：「聞蹕，_____。」"],
-["第 7 句關鍵字：即走耳","見乘輿車騎，即走耳。","見乘輿車騎，","。（關鍵字：看見車騎就跑開罷了）",["即走耳","犯蹕","天下之平"],0,"看這句最後三個字：「見乘輿車騎，_____。」"],
-["第 8 句關鍵字：奏當","廷尉奏當，一人犯蹕，當罰金。","廷尉","，一人犯蹕，當罰金。（關鍵字：向皇上呈報判決）",["匿橋下","奏當","親驚"],1,"看第 8 句開頭：「廷尉_____，一人犯蹕，當罰金。」"],
-["第 9 句關鍵字：犯蹕","廷尉奏當，一人犯蹕，當罰金。","廷尉奏當，一人","，當罰金。（關鍵字：違反禁行規定）",["犯蹕","柔和","立誅之"],0,"看一人做了什麼事：「一人_____，當罰金。」"],
-["第 10 句關鍵字：當罰金","一人犯蹕，當罰金。","一人犯蹕，","。（關鍵字：依法判處罰金）",["上行","當罰金","即走耳"],1,"看最後的處罰關鍵字：「一人犯蹕，_____。」"],
-["第 11 句關鍵字：親驚","文帝怒曰：「此人親驚吾馬；","文帝怒曰：「此人","吾馬；」（關鍵字：直接驚嚇）",["親驚","屬之廷尉","當是也"],0,"看文帝說的第一句關鍵詞：「此人_____吾馬；」"],
-["第 12 句關鍵字：賴柔和","吾馬賴柔和，令他馬，固不敗傷我乎？","吾馬","，令他馬，固不敗傷我乎？（關鍵字：幸虧溫和柔順）",["聞蹕","賴柔和","更重之"],1,"看文帝說馬的特徵：「吾馬_____，令他馬……」"],
-["第 13 句關鍵字：乃當之罰金","而廷尉乃當之罰金！","而廷尉","！（關鍵字：竟然判他罰金）",["乃當之罰金","乘輿馬驚","天下之平"],0,"看第 13 句原文：「而廷尉_____！」"],
-["第 14 句關鍵字：天下公共","法者，天子所與天下公共也。","法者，天子所與","也。（關鍵字：與天下共有）",["匿橋下","天下公共","即走耳"],1,"看法律是誰共有的：「法者，天子所與_____也。」"],
-["第 15 句關鍵字：更重之","今法如此而更重之，是法不信於民也。","今法如此而","，是法不信於民也。（關鍵字：任意加重）",["更重之","上行","當罰金"],0,"看隨意加重刑罰是哪三個字：「今法如此而_____，」"],
-["第 16 句關鍵字：法不信於民","今法如此而更重之，是法不信於民也。","今法如此而更重之，是","也。（關鍵字：法律無法取信於民）",["奏當","法不信於民","賴柔和"],1,"看這句後半段的關鍵詞：「是_____也。」"],
-["第 17 句關鍵字：立誅之","且方其時，上使立誅之則已。","且方其時，上使","則已。（關鍵字：立刻處死）",["立誅之","犯蹕","天下公共"],0,"看當時若立刻處死是哪三個字：「上使_____則已。」"],
-["第 18 句關鍵字：天下之平","今既下廷尉，廷尉，天下之平也。","今既下廷尉，廷尉，","也。（關鍵字：天下公平執法的標準）",["匿橋下","天下之平","親驚"],1,"看廷尉的地位關鍵詞：「廷尉，_____也。」"],
-["第 19 句關鍵字：當是也","良久，上曰：「廷尉當是也。」","良久，上曰：「廷尉","。」",["當是也","更重之","即走耳"],0,"看皇上最後肯定廷尉的話：「廷尉_____。」"]
-];
-let i=0,stars=0,wrong=Array(Q.length).fill(0),done=Array(Q.length).fill(false),first=Array(Q.length).fill(false);
-const $=id=>document.getElementById(id);
-function render(){let q=Q[i];$("count").textContent=`第 ${i+1} 題／共 ${Q.length} 題`;$("stars").textContent=stars;$("bar").style.width=((i+1)/Q.length*100)+"%";$("title").textContent=q[0];$("passage").textContent="📖 課文提示："+q[1];$("sentence").innerHTML="";$("sentence").append(document.createTextNode(q[2]));let b=document.createElement("span");b.className="blank";b.textContent=done[i]?"（"+q[4][q[5]]+"）":"（　　　　　）";$("sentence").append(b,document.createTextNode(q[3]));$("opts").innerHTML="";q[4].forEach((v,j)=>{let x=document.createElement("button");x.textContent=["甲","乙","丙"][j]+"　"+v;if(done[i]){x.disabled=true;if(j===q[5])x.classList.add("correct")}else{x.onclick=()=>choose(j,x)}$("opts").append(x)});$("feedback").innerHTML=done[i]?'<div class="feedback good">答對了！獲得 1 顆星星 ⭐</div>':"";$("next").disabled=!done[i];$("next").textContent=i===Q.length-1?"查看通關結果 ✓":"下一題 →";$("prev").disabled=i===0}
-function choose(j,btn){let q=Q[i];if(j===q[5]){done[i]=true;first[i]=wrong[i]===0;stars++;render()}else{wrong[i]++;btn.disabled=true;btn.classList.add("wrong");$("feedback").innerHTML='<div class="feedback bad">再想一想喔！小提示：'+q[6]+'</div>'}}
-$("prev").onclick=()=>{if(i>0){i--;render()}};$("next").onclick=()=>{if(!done[i])return;if(i<Q.length-1){i++;render()}else finish()};$("read").onclick=()=>{if(!("speechSynthesis"in window)){alert("瀏覽器目前不支援語音朗讀");return}speechSynthesis.cancel();let q=Q[i];let u=new SpeechSynthesisUtterance(q[0]+"。"+q[2]+"空格。"+q[3]);u.lang="zh-TW";u.rate=.9;speechSynthesis.speak(u)};
-function finish(){$("game").hidden=true;$("summary").hidden=false;let rate=Math.round(first.filter(Boolean).length/Q.length*100);$("result").textContent=`完成 ${Q.length} 題，獲得 ${stars} 顆星星；一次答對率 ${rate}% 。`;$("review").innerHTML=Q.map((q,j)=>'<div class="review"><b>第 '+(j+1)+' 題・'+q[0]+'</b><br>'+q[2]+'【'+q[4][q[5]]+'】'+q[3]+'</div>').join("")}
-function restart(){i=0;stars=0;wrong=Array(Q.length).fill(0);done=Array(Q.length).fill(false);first=Array(Q.length).fill(false);$("summary").hidden=true;$("game").hidden=false;render()}$("again").onclick=restart;render();
-</script></body></html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>〈張釋之執法〉課文填空練習遊戲</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 自訂字體與溫暖護眼色票設定 */
+    :root {
+      --bg-sky: #e6f4f1;
+      --bg-card: #fffaf0;
+      --bg-sub: #f6ebd4;
+      --ink: #4a3728;
+      --ink-soft: #7c6450;
+      --accent-amber: #f4a236;
+      --accent-amber-dark: #c97b16;
+      --accent-green: #4ea868;
+      --accent-green-dark: #337a47;
+      --accent-red: #e06352;
+      --accent-red-dark: #ad3f30;
+      --accent-blue: #4a90b8;
+    }
+
+    body {
+      font-family: 'Huninn', 'Noto Sans TC', sans-serif;
+      background: linear-gradient(180deg, #dff0ec 0%, #f8f1e3 100%);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    /* 立體溫和按鈕樣式，方便資源班學生點按 */
+    .game-btn {
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.2s ease;
+      box-shadow: 0 4px 0 rgba(74, 55, 40, 0.22);
+    }
+
+    .game-btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 rgba(74, 55, 40, 0.25);
+    }
+
+    .game-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 rgba(74, 55, 40, 0.22);
+    }
+
+    .game-btn:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    /* 空格填入動畫 */
+    @keyframes popIn {
+      0% { transform: scale(0.85); opacity: 0.4; }
+      70% { transform: scale(1.06); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .blank-filled {
+      animation: popIn 0.28s ease forwards;
+    }
+
+    /* 答錯輕微晃動提醒 */
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .shake-once {
+      animation: gentleShake 0.32s ease;
+    }
+
+    /* 空白填空槽樣式 */
+    .fill-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 148px;
+      min-height: 40px;
+      padding: 4px 14px;
+      margin: 0 4px;
+      border-radius: 14px;
+      border: 2.5px dashed var(--accent-amber-dark);
+      background-color: #fff3d6;
+      color: var(--accent-amber-dark);
+      font-weight: 900;
+      vertical-align: middle;
+    }
+
+    .fill-slot.completed {
+      border-style: solid;
+      border-color: var(--accent-green-dark);
+      background-color: #e2f6e8;
+      color: var(--accent-green-dark);
+    }
+  </style>
+</head>
+<body class="p-3 sm:p-6">
+  <!-- 主容器 -->
+  <div class="max-w-3xl mx-auto">
+    <!-- 頂部標題與進度列 -->
+    <header class="bg-[#fffaf0] rounded-3xl p-4 sm:p-6 shadow-md border-2 border-[#e6d5b8] mb-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <span class="inline-block bg-[#f8d66d] text-[#4a3728] text-xs sm:text-sm font-bold px-3 py-1 rounded-full mb-1">
+            國文課文練習｜互動闖關
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-black tracking-wide text-[#4a3728]">
+            〈張釋之執法〉課文填空遊戲
+          </h1>
+        </div>
+        <div class="flex items-center gap-2 self-start sm:self-center">
+          <button
+            id="restartTopBtn"
+            type="button"
+            class="game-btn bg-[#fff3d6] hover:bg-[#ffe7ad] text-[#4a3728] font-bold text-sm sm:text-base px-4 py-2.5 rounded-2xl border-2 border-[#d4b88c]"
+          >
+            重新開始
+          </button>
+        </div>
+      </div>
+
+      <!-- 進度條與星星數 -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-[#f6ebd4] rounded-2xl px-4 py-3">
+        <div class="flex-1">
+          <div class="flex justify-between text-sm font-bold mb-1.5">
+            <span id="progressText">第 1 題 / 共 19 題</span>
+            <span id="percentText">0%</span>
+          </div>
+          <div class="w-full h-3.5 bg-[#e5d6b8] rounded-full overflow-hidden">
+            <div
+              id="progressBar"
+              class="h-full bg-[#4ea868] rounded-full transition-all duration-300"
+              style="width: 5%;"
+            ></div>
+          </div>
+        </div>
+        <div class="sm:ml-5 flex items-center gap-2 text-base sm:text-lg font-black text-[#b5690e] shrink-0">
+          <span>星星：</span>
+          <span id="scoreDisplay">0</span>
+          <span>顆</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 遊戲主舞台 -->
+    <main id="gameStage" class="bg-[#fffaf0] rounded-3xl p-4 sm:p-7 shadow-md border-2 border-[#e6d5b8]">
+      <!-- 段落標籤與朗讀按鈕 -->
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span
+          id="paragraphBadge"
+          class="inline-block bg-[#4a90b8] text-white font-bold text-sm sm:text-base px-3.5 py-1 rounded-full"
+        >
+          原文第一句：釋之為廷尉
+        </span>
+        <button
+          id="readAloudBtn"
+          type="button"
+          class="game-btn bg-[#e8f4fa] hover:bg-[#d4ebf7] text-[#2b6587] font-bold text-sm px-3.5 py-2 rounded-xl border border-[#b6d9ec]"
+        >
+          🔊 唸出這一句
+        </button>
+      </div>
+
+      <!-- 逐句情境插圖：依題目切換對應的原創 SVG 圖示 -->
+      <section
+        aria-label="課文逐句情境插圖"
+        class="bg-[#f6ebd4] rounded-2xl p-3 sm:p-4 mb-5 border border-[#e5d3b0] flex items-center justify-center"
+      >
+        <div id="sceneIllustration" class="w-40 h-28 sm:w-48 sm:h-32" aria-live="polite"></div>
+      </section>
+
+      <!-- 逐句原文與小註區 -->
+      <section
+        aria-label="課文逐句小註"
+        class="bg-[#f6ebd4] rounded-2xl p-4 sm:p-5 mb-5 border border-[#e5d3b0]"
+      >
+        <div class="text-xs sm:text-sm font-bold text-[#7c6450] mb-1">📖 逐句原文與小註</div>
+        <p id="passageText" class="text-base sm:text-lg leading-relaxed font-medium text-[#4a3728]"></p>
+      </section>
+
+      <!-- 填空題目區 -->
+      <section aria-label="課文填空題目" class="mb-6">
+        <div class="text-xs sm:text-sm font-bold text-[#b5690e] mb-2">✏️ 請選一個最適合的答案填入空格：</div>
+        <div
+          id="sentenceBox"
+          class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#ebd9b9] text-lg sm:text-xl leading-loose font-bold text-[#4a3728]"
+        ></div>
+      </section>
+
+      <!-- 三個選擇按鈕區 -->
+      <section aria-label="作答選項" id="optionsContainer" class="grid grid-cols-1 gap-3 mb-5"></section>
+
+      <!-- 回饋訊息區（取代 alert，清楚提示對錯與小叮嚀） -->
+      <div
+        id="feedbackBox"
+        role="status"
+        aria-live="polite"
+        class="hidden rounded-2xl p-4 mb-5 text-base sm:text-lg font-bold border-2"
+      ></div>
+
+      <!-- 下一題 / 看成績按鈕列 -->
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button
+          id="prevBtn"
+          type="button"
+          class="game-btn bg-[#f6ebd4] hover:bg-[#ecdec0] text-[#4a3728] font-bold text-base px-5 py-3 rounded-2xl border-2 border-[#d4b88c]"
+        >
+          ← 上一題
+        </button>
+        <button
+          id="nextBtn"
+          type="button"
+          disabled
+          class="game-btn bg-[#f4a236] hover:bg-[#e59324] text-white font-black text-base sm:text-lg px-6 py-3 rounded-2xl"
+        >
+          下一題 →
+        </button>
+      </div>
+    </main>
+
+    <!-- 結算畫面（完成 19 題後顯示） -->
+    <section
+      id="summaryStage"
+      class="hidden bg-[#fffaf0] rounded-3xl p-6 sm:p-8 shadow-md border-2 border-[#e6d5b8] text-center"
+    >
+      <div class="text-4xl sm:text-5xl mb-2">🎉</div>
+      <h2 class="text-2xl sm:text-3xl font-black text-[#4a3728] mb-2">
+        太棒了！完成課文填空挑戰
+      </h2>
+      <p id="summaryMessage" class="text-base sm:text-lg text-[#7c6450] mb-6"></p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-xl mx-auto mb-6">
+        <div class="bg-[#f6ebd4] rounded-2xl p-4 border border-[#e5d3b0]">
+          <div class="text-xs font-bold text-[#7c6450] mb-1">完成題數</div>
+          <div id="totalCountText" class="text-2xl font-black text-[#4a3728]">19 / 19 題</div>
+        </div>
+        <div class="bg-[#e2f6e8] rounded-2xl p-4 border border-[#b9e3c5]">
+          <div class="text-xs font-bold text-[#337a47] mb-1">獲得星星</div>
+          <div id="finalStars" class="text-2xl font-black text-[#337a47]">0 顆</div>
+        </div>
+        <div class="bg-[#fff3d6] rounded-2xl p-4 border border-[#f2d38d]">
+          <div class="text-xs font-bold text-[#b5690e] mb-1">一次答對率</div>
+          <div id="firstTryRate" class="text-2xl font-black text-[#b5690e]">0%</div>
+        </div>
+      </div>
+
+      <!-- 逐題回顧清單 -->
+      <div id="reviewList" class="text-left space-y-2.5 max-w-2xl mx-auto mb-7"></div>
+
+      <button
+        id="playAgainBtn"
+        type="button"
+        class="game-btn bg-[#4ea868] hover:bg-[#419358] text-white font-black text-lg px-8 py-3.5 rounded-2xl"
+      >
+        再玩一次
+      </button>
+    </section>
+  </div>
+
+  <script>
+    // 依每題情境產生專屬 SVG 插圖，幫助資源班學生視覺理解
+    function buildSceneSvg(sceneKey) {
+      const scenes = {
+        judge: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="廷尉官帽與法度天平插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#eef7f9" />
+            <circle cx="52" cy="54" r="22" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.5" />
+            <path d="M28 42 Q52 24 76 42 L68 48 L36 48 Z" fill="#5c4636" stroke="#4a3728" stroke-width="2.5" />
+            <circle cx="45" cy="54" r="2.5" fill="#4a3728" />
+            <circle cx="59" cy="54" r="2.5" fill="#4a3728" />
+            <path d="M46 62 Q52 67 58 62" fill="none" stroke="#4a3728" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="126" y1="30" x2="126" y2="88" stroke="#4a3728" stroke-width="3" />
+            <line x1="98" y1="44" x2="154" y2="44" stroke="#4a3728" stroke-width="3" />
+            <path d="M98 44 L90 66 L106 66 Z" fill="#f8d66d" stroke="#4a3728" stroke-width="2" />
+            <path d="M154 44 L146 66 L162 66 Z" fill="#f8d66d" stroke="#4a3728" stroke-width="2" />
+            <rect x="112" y="88" width="28" height="7" rx="3" fill="#8c6d53" stroke="#4a3728" stroke-width="2" />
+          </svg>
+        `,
+        bridge: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="中渭橋與河流插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#e6f3fa" />
+            <path d="M10 86 Q90 76 170 86 L170 114 L10 114 Z" fill="#7ec4e6" />
+            <path d="M22 72 Q90 30 158 72 L158 84 Q90 46 22 84 Z" fill="#d9a463" stroke="#4a3728" stroke-width="2.5" />
+            <rect x="44" y="54" width="6" height="18" fill="#c78f4b" stroke="#4a3728" stroke-width="1.8" />
+            <rect x="87" y="47" width="6" height="18" fill="#c78f4b" stroke="#4a3728" stroke-width="1.8" />
+            <rect x="130" y="54" width="6" height="18" fill="#c78f4b" stroke="#4a3728" stroke-width="1.8" />
+          </svg>
+        `,
+        horseShock: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="縣人走出與驚馬插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#fff4e0" />
+            <circle cx="44" cy="46" r="13" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="35" y="60" width="18" height="26" rx="6" fill="#6cc3b8" stroke="#4a3728" stroke-width="2.2" />
+            <ellipse cx="116" cy="68" rx="24" ry="15" fill="#b87d4b" stroke="#4a3728" stroke-width="2.5" />
+            <circle cx="138" cy="48" r="11" fill="#b87d4b" stroke="#4a3728" stroke-width="2.2" />
+            <line x1="98" y1="82" x2="92" y2="100" stroke="#4a3728" stroke-width="3" />
+            <line x1="130" y1="82" x2="138" y2="99" stroke="#4a3728" stroke-width="3" />
+            <text x="150" y="34" font-size="18" font-weight="900" fill="#e06352">！</text>
+          </svg>
+        `,
+        arrest: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="騎兵逮捕與交由廷尉插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#eef3f8" />
+            <circle cx="62" cy="42" r="13" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <path d="M46 36 L78 36 L72 24 L52 24 Z" fill="#4a90b8" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="51" y="56" width="22" height="32" rx="6" fill="#4a90b8" stroke="#4a3728" stroke-width="2.2" />
+            <path d="M92 64 L126 64" stroke="#e06352" stroke-width="3.5" stroke-linecap="round" />
+            <polygon points="124,57 138,64 124,71" fill="#e06352" />
+            <rect x="140" y="42" width="20" height="44" rx="6" fill="#f8d66d" stroke="#4a3728" stroke-width="2.2" />
+          </svg>
+        `,
+        hideUnderBridge: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="縣人聽見喝令躲在橋下插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#e8f5ee" />
+            <path d="M24 64 Q90 22 156 64 L156 76 Q90 38 24 76 Z" fill="#c9965b" stroke="#4a3728" stroke-width="2.5" />
+            <circle cx="90" cy="82" r="11" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="80" y="93" width="20" height="16" rx="5" fill="#8cc96a" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="108" y="24" width="54" height="24" rx="10" fill="#fffaf0" stroke="#4a3728" stroke-width="2" />
+            <text x="115" y="41" font-size="12" font-weight="700" fill="#4a3728">聞蹕匿</text>
+          </svg>
+        `,
+        emergeRun: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="以為車隊已過走出又跑開插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#fff6e5" />
+            <circle cx="48" cy="52" r="12" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="39" y="65" width="18" height="24" rx="6" fill="#f09a55" stroke="#4a3728" stroke-width="2.2" />
+            <path d="M74 68 L112 68" stroke="#4a90b8" stroke-width="3" stroke-linecap="round" />
+            <polygon points="110,62 122,68 110,74" fill="#4a90b8" />
+            <circle cx="140" cy="56" r="14" fill="#f8d66d" stroke="#4a3728" stroke-width="2.2" />
+            <text x="134" y="61" font-size="13" font-weight="900" fill="#4a3728">走</text>
+          </svg>
+        `,
+        fineRule: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="律法簡牘與罰金插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#fdf5e2" />
+            <rect x="34" y="28" width="52" height="64" rx="6" fill="#fffaf0" stroke="#4a3728" stroke-width="2.5" />
+            <line x1="44" y1="44" x2="76" y2="44" stroke="#4a3728" stroke-width="2.2" />
+            <line x1="44" y1="58" x2="76" y2="58" stroke="#4a3728" stroke-width="2.2" />
+            <line x1="44" y1="72" x2="68" y2="72" stroke="#4a3728" stroke-width="2.2" />
+            <circle cx="126" cy="60" r="24" fill="#f8d66d" stroke="#4a3728" stroke-width="2.5" />
+            <text x="115" y="66" font-size="16" font-weight="900" fill="#4a3728">法</text>
+          </svg>
+        `,
+        gentleHorse: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="溫和柔順的馬匹插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#eef8ee" />
+            <ellipse cx="92" cy="70" rx="28" ry="16" fill="#c98e5b" stroke="#4a3728" stroke-width="2.5" />
+            <circle cx="122" cy="52" r="12" fill="#c98e5b" stroke="#4a3728" stroke-width="2.2" />
+            <path d="M117 56 Q122 60 127 56" fill="none" stroke="#4a3728" stroke-width="2" stroke-linecap="round" />
+            <line x1="72" y1="84" x2="68" y2="102" stroke="#4a3728" stroke-width="3" />
+            <line x1="108" y1="84" x2="112" y2="102" stroke="#4a3728" stroke-width="3" />
+            <path d="M142 36 Q148 28 154 36 Q148 44 142 36 Z" fill="#8cc96a" stroke="#4a3728" stroke-width="1.8" />
+          </svg>
+        `,
+        publicLaw: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="天下公共與眾人共享插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#ebf5fa" />
+            <circle cx="52" cy="56" r="12" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <circle cx="90" cy="48" r="13" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <circle cx="128" cy="56" r="12" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="40" y="70" width="24" height="22" rx="6" fill="#6cc3b8" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="76" y="63" width="28" height="26" rx="7" fill="#f8d66d" stroke="#4a3728" stroke-width="2.2" />
+            <rect x="116" y="70" width="24" height="22" rx="6" fill="#f09a55" stroke="#4a3728" stroke-width="2.2" />
+          </svg>
+        `,
+        balanceScale: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="公平執法天平插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#fff7e6" />
+            <line x1="90" y1="24" x2="90" y2="92" stroke="#4a3728" stroke-width="3.2" />
+            <line x1="46" y1="42" x2="134" y2="42" stroke="#4a3728" stroke-width="3.2" />
+            <path d="M46 42 L34 68 L58 68 Z" fill="#8cc96a" stroke="#4a3728" stroke-width="2" />
+            <path d="M134 42 L122 68 L146 68 Z" fill="#6cc3b8" stroke="#4a3728" stroke-width="2" />
+            <rect x="72" y="92" width="36" height="8" rx="4" fill="#8c6d53" stroke="#4a3728" stroke-width="2.2" />
+          </svg>
+        `,
+        emperorAgree: `
+          <svg viewBox="0 0 180 120" class="w-full h-full" role="img" aria-label="漢文帝肯定判決插圖">
+            <rect x="6" y="6" width="168" height="108" rx="14" fill="#fff4d8" />
+            <circle cx="90" cy="54" r="22" fill="#f7cfa0" stroke="#4a3728" stroke-width="2.5" />
+            <path d="M62 40 L118 40 L108 22 L72 22 Z" fill="#f8d66d" stroke="#4a3728" stroke-width="2.5" />
+            <circle cx="82" cy="54" r="2.5" fill="#4a3728" />
+            <circle cx="98" cy="54" r="2.5" fill="#4a3728" />
+            <path d="M81 63 Q90 70 99 63" fill="none" stroke="#4a3728" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="64" y="78" width="52" height="22" rx="8" fill="#f09a55" stroke="#4a3728" stroke-width="2.2" />
+          </svg>
+        `
+      };
+      return scenes[sceneKey] || scenes.judge;
+    }
+
+    // 逐句關鍵字課文填空題庫（依《史記》〈張釋之執法〉原文逐句挑出核心關鍵字，共 19 題）
+    const QUESTIONS = [
+      {
+        id: 1,
+        scene: "judge",
+        paragraphTitle: "第 1 句關鍵字：釋之為廷尉",
+        passage: "原文：「釋之為廷尉。」（關鍵字：廷尉＝掌管刑罰審判的官員）",
+        beforeBlank: "釋之為",
+        afterBlank: "。（關鍵字：掌管刑罰審判的官員）",
+        options: [
+          { label: "甲", text: "廷尉" },
+          { label: "乙", text: "中渭橋" },
+          { label: "丙", text: "罰金" }
+        ],
+        answerIndex: 0,
+        hint: "看第 1 句原文：「釋之為_____。」"
+      },
+      {
+        id: 2,
+        scene: "bridge",
+        paragraphTitle: "第 2 句關鍵字：上行",
+        passage: "原文：「上行出中渭橋，」（關鍵字：上行＝皇上出巡）",
+        beforeBlank: "",
+        afterBlank: "出中渭橋，（關鍵字：皇上出巡）",
+        options: [
+          { label: "甲", text: "上行" },
+          { label: "乙", text: "匿橋下" },
+          { label: "丙", text: "奏當" }
+        ],
+        answerIndex: 0,
+        hint: "看這句開頭缺了哪兩個字：_____出中渭橋，"
+      },
+      {
+        id: 3,
+        scene: "horseShock",
+        paragraphTitle: "第 3 句關鍵字：乘輿馬驚",
+        passage: "原文：「有一人從橋下走出，乘輿馬驚。」（關鍵字：乘輿馬驚＝皇帝車馬受驚）",
+        beforeBlank: "有一人從橋下走出，",
+        afterBlank: "。（關鍵字：皇帝的馬受到驚嚇）",
+        options: [
+          { label: "甲", text: "乘輿馬驚" },
+          { label: "乙", text: "聞蹕" },
+          { label: "丙", text: "立誅之" }
+        ],
+        answerIndex: 0,
+        hint: "看第 3 句後半段：「有一人從橋下走出，_____。」"
+      },
+      {
+        id: 4,
+        scene: "arrest",
+        paragraphTitle: "第 4 句關鍵字：屬之廷尉",
+        passage: "原文：「於是使騎捕，屬之廷尉。」（關鍵字：屬之廷尉＝交給廷尉審理）",
+        beforeBlank: "於是使騎捕，",
+        afterBlank: "。（關鍵字：把人交給廷尉處理）",
+        options: [
+          { label: "甲", text: "即走耳" },
+          { label: "乙", text: "屬之廷尉" },
+          { label: "丙", text: "柔和" }
+        ],
+        answerIndex: 1,
+        hint: "看第 4 句後半段：「於是使騎捕，_____。」"
+      },
+      {
+        id: 5,
+        scene: "hideUnderBridge",
+        paragraphTitle: "第 5 句關鍵字：聞蹕、匿橋下",
+        passage: "原文：「釋之治問。曰：『縣人來，聞蹕，匿橋下。』」（關鍵字：聞蹕＝聽見禁行喝令）",
+        beforeBlank: "縣人來，",
+        afterBlank: "，匿橋下。（關鍵字：聽見禁止通行的喝令）",
+        options: [
+          { label: "甲", text: "聞蹕" },
+          { label: "乙", text: "奏當" },
+          { label: "丙", text: "更重之" }
+        ],
+        answerIndex: 0,
+        hint: "看縣人說的話：「縣人來，_____，匿橋下。」"
+      },
+      {
+        id: 6,
+        scene: "hideUnderBridge",
+        paragraphTitle: "第 6 句關鍵字：匿橋下",
+        passage: "原文：「縣人來，聞蹕，匿橋下。」（關鍵字：匿＝躲藏）",
+        beforeBlank: "縣人聽見喝令後，就",
+        afterBlank: "。（關鍵字：躲藏在橋下）",
+        options: [
+          { label: "甲", text: "當是也" },
+          { label: "乙", text: "匿橋下" },
+          { label: "丙", text: "天下公共" }
+        ],
+        answerIndex: 1,
+        hint: "看縣人躲在哪裡：「聞蹕，_____。」"
+      },
+      {
+        id: 7,
+        scene: "emergeRun",
+        paragraphTitle: "第 7 句關鍵字：即走耳",
+        passage: "原文：「久之，以為行已過，即出，見乘輿車騎，即走耳。」（關鍵字：即走耳＝就跑開罷了）",
+        beforeBlank: "見乘輿車騎，",
+        afterBlank: "。（關鍵字：看見車騎就跑開罷了）",
+        options: [
+          { label: "甲", text: "即走耳" },
+          { label: "乙", text: "犯蹕" },
+          { label: "丙", text: "天下之平" }
+        ],
+        answerIndex: 0,
+        hint: "看這句最後三個字：「見乘輿車騎，_____。」"
+      },
+      {
+        id: 8,
+        scene: "fineRule",
+        paragraphTitle: "第 8 句關鍵字：奏當",
+        passage: "原文：「廷尉奏當，一人犯蹕，當罰金。」（關鍵字：奏當＝向皇上呈報判決）",
+        beforeBlank: "廷尉",
+        afterBlank: "，一人犯蹕，當罰金。（關鍵字：向皇上呈報判決）",
+        options: [
+          { label: "甲", text: "匿橋下" },
+          { label: "乙", text: "奏當" },
+          { label: "丙", text: "親驚" }
+        ],
+        answerIndex: 1,
+        hint: "看第 8 句開頭：「廷尉_____，一人犯蹕，當罰金。」"
+      },
+      {
+        id: 9,
+        scene: "fineRule",
+        paragraphTitle: "第 9 句關鍵字：犯蹕",
+        passage: "原文：「廷尉奏當，一人犯蹕，當罰金。」（關鍵字：犯蹕＝違反禁行規定）",
+        beforeBlank: "廷尉奏當，一人",
+        afterBlank: "，當罰金。（關鍵字：違反禁行規定）",
+        options: [
+          { label: "甲", text: "犯蹕" },
+          { label: "乙", text: "柔和" },
+          { label: "丙", text: "立誅之" }
+        ],
+        answerIndex: 0,
+        hint: "看一人做了什麼事：「一人_____，當罰金。」"
+      },
+      {
+        id: 10,
+        scene: "fineRule",
+        paragraphTitle: "第 10 句關鍵字：當罰金",
+        passage: "原文：「廷尉奏當，一人犯蹕，當罰金。」（關鍵字：當罰金＝依法應處罰金）",
+        beforeBlank: "一人犯蹕，",
+        afterBlank: "。（關鍵字：依法判處罰金）",
+        options: [
+          { label: "甲", text: "上行" },
+          { label: "乙", text: "當罰金" },
+          { label: "丙", text: "即走耳" }
+        ],
+        answerIndex: 1,
+        hint: "看最後的處罰關鍵字：「一人犯蹕，_____。」"
+      },
+      {
+        id: 11,
+        scene: "horseShock",
+        paragraphTitle: "第 11 句關鍵字：親驚",
+        passage: "原文：「文帝怒曰：『此人親驚吾馬；』（關鍵字：親驚＝直接驚嚇）",
+        beforeBlank: "文帝怒曰：「此人",
+        afterBlank: "吾馬；」（關鍵字：直接驚嚇）",
+        options: [
+          { label: "甲", text: "親驚" },
+          { label: "乙", text: "屬之廷尉" },
+          { label: "丙", text: "當是也" }
+        ],
+        answerIndex: 0,
+        hint: "看文帝說的第一句關鍵詞：「此人_____吾馬；」"
+      },
+      {
+        id: 12,
+        scene: "gentleHorse",
+        paragraphTitle: "第 12 句關鍵字：賴柔和",
+        passage: "原文：「吾馬賴柔和，令他馬，固不敗傷我乎？」（關鍵字：賴柔和＝幸虧溫順）",
+        beforeBlank: "吾馬",
+        afterBlank: "，令他馬，固不敗傷我乎？（關鍵字：幸虧溫和柔順）",
+        options: [
+          { label: "甲", text: "聞蹕" },
+          { label: "乙", text: "賴柔和" },
+          { label: "丙", text: "更重之" }
+        ],
+        answerIndex: 1,
+        hint: "看文帝說馬的特徵：「吾馬_____，令他馬……」"
+      },
+      {
+        id: 13,
+        scene: "fineRule",
+        paragraphTitle: "第 13 句關鍵字：乃當之罰金",
+        passage: "原文：「而廷尉乃當之罰金！」（關鍵字：乃當之罰金＝竟然判他罰金）",
+        beforeBlank: "而廷尉",
+        afterBlank: "！（關鍵字：竟然判他罰金）",
+        options: [
+          { label: "甲", text: "乃當之罰金" },
+          { label: "乙", text: "乘輿馬驚" },
+          { label: "丙", text: "天下之平" }
+        ],
+        answerIndex: 0,
+        hint: "看第 13 句原文：「而廷尉_____！」"
+      },
+      {
+        id: 14,
+        scene: "publicLaw",
+        paragraphTitle: "第 14 句關鍵字：天下公共",
+        passage: "原文：「釋之曰：『法者，天子所與天下公共也。』」（關鍵字：天下公共＝與天下百姓共同遵守）",
+        beforeBlank: "法者，天子所與",
+        afterBlank: "也。（關鍵字：與天下共有）",
+        options: [
+          { label: "甲", text: "匿橋下" },
+          { label: "乙", text: "天下公共" },
+          { label: "丙", text: "即走耳" }
+        ],
+        answerIndex: 1,
+        hint: "看法律是誰共有的：「法者，天子所與_____也。」"
+      },
+      {
+        id: 15,
+        scene: "balanceScale",
+        paragraphTitle: "第 15 句關鍵字：更重之",
+        passage: "原文：「今法如此而更重之，是法不信於民也。」（關鍵字：更重之＝任意加重刑罰）",
+        beforeBlank: "今法如此而",
+        afterBlank: "，是法不信於民也。（關鍵字：任意加重）",
+        options: [
+          { label: "甲", text: "更重之" },
+          { label: "乙", text: "上行" },
+          { label: "丙", text: "當罰金" }
+        ],
+        answerIndex: 0,
+        hint: "看隨意加重刑罰是哪三個字：「今法如此而_____，」"
+      },
+      {
+        id: 16,
+        scene: "balanceScale",
+        paragraphTitle: "第 16 句關鍵字：法不信於民",
+        passage: "原文：「今法如此而更重之，是法不信於民也。」（關鍵字：法不信於民＝法律不能取信於民）",
+        beforeBlank: "今法如此而更重之，是",
+        afterBlank: "也。（關鍵字：法律無法取信於民）",
+        options: [
+          { label: "甲", text: "奏當" },
+          { label: "乙", text: "法不信於民" },
+          { label: "丙", text: "賴柔和" }
+        ],
+        answerIndex: 1,
+        hint: "看這句後半段的關鍵詞：「是_____也。」"
+      },
+      {
+        id: 17,
+        scene: "judge",
+        paragraphTitle: "第 17 句關鍵字：立誅之",
+        passage: "原文：「且方其時，上使立誅之則已。」（關鍵字：立誅之＝立刻處死）",
+        beforeBlank: "且方其時，上使",
+        afterBlank: "則已。（關鍵字：立刻處死）",
+        options: [
+          { label: "甲", text: "立誅之" },
+          { label: "乙", text: "犯蹕" },
+          { label: "丙", text: "天下公共" }
+        ],
+        answerIndex: 0,
+        hint: "看當時若立刻處死是哪三個字：「上使_____則已。」"
+      },
+      {
+        id: 18,
+        scene: "balanceScale",
+        paragraphTitle: "第 18 句關鍵字：天下之平",
+        passage: "原文：「今既下廷尉，廷尉，天下之平也，一傾而天下用法皆為輕重，民安所錯其手足？唯陛下察之。」（關鍵字：天下之平＝天下執法公平的準則）",
+        beforeBlank: "今既下廷尉，廷尉，",
+        afterBlank: "也。（關鍵字：天下公平執法的標準）",
+        options: [
+          { label: "甲", text: "匿橋下" },
+          { label: "乙", text: "天下之平" },
+          { label: "丙", text: "親驚" }
+        ],
+        answerIndex: 1,
+        hint: "看廷尉的地位關鍵詞：「廷尉，_____也。」"
+      },
+      {
+        id: 19,
+        scene: "emperorAgree",
+        paragraphTitle: "第 19 句關鍵字：當是也",
+        passage: "原文：「良久，上曰：『廷尉當是也。』」（關鍵字：當是也＝判決正確）",
+        beforeBlank: "良久，上曰：「廷尉",
+        afterBlank: "。」",
+        options: [
+          { label: "甲", text: "當是也" },
+          { label: "乙", text: "更重之" },
+          { label: "丙", text: "即走耳" }
+        ],
+        answerIndex: 0,
+        hint: "看皇上最後肯定廷尉的話：「廷尉_____。」"
+      }
+    ];
+
+    // 遊戲狀態管理
+    let currentIndex = 0;
+    let stars = 0;
+    let wrongCounts = Array(QUESTIONS.length).fill(0);
+    let selectedAnswers = Array(QUESTIONS.length).fill(null); // 記錄每題已選中的正確選項索引
+    let firstTryCorrect = Array(QUESTIONS.length).fill(false);
+
+    // 取得 DOM 元素
+    const progressText = document.getElementById("progressText");
+    const percentText = document.getElementById("percentText");
+    const progressBar = document.getElementById("progressBar");
+    const scoreDisplay = document.getElementById("scoreDisplay");
+    const paragraphBadge = document.getElementById("paragraphBadge");
+    const sceneIllustration = document.getElementById("sceneIllustration");
+    const sentenceBox = document.getElementById("sentenceBox");
+    const optionsContainer = document.getElementById("optionsContainer");
+    const feedbackBox = document.getElementById("feedbackBox");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const readAloudBtn = document.getElementById("readAloudBtn");
+    const restartTopBtn = document.getElementById("restartTopBtn");
+    const gameStage = document.getElementById("gameStage");
+    const summaryStage = document.getElementById("summaryStage");
+
+    // 語音朗讀輔助（若瀏覽器支援 Web Speech API）
+    function speakText(text) {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showFeedback("info", "目前瀏覽器不支援語音朗讀，可以請老師或同學一起念念看喔！");
+          return;
+        }
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "zh-TW";
+        utter.rate = 0.92; // 略放慢語速，方便學生聽清楚
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showFeedback("info", "語音功能暫時無法使用，請直接閱讀上方課文提示。");
+      }
+    }
+
+    // 顯示回饋訊息
+    function showFeedback(type, message) {
+      feedbackBox.classList.remove("hidden", "bg-[#e2f6e8]", "border-[#4ea868]", "text-[#286339]", "bg-[#fde8e4]", "border-[#e06352]", "text-[#992d1f]", "bg-[#e8f4fa]", "border-[#4a90b8]", "text-[#265b7a]");
+
+      if (type === "correct") {
+        feedbackBox.classList.add("bg-[#e2f6e8]", "border-[#4ea868]", "text-[#286339]");
+      } else if (type === "wrong") {
+        feedbackBox.classList.add("bg-[#fde8e4]", "border-[#e06352]", "text-[#992d1f]");
+      } else {
+        feedbackBox.classList.add("bg-[#e8f4fa]", "border-[#4a90b8]", "text-[#265b7a]");
+      }
+
+      feedbackBox.textContent = message;
+    }
+
+    // 隱藏回饋訊息
+    function hideFeedback() {
+      feedbackBox.classList.add("hidden");
+      feedbackBox.textContent = "";
+    }
+
+    // 渲染填空句子（根據是否已答對顯示空格或填入文字）
+    function renderSentence(question, solvedIndex) {
+      sentenceBox.innerHTML = "";
+      const beforeSpan = document.createElement("span");
+      beforeSpan.textContent = question.beforeBlank;
+
+      const slotSpan = document.createElement("span");
+      slotSpan.className = "fill-slot";
+
+      if (solvedIndex !== null) {
+        const chosen = question.options[solvedIndex];
+        slotSpan.classList.add("completed", "blank-filled");
+        slotSpan.textContent = `（${chosen.label}）${chosen.text}`;
+      } else {
+        slotSpan.textContent = "（　　　　　）";
+      }
+
+      const afterSpan = document.createElement("span");
+      afterSpan.textContent = question.afterBlank;
+
+      sentenceBox.appendChild(beforeSpan);
+      sentenceBox.appendChild(slotSpan);
+      sentenceBox.appendChild(afterSpan);
+    }
+
+    // 渲染目前題目
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const solvedIndex = selectedAnswers[currentIndex];
+
+      // 更新進度與星星
+      progressText.textContent = `第 ${currentIndex + 1} 題 / 共 ${QUESTIONS.length} 題`;
+      const pct = Math.round(((currentIndex + 1) / QUESTIONS.length) * 100);
+      percentText.textContent = `${pct}%`;
+      progressBar.style.width = `${pct}%`;
+      scoreDisplay.textContent = String(stars);
+
+      // 更新段落提示與句子
+      paragraphBadge.textContent = q.paragraphTitle;
+      sceneIllustration.innerHTML = buildSceneSvg(q.scene);
+      renderSentence(q, solvedIndex);
+
+      // 產生三個選項按鈕
+      optionsContainer.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "game-btn w-full text-left flex items-center gap-3.5 px-4 py-3.5 rounded-2xl border-2 text-base sm:text-lg font-bold";
+
+        const badge = document.createElement("span");
+        badge.className = "w-9 h-9 rounded-full flex items-center justify-center font-black shrink-0 border-2 border-[#4a3728] bg-[#f8d66d] text-[#4a3728]";
+        badge.textContent = opt.label;
+
+        const textSpan = document.createElement("span");
+        textSpan.textContent = opt.text;
+
+        btn.appendChild(badge);
+        btn.appendChild(textSpan);
+
+        // 若此題已完成，標示正確選項並鎖定
+        if (solvedIndex !== null) {
+          btn.disabled = true;
+          if (idx === q.answerIndex) {
+            btn.classList.add("bg-[#e2f6e8]", "border-[#4ea868]", "text-[#286339]");
+          } else {
+            btn.classList.add("bg-[#f9f4ea]", "border-[#e3d4b7]", "text-[#9c8770]");
+          }
+        } else {
+          btn.classList.add("bg-white", "border-[#d8c39e]", "hover:bg-[#fff8e6]", "text-[#4a3728]");
+          btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        }
+
+        optionsContainer.appendChild(btn);
+      });
+
+      // 上一題 / 下一題按鈕狀態
+      prevBtn.disabled = currentIndex === 0;
+      nextBtn.disabled = solvedIndex === null;
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "查看通關結果 ✓" : "下一題 →";
+
+      // 若已作答，顯示鼓勵回饋；否則隱藏
+      if (solvedIndex !== null) {
+        const chosen = q.options[solvedIndex];
+        showFeedback("correct", `答對了！已經把「（${chosen.label}）${chosen.text}」填入空格囉！`);
+      } else {
+        hideFeedback();
+      }
+    }
+
+    // 處理學生點選選項
+    function handleSelectOption(chosenIndex, btnElement) {
+      const q = QUESTIONS[currentIndex];
+      if (selectedAnswers[currentIndex] !== null) return;
+
+      if (chosenIndex === q.answerIndex) {
+        // 答對：填入空格、加星星、啟用下一題
+        selectedAnswers[currentIndex] = chosenIndex;
+        if (wrongCounts[currentIndex] === 0) {
+          firstTryCorrect[currentIndex] = true;
+        }
+        stars += 1;
+        scoreDisplay.textContent = String(stars);
+        renderSentence(q, chosenIndex);
+
+        // 鎖定所有選項並標示正確答案
+        const allBtns = optionsContainer.querySelectorAll("button");
+        allBtns.forEach((b, idx) => {
+          b.disabled = true;
+          b.classList.remove("bg-white", "hover:bg-[#fff8e6]", "border-[#d8c39e]");
+          if (idx === q.answerIndex) {
+            b.classList.add("bg-[#e2f6e8]", "border-[#4ea868]", "text-[#286339]");
+          } else {
+            b.classList.add("bg-[#f9f4ea]", "border-[#e3d4b7]", "text-[#9c8770]");
+          }
+        });
+
+        nextBtn.disabled = false;
+        const chosen = q.options[chosenIndex];
+        showFeedback("correct", `答對了！獲得 1 顆星星⭐，空格已填入「（${chosen.label}）${chosen.text}」。`);
+      } else {
+        // 答錯：保留作答機會，給予溫和提示
+        wrongCounts[currentIndex] += 1;
+        btnElement.disabled = true;
+        btnElement.classList.remove("bg-white", "hover:bg-[#fff8e6]");
+        btnElement.classList.add("bg-[#fde8e4]", "border-[#e06352]", "text-[#992d1f]", "shake-once");
+        showFeedback("wrong", `再想一想喔！小提示：${q.hint}`);
+      }
+    }
+
+    // 顯示最終結算畫面
+    function showSummary() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      gameStage.classList.add("hidden");
+      summaryStage.classList.remove("hidden");
+
+      document.getElementById("totalCountText").textContent = `${QUESTIONS.length} / ${QUESTIONS.length} 題`;
+
+      const firstTryCount = firstTryCorrect.filter(Boolean).length;
+      const rate = Math.round((firstTryCount / QUESTIONS.length) * 100);
+
+      document.getElementById("finalStars").textContent = `${stars} 顆`;
+      document.getElementById("firstTryRate").textContent = `${rate}%`;
+
+      let msg = "你已經把課文重點都找出來了，表現很棒！";
+      if (rate >= 80) {
+        msg = "超級厲害！幾乎每一題都一次就選對，對課文內容非常熟悉！";
+      } else if (rate >= 50) {
+        msg = "做得很好！遇到困難時能看提示再找到答案，是很棒的學習態度！";
+      }
+      document.getElementById("summaryMessage").textContent = msg;
+
+      // 產生回顧清單
+      const reviewList = document.getElementById("reviewList");
+      reviewList.innerHTML = "";
+      QUESTIONS.forEach((q, idx) => {
+        const ans = q.options[q.answerIndex];
+        const row = document.createElement("div");
+        row.className = "bg-[#f6ebd4] rounded-2xl px-4 py-3 border border-[#e5d3b0] text-sm sm:text-base";
+
+        const title = document.createElement("div");
+        title.className = "font-bold text-[#7c6450] text-xs sm:text-sm mb-0.5";
+        title.textContent = `第 ${q.id} 題・${q.paragraphTitle}`;
+
+        const answerLine = document.createElement("div");
+        answerLine.className = "font-black text-[#4a3728]";
+        answerLine.textContent = `${q.beforeBlank}【（${ans.label}）${ans.text}】${q.afterBlank}`;
+
+        row.appendChild(title);
+        row.appendChild(answerLine);
+        reviewList.appendChild(row);
+      });
+    }
+
+    // 重設整個遊戲
+    function resetGame() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      currentIndex = 0;
+      stars = 0;
+      wrongCounts = Array(QUESTIONS.length).fill(0);
+      selectedAnswers = Array(QUESTIONS.length).fill(null);
+      firstTryCorrect = Array(QUESTIONS.length).fill(false);
+
+      summaryStage.classList.add("hidden");
+      gameStage.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    // 綁定事件監聽
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderQuestion();
+      }
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (selectedAnswers[currentIndex] === null) return;
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex += 1;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    readAloudBtn.addEventListener("click", () => {
+      const q = QUESTIONS[currentIndex];
+      speakText(`${q.paragraphTitle}。${q.beforeBlank}空格。${q.afterBlank}`);
+    });
+
+    restartTopBtn.addEventListener("click", resetGame);
+    document.getElementById("playAgainBtn").addEventListener("click", resetGame);
+
+    // 啟動遊戲
+    renderQuestion();
+  </script>
+</body>
+</html>

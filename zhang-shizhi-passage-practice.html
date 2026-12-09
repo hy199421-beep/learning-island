@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>張釋之執法｜課文填空練習</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:18px;background:linear-gradient(180deg,#dff0ec,#f8f1e3);color:#4a3728;font-family:"標楷體","Noto Sans TC",sans-serif}.wrap{max-width:850px;margin:auto}.panel{background:#fffaf0;border:2px solid #e6d5b8;border-radius:24px;padding:clamp(18px,4vw,30px);margin:14px 0;box-shadow:0 4px 12px #765a3020}h1{text-align:center;font-size:clamp(24px,4vw,34px)}.muted{color:#7c6450}.top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#f6ebd4;padding:14px;border-radius:16px;font-weight:bold}.bar{height:12px;background:#e5d6b8;border-radius:20px;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:#4ea868;width:0}.tag{display:inline-block;background:#4a90b8;color:white;padding:7px 12px;border-radius:20px;font-weight:bold}.passage{background:#f6ebd4;border-radius:16px;padding:16px;line-height:1.8;margin:16px 0}.sentence{font-size:clamp(19px,3vw,25px);line-height:2.2;font-weight:bold;background:white;border:2px solid #ebd9b9;border-radius:16px;padding:18px}.blank{display:inline-block;background:#fff3d6;border:2px dashed #c97b16;border-radius:12px;padding:2px 12px;color:#c97b16}.opts{display:grid;gap:10px;margin:18px 0}.opts button,button{font:inherit;font-weight:bold;border:2px solid #d4b88c;border-radius:14px;padding:13px;background:#fff3d6;color:#4a3728;cursor:pointer}.opts button{text-align:left;background:white;font-size:18px}.opts button:disabled{opacity:.75;cursor:default}.opts button.correct{background:#e2f6e8;border-color:#4ea868}.opts button.wrong{background:#fde8e4;border-color:#e06352}.actions{display:flex;justify-content:space-between;gap:12px}.primary{background:#f4a236;color:white;border:0}.feedback{padding:14px;border-radius:14px;margin:12px 0;font-weight:bold}.good{background:#e2f6e8;color:#286339}.bad{background:#fde8e4;color:#992d1f}.summary{text-align:center}.review{text-align:left;background:#f6ebd4;padding:12px;border-radius:12px;margin:8px 0}@media(max-width:520px){.actions button{padding:11px 9px}.sentence{padding:12px}}
+</style></head><body><div class="wrap">
+<div class="panel"><h1>⚖️〈張釋之執法〉課文填空遊戲</h1><p class="muted" style="text-align:center">資源班互動闖關｜讀一讀、聽一聽，再選出正確答案！</p><div class="top"><span id="count">第 1 題／共 19 題</span><span>⭐ 星星：<b id="stars">0</b> 顆</span></div><div class="bar"><span id="bar"></span></div></div>
+<section class="panel" id="game"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><span class="tag" id="title"></span><button id="read">🔊 唸出這一句</button></div><div class="passage" id="passage"></div><div class="sentence" id="sentence"></div><div class="opts" id="opts"></div><div id="feedback" aria-live="polite"></div><div class="actions"><button id="prev">← 上一題</button><button class="primary" id="next" disabled>下一題 →</button></div></section>
+<section class="panel summary" id="summary" hidden><div style="font-size:48px">🎉</div><h2>完成課文填空挑戰！</h2><p id="result"></p><div id="review"></div><button class="primary" id="again">再玩一次</button></section>
+</div><script>
+const Q=[
+["第 1 句關鍵字：釋之為廷尉","釋之為廷尉。","釋之為","。（關鍵字：掌管刑罰審判的官員）",["廷尉","中渭橋","罰金"],0,"看第 1 句原文：「釋之為_____。」"],
+["第 2 句關鍵字：上行","上行出中渭橋。","","出中渭橋。（關鍵字：皇上出巡）",["上行","匿橋下","奏當"],0,"看這句開頭缺了哪兩個字：_____出中渭橋，"],
+["第 3 句關鍵字：乘輿馬驚","有一人從橋下走出，乘輿馬驚。","有一人從橋下走出，","。（關鍵字：皇帝的馬受到驚嚇）",["乘輿馬驚","聞蹕","立誅之"],0,"看第 3 句後半段：「有一人從橋下走出，_____。」"],
+["第 4 句關鍵字：屬之廷尉","於是使騎捕，屬之廷尉。","於是使騎捕，","。（關鍵字：把人交給廷尉處理）",["即走耳","屬之廷尉","柔和"],1,"看第 4 句後半段：「於是使騎捕，_____。」"],
+["第 5 句關鍵字：聞蹕","縣人來，聞蹕，匿橋下。","縣人來，","，匿橋下。（關鍵字：聽見禁止通行的喝令）",["聞蹕","奏當","更重之"],0,"看縣人說的話：「縣人來，_____，匿橋下。」"],
+["第 6 句關鍵字：匿橋下","縣人來，聞蹕，匿橋下。","縣人聽見喝令後，就","。（關鍵字：躲藏在橋下）",["當是也","匿橋下","天下公共"],1,"看縣人躲在哪裡：「聞蹕，_____。」"],
+["第 7 句關鍵字：即走耳","見乘輿車騎，即走耳。","見乘輿車騎，","。（關鍵字：看見車騎就跑開罷了）",["即走耳","犯蹕","天下之平"],0,"看這句最後三個字：「見乘輿車騎，_____。」"],
+["第 8 句關鍵字：奏當","廷尉奏當，一人犯蹕，當罰金。","廷尉","，一人犯蹕，當罰金。（關鍵字：向皇上呈報判決）",["匿橋下","奏當","親驚"],1,"看第 8 句開頭：「廷尉_____，一人犯蹕，當罰金。」"],
+["第 9 句關鍵字：犯蹕","廷尉奏當，一人犯蹕，當罰金。","廷尉奏當，一人","，當罰金。（關鍵字：違反禁行規定）",["犯蹕","柔和","立誅之"],0,"看一人做了什麼事：「一人_____，當罰金。」"],
+["第 10 句關鍵字：當罰金","一人犯蹕，當罰金。","一人犯蹕，","。（關鍵字：依法判處罰金）",["上行","當罰金","即走耳"],1,"看最後的處罰關鍵字：「一人犯蹕，_____。」"],
+["第 11 句關鍵字：親驚","文帝怒曰：「此人親驚吾馬；","文帝怒曰：「此人","吾馬；」（關鍵字：直接驚嚇）",["親驚","屬之廷尉","當是也"],0,"看文帝說的第一句關鍵詞：「此人_____吾馬；」"],
+["第 12 句關鍵字：賴柔和","吾馬賴柔和，令他馬，固不敗傷我乎？","吾馬","，令他馬，固不敗傷我乎？（關鍵字：幸虧溫和柔順）",["聞蹕","賴柔和","更重之"],1,"看文帝說馬的特徵：「吾馬_____，令他馬……」"],
+["第 13 句關鍵字：乃當之罰金","而廷尉乃當之罰金！","而廷尉","！（關鍵字：竟然判他罰金）",["乃當之罰金","乘輿馬驚","天下之平"],0,"看第 13 句原文：「而廷尉_____！」"],
+["第 14 句關鍵字：天下公共","法者，天子所與天下公共也。","法者，天子所與","也。（關鍵字：與天下共有）",["匿橋下","天下公共","即走耳"],1,"看法律是誰共有的：「法者，天子所與_____也。」"],
+["第 15 句關鍵字：更重之","今法如此而更重之，是法不信於民也。","今法如此而","，是法不信於民也。（關鍵字：任意加重）",["更重之","上行","當罰金"],0,"看隨意加重刑罰是哪三個字：「今法如此而_____，」"],
+["第 16 句關鍵字：法不信於民","今法如此而更重之，是法不信於民也。","今法如此而更重之，是","也。（關鍵字：法律無法取信於民）",["奏當","法不信於民","賴柔和"],1,"看這句後半段的關鍵詞：「是_____也。」"],
+["第 17 句關鍵字：立誅之","且方其時，上使立誅之則已。","且方其時，上使","則已。（關鍵字：立刻處死）",["立誅之","犯蹕","天下公共"],0,"看當時若立刻處死是哪三個字：「上使_____則已。」"],
+["第 18 句關鍵字：天下之平","今既下廷尉，廷尉，天下之平也。","今既下廷尉，廷尉，","也。（關鍵字：天下公平執法的標準）",["匿橋下","天下之平","親驚"],1,"看廷尉的地位關鍵詞：「廷尉，_____也。」"],
+["第 19 句關鍵字：當是也","良久，上曰：「廷尉當是也。」","良久，上曰：「廷尉","。」",["當是也","更重之","即走耳"],0,"看皇上最後肯定廷尉的話：「廷尉_____。」"]
+];
+let i=0,stars=0,wrong=Array(Q.length).fill(0),done=Array(Q.length).fill(false),first=Array(Q.length).fill(false);
+const $=id=>document.getElementById(id);
+function render(){let q=Q[i];$("count").textContent=`第 ${i+1} 題／共 ${Q.length} 題`;$("stars").textContent=stars;$("bar").style.width=((i+1)/Q.length*100)+"%";$("title").textContent=q[0];$("passage").textContent="📖 課文提示："+q[1];$("sentence").innerHTML="";$("sentence").append(document.createTextNode(q[2]));let b=document.createElement("span");b.className="blank";b.textContent=done[i]?"（"+q[4][q[5]]+"）":"（　　　　　）";$("sentence").append(b,document.createTextNode(q[3]));$("opts").innerHTML="";q[4].forEach((v,j)=>{let x=document.createElement("button");x.textContent=["甲","乙","丙"][j]+"　"+v;if(done[i]){x.disabled=true;if(j===q[5])x.classList.add("correct")}else{x.onclick=()=>choose(j,x)}$("opts").append(x)});$("feedback").innerHTML=done[i]?'<div class="feedback good">答對了！獲得 1 顆星星 ⭐</div>':"";$("next").disabled=!done[i];$("next").textContent=i===Q.length-1?"查看通關結果 ✓":"下一題 →";$("prev").disabled=i===0}
+function choose(j,btn){let q=Q[i];if(j===q[5]){done[i]=true;first[i]=wrong[i]===0;stars++;render()}else{wrong[i]++;btn.disabled=true;btn.classList.add("wrong");$("feedback").innerHTML='<div class="feedback bad">再想一想喔！小提示：'+q[6]+'</div>'}}
+$("prev").onclick=()=>{if(i>0){i--;render()}};$("next").onclick=()=>{if(!done[i])return;if(i<Q.length-1){i++;render()}else finish()};$("read").onclick=()=>{if(!("speechSynthesis"in window)){alert("瀏覽器目前不支援語音朗讀");return}speechSynthesis.cancel();let q=Q[i];let u=new SpeechSynthesisUtterance(q[0]+"。"+q[2]+"空格。"+q[3]);u.lang="zh-TW";u.rate=.9;speechSynthesis.speak(u)};
+function finish(){$("game").hidden=true;$("summary").hidden=false;let rate=Math.round(first.filter(Boolean).length/Q.length*100);$("result").textContent=`完成 ${Q.length} 題，獲得 ${stars} 顆星星；一次答對率 ${rate}% 。`;$("review").innerHTML=Q.map((q,j)=>'<div class="review"><b>第 '+(j+1)+' 題・'+q[0]+'</b><br>'+q[2]+'【'+q[4][q[5]]+'】'+q[3]+'</div>').join("")}
+function restart(){i=0;stars=0;wrong=Array(Q.length).fill(0);done=Array(Q.length).fill(false);first=Array(Q.length).fill(false);$("summary").hidden=true;$("game").hidden=false;render()}$("again").onclick=restart;render();
+</script></body></html>

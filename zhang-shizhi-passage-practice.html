@@ -167,12 +167,12 @@
         </button>
       </div>
 
-      <!-- 逐句情境插圖：依題目切換對應的原創 SVG 圖示 -->
+      <!-- 逐句情境插圖區 -->
       <section
-        aria-label="課文逐句情境插圖"
-        class="bg-[#f6ebd4] rounded-2xl p-3 sm:p-4 mb-5 border border-[#e5d3b0] flex items-center justify-center"
+        aria-label="課文逐句插圖"
+        class="bg-[#f6ebd4] rounded-2xl p-4 sm:p-5 mb-5 border border-[#e5d3b0] flex flex-col items-center gap-4"
       >
-        <div id="sceneIllustration" class="w-40 h-28 sm:w-48 sm:h-32" aria-live="polite"></div>
+        <div id="sceneIllustration" class="w-full max-w-sm min-h-28 flex items-center justify-center" aria-label="課文情境插圖"></div>
       </section>
 
       <!-- 逐句原文與小註區 -->
@@ -224,7 +224,7 @@
       </div>
     </main>
 
-    <!-- 結算畫面（完成 19 題後顯示） -->
+    <!-- 結算畫面（完成 9 題後顯示） -->
     <section
       id="summaryStage"
       class="hidden bg-[#fffaf0] rounded-3xl p-6 sm:p-8 shadow-md border-2 border-[#e6d5b8] text-center"
@@ -417,7 +417,7 @@
         paragraphTitle: "第 2 句關鍵字：上行",
         passage: "原文：「上行出中渭橋，」（關鍵字：上行＝皇上出巡）",
         beforeBlank: "",
-        afterBlank: "出中渭橋，（關鍵字：皇上出巡）",
+        afterBlank: "出中渭橋，。（關鍵字：皇上出巡）",
         options: [
           { label: "甲", text: "上行" },
           { label: "乙", text: "匿橋下" },
@@ -696,7 +696,6 @@
     const progressBar = document.getElementById("progressBar");
     const scoreDisplay = document.getElementById("scoreDisplay");
     const paragraphBadge = document.getElementById("paragraphBadge");
-    const sceneIllustration = document.getElementById("sceneIllustration");
     const sentenceBox = document.getElementById("sentenceBox");
     const optionsContainer = document.getElementById("optionsContainer");
     const feedbackBox = document.getElementById("feedbackBox");
@@ -782,9 +781,9 @@
       progressBar.style.width = `${pct}%`;
       scoreDisplay.textContent = String(stars);
 
-      // 更新段落提示與句子
+      // 更新段落提示、逐句原文與填空句子
       paragraphBadge.textContent = q.paragraphTitle;
-      sceneIllustration.innerHTML = buildSceneSvg(q.scene);
+      document.getElementById("passageText").textContent = q.passage;
       renderSentence(q, solvedIndex);
 
       // 產生三個選項按鈕

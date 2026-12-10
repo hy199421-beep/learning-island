@@ -928,7 +928,7 @@ const mathCourses=[
 function openMathChapters(){
  const box=document.getElementById('topics');box.innerHTML='';
  document.getElementById('subline').textContent='南一版九年級上學期｜選擇章節開始學習';
- mathChapters.forEach((ch,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+ch.emoji+'</span><span><strong>'+ch.title+'</strong><small>'+ch.desc+'</small></span>';b.onclick=()=>i===0?window.open('math-similarity.html','_blank','noopener'):(i===1?window.open('math-circle.html','_blank','noopener'):startMathChapter(i));box.appendChild(b)});
+ mathChapters.forEach((ch,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+ch.emoji+'</span><span><strong>'+ch.title+'</strong><small>'+ch.desc+'</small></span>';b.onclick=()=>i===0?window.open('math-similarity.html','_blank','noopener'):(i===1?window.open('math-circle.html','_blank','noopener'):openThirdChapterSections());box.appendChild(b)});
  document.getElementById('practice').classList.remove('show');
 }
 
@@ -971,6 +971,21 @@ function openTrigOptions(){
  const box=document.getElementById('topics');box.innerHTML='';
  document.getElementById('subline').textContent='1-4｜三角函數入門：先看教學，再挑戰練習！';
  [['📘','教學','認識對邊、鄰邊、斜邊與 sin、cos、tan'],['✏️','練習','用五道題目檢查自己的理解']].forEach((t,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+t[0]+'</span><span><strong>'+t[1]+'</strong><small>'+t[2]+'</small></span>';b.onclick=()=>window.open('trig-intro.html','_blank','noopener');box.appendChild(b)});
+ document.getElementById('practice').classList.remove('show');
+}
+function openThirdChapterSections(){
+ const box=document.getElementById('topics');box.innerHTML='';
+ document.getElementById('subline').textContent='南一版九年級上學期｜第三章：選擇 3-1 開始學習';
+ const items=[
+  {emoji:'📐',title:'3-1｜推理與證明',desc:'分步練習幾何推理、證明與條件判讀',url:'math-reasoning-3-1.html'},
+  {emoji:'🧠',title:'第三章概念複習',desc:'原有幾何推理觀念選擇題',practice:true}
+ ];
+ items.forEach(item=>{
+  const b=document.createElement('button');b.className='topic';
+  b.innerHTML='<span class="emoji">'+item.emoji+'</span><span><strong>'+item.title+'</strong><small>'+item.desc+'</small></span>';
+  b.onclick=()=>item.practice?startMathChapter(2):window.open(item.url,'_blank','noopener');
+  box.appendChild(b);
+ });
  document.getElementById('practice').classList.remove('show');
 }
 function startMathChapter(i){

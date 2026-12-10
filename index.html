@@ -868,7 +868,7 @@ const mathChapters=[
 {q:'圓心到圓周上任一點的線段，稱為？',a:['直徑','半徑','弦','弧'],c:1,why:'圓心到圓周的距離是半徑。'},
 {q:'一個圓的直徑是 10 公分，半徑是多少？',a:['2 公分','5 公分','10 公分','20 公分'],c:1,why:'半徑是直徑的一半：10÷2＝5。'},
 {q:'通過圓心，而且兩端都在圓周上的線段是？',a:['半徑','弦','直徑','切線'],c:2,why:'通過圓心的弦就是直徑。'}]},
-{title:'第三章｜幾何推理',desc:'從已知條件找線索，練習說明圖形關係',emoji:'🧠',questions:[
+{title:'第三章｜3-1 推理與證明',desc:'點選直接進入 3-1 分步練習',emoji:'🧠',questions:[
 {q:'兩條直線相交時，形成的對頂角有什麼關係？',a:['一定相等','一定互補','一定是直角','一定不相等'],c:0,why:'兩直線相交形成的對頂角一定相等。'},
 {q:'三角形三個內角的角度合起來是多少？',a:['90°','180°','270°','360°'],c:1,why:'任何三角形的內角和都是 180°。'},
 {q:'解幾何題時，先把已知條件標在圖上，有什麼幫助？',a:['讓圖變漂亮','幫助整理線索','可以不用計算','答案會自動出現'],c:1,why:'把已知條件標示出來，有助於看出圖形關係。'}]},
@@ -928,7 +928,7 @@ const mathCourses=[
 function openMathChapters(){
  const box=document.getElementById('topics');box.innerHTML='';
  document.getElementById('subline').textContent='南一版九年級上學期｜選擇章節開始學習';
- mathChapters.forEach((ch,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+ch.emoji+'</span><span><strong>'+ch.title+'</strong><small>'+ch.desc+'</small></span>';b.onclick=()=>i===0?window.open('math-similarity.html','_blank','noopener'):(i===1?window.open('math-circle.html','_blank','noopener'):openThirdChapterSections());box.appendChild(b)});
+ mathChapters.forEach((ch,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+ch.emoji+'</span><span><strong>'+ch.title+'</strong><small>'+ch.desc+'</small></span>';b.onclick=()=>i===0?window.open('math-similarity.html','_blank','noopener'):(i===1?window.open('math-circle.html','_blank','noopener'):window.open('math-reasoning-3-1.html','_blank','noopener'));box.appendChild(b)});
  document.getElementById('practice').classList.remove('show');
 }
 

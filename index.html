@@ -857,6 +857,40 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
 .sale-tree-left{left:-2px}.sale-tree-right{right:-2px}
 .island-shop .shop-caption{position:relative;z-index:5;margin-top:2px;padding:4px 10px;border:2px solid #c18b4e;border-radius:18px;background:#fff0c9;color:#6c4528;font-weight:900;white-space:nowrap}
 @media(max-width:700px){.island-shop{left:35%;top:49%;width:125px}.sale-shop-art{transform:scale(.72);transform-origin:bottom center;margin-bottom:-34px}.island-shop .shop-caption{font-size:10px;padding:3px 7px}.fountain-entry{width:125px;height:185px}.checkin-clocktower{width:105px;height:143px;margin-bottom:20px}}
+
+/* 首頁中央積分商店：依使用者提供的 3D 小店參考圖重製 */
+.island-shop{left:37.5%;top:49%;width:190px;min-height:0;z-index:8;display:flex;flex-direction:column;align-items:center;justify-content:center;perspective:none;filter:drop-shadow(0 8px 7px #46613b66);text-decoration:none}
+.island-shop:hover{transform:translate(-50%,-54%) scale(1.05)}
+.sale-shop-art{position:relative;width:228px;height:198px;transform:scale(.86);transform-origin:bottom center;margin-bottom:-24px;filter:drop-shadow(0 5px 3px #34552f55)}
+.sale-board{position:absolute;z-index:6;top:0;left:50%;transform:translateX(-50%);width:142px;padding:7px 4px 9px;border:5px solid #f4d18a;border-radius:13px;background:linear-gradient(#ffbd3d,#f18a12);color:white;font:bold 29px/1 Arial,sans-serif;text-align:center;text-shadow:0 2px 1px #a75b1b;box-shadow:0 5px 0 #a96520,0 8px 9px #65421d55}
+.sale-shop-body{position:absolute;z-index:3;left:42px;right:42px;bottom:14px;height:112px;border:5px solid #087568;border-radius:10px 10px 4px 4px;background:linear-gradient(90deg,#087d70,#12ae9d 48%,#087d70);box-shadow:inset 7px 0 9px #ffffff25,inset -7px 0 9px #004e4733,0 8px 0 #76502e}
+.sale-awning{position:absolute;z-index:5;left:31px;right:31px;top:51px;height:51px;border:4px solid #d9eee0;border-radius:9px 9px 14px 14px;background:repeating-linear-gradient(90deg,#fff0c9 0 23px,#fff0c9 23px 27px,#1aaf9d 27px 50px,#1aaf9d 50px 54px);box-shadow:0 5px 0 #075c53}
+.sale-awning i{display:block;position:relative;float:left;width:14.28%;height:100%;border-radius:0 0 14px 14px;background:inherit}
+.sale-awning i:nth-child(even){background:#1aaf9d}
+.sale-door{position:absolute;left:14px;bottom:0;width:55px;height:81px;border:4px solid #98601d;border-bottom:0;border-radius:11px 11px 0 0;background:linear-gradient(90deg,#ffb52d,#f48b12);box-shadow:inset 4px 0 7px #fff5a455}
+.sale-door b{position:absolute;top:12px;left:50%;transform:translateX(-50%);padding:5px 4px;border:2px solid #a8d8b5;border-radius:50%;background:#d5f0d9;color:#26776b;font:bold 8px Arial}
+.sale-door i{position:absolute;right:6px;top:51px;width:7px;height:7px;border-radius:50%;background:#79502c;box-shadow:inset 2px 2px 2px #eac68d}
+.sale-window{position:absolute;right:13px;top:21px;width:67px;height:48px;border:4px solid #075f58;border-radius:9px;background:linear-gradient(135deg,#b8e5d9,#e3f3d6);display:flex;justify-content:space-around;padding:0 4px;overflow:hidden}
+.sale-window b{width:15px;height:14px;background:#f5c94e;clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%)}
+.sale-planter{position:absolute;right:9px;bottom:28px;width:76px;height:17px;border:3px solid #c86b12;border-radius:3px 3px 7px 7px;background:linear-gradient(#f9a11b,#e47b0a);display:flex;justify-content:space-around}
+.sale-planter i{position:relative;top:-15px;width:17px;height:24px;border-radius:90% 10% 90% 10%;background:linear-gradient(135deg,#b2e844,#4f9c15);transform:rotate(-25deg);box-shadow:inset -2px -2px 0 #397c1733}
+.sale-planter i:nth-child(2){height:30px;top:-20px;transform:rotate(20deg)}
+.sale-tree{position:absolute;z-index:2;bottom:18px;display:block;width:65px;height:150px}
+.sale-tree:before{content:"";position:absolute;bottom:0;left:27px;width:12px;height:80px;border-radius:7px;background:linear-gradient(90deg,#80502b,#b57b3e)}
+.sale-tree i,.sale-tree b,.sale-tree em,.sale-tree small{position:absolute;display:block;border-radius:50%;background:radial-gradient(circle at 35% 28%,#a9dc39,#5d9f0e 72%);box-shadow:inset -5px -5px 0 #397c1733,0 3px 4px #315a2633}
+.sale-tree-left{left:-4px}.sale-tree-left i{width:61px;height:61px;left:0;top:0}.sale-tree-left b{width:55px;height:55px;left:9px;top:42px}.sale-tree-left em{width:48px;height:48px;left:-5px;top:75px}.sale-tree-left small{width:42px;height:42px;left:17px;top:91px}
+.sale-tree-right{right:-5px;width:61px}
+.sale-tree-right:before{left:25px}
+.sale-tree-right i,.sale-tree-right b,.sale-tree-right em{left:5px;width:54px;height:48px;border-radius:48% 48% 42% 42%}
+.sale-tree-right i{top:3px;clip-path:polygon(50% 0,100% 100%,0 100%);border-radius:0}
+.sale-tree-right b{top:37px;width:60px;height:53px;left:1px}
+.sale-tree-right em{top:75px;width:65px;height:58px;left:-2px}
+.sale-pot{position:absolute;z-index:5;bottom:17px;font-size:24px;filter:drop-shadow(0 3px 2px #5d492d55)}
+.sale-pot-left{left:28px}.sale-pot-right{right:25px}
+.sale-platform{position:absolute;z-index:4;left:2px;right:2px;bottom:8px;height:19px;border:3px solid #8c562c;border-radius:12px;background:linear-gradient(#d8a65c,#a96a32);box-shadow:0 5px 0 #714625,inset 0 3px 4px #ffe0a0}
+.island-shop .shop-caption{position:relative;z-index:7;margin-top:0;padding:4px 10px;border:2px solid #c18b4e;border-radius:18px;background:linear-gradient(#fff8dc,#f2d18a);color:#6c4528;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #9b693c}
+@media(max-width:700px){.island-shop{left:35%;top:49%;width:150px}.sale-shop-art{transform:scale(.72);transform-origin:bottom center;margin-bottom:-38px}.island-shop .shop-caption{font-size:10px;padding:3px 7px}}
+
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>
@@ -892,9 +926,16 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
 <a class="island-shop" href="./shop.html" aria-label="進入歡樂積分商店" title="歡樂積分商店">
  <div class="sale-shop-art" aria-hidden="true">
   <div class="sale-board">SALE</div>
-  <div class="sale-awning"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="sale-shop-body"><span class="sale-door"></span><span class="sale-window"></span><span class="sale-planter">🌿</span></div>
-  <span class="sale-tree sale-tree-left">🌳</span><span class="sale-tree sale-tree-right">🌲</span>
+  <div class="sale-awning"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="sale-shop-body">
+   <span class="sale-door"><b>SALE</b><i></i></span>
+   <span class="sale-window"><b></b><b></b><b></b></span>
+   <span class="sale-planter"><i></i><i></i><i></i></span>
+  </div>
+  <span class="sale-tree sale-tree-left"><i></i><b></b><em></em><small></small></span>
+  <span class="sale-tree sale-tree-right"><i></i><b></b><em></em></span>
+  <span class="sale-pot sale-pot-left">🌱</span><span class="sale-pot sale-pot-right">🌿</span>
+  <span class="sale-platform"></span>
  </div>
  <span class="shop-caption">歡樂積分商店</span>
 </a>

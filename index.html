@@ -1225,7 +1225,7 @@ function researchLab(x,z){
   const bookshop=scene.children.find(o=>o.userData&&o.userData.isBookshop);
   const theatre=scene.children.find(o=>o.userData&&o.userData.isKahootStage);
   if(bookshop&&raycaster.intersectObject(bookshop,true).length){openVillage('cn');return;}
-  if(theatre&&raycaster.intersectObject(theatre,true).length){window.location.href='kahoot.html';return;}
+  if(theatre&&raycaster.intersectObject(theatre,true).length){openVillage('cn');return;}
  });
  function animate(t){
   requestAnimationFrame(animate);

@@ -825,7 +825,20 @@ body.cn-zoomed .tree-deco,
 body.cn-zoomed .village-label,
 body.cn-zoomed .header,
 body.cn-zoomed .welcome,
-body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style></head>
+body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* 中央噴水池時鐘：取代原打卡卡片，保留原學生簽到連結 */
+.fountain-entry{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:7;width:170px;height:190px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-decoration:none;color:#65472c;filter:drop-shadow(0 9px 6px #385d4266);transition:transform .2s,filter .2s}
+.fountain-entry:hover{transform:translate(-50%,-54%) scale(1.06);filter:drop-shadow(0 13px 8px #385d4288)}
+.fountain-clock{position:absolute;top:4px;z-index:4;width:65px;height:65px;border:7px solid #fff0bd;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 25%,#fff,#f8d36d 72%,#d99a43);box-shadow:0 5px 0 #a96d37,0 0 0 4px #ffffffaa;font-size:37px;animation:fountainTick 3s ease-in-out infinite}
+.fountain-bowl{position:relative;width:142px;height:66px;margin-bottom:34px;border:7px solid #d8f4ed;border-top:8px solid #fff1c4;border-radius:12px 12px 58px 58px;background:linear-gradient(180deg,#8de0df 0%,#36aeb4 58%,#247d8b 100%);box-shadow:0 10px 0 #287d70,0 14px 0 #b88a4c,inset 0 7px 0 #ffffff88}
+.fountain-bowl:before{content:"";position:absolute;left:13px;right:13px;top:-20px;height:25px;border:6px solid #f7df9b;border-bottom:0;border-radius:50% 50% 0 0;background:#56c5c8;box-shadow:0 4px 0 #8a6339}
+.fountain-bowl i,.fountain-bowl b,.fountain-bowl em{position:absolute;top:-42px;width:7px;height:29px;border-radius:100%;background:linear-gradient(#e9ffff,#4bc8d0);box-shadow:0 0 8px #bafaff;transform-origin:bottom;animation:waterJet 1.25s ease-in-out infinite}
+.fountain-bowl i{left:35px;transform:rotate(-20deg)}.fountain-bowl b{left:65px;top:-54px;height:39px;animation-delay:.2s}.fountain-bowl em{right:32px;transform:rotate(20deg);animation-delay:.4s}
+.fountain-spray{position:absolute;top:50px;width:8px;height:20px;border-radius:50%;background:#8ce8ec;opacity:.9;animation:waterDrop 1.4s ease-in-out infinite}.spray-left{left:27px}.spray-right{right:27px;animation-delay:.5s}
+.fountain-label{position:absolute;bottom:0;white-space:nowrap;padding:6px 14px;border:2px solid #d2a45d;border-radius:18px;background:linear-gradient(#fff8dc,#f2d18a);box-shadow:0 4px 0 #9b693c;font-size:14px;font-weight:1000}
+@keyframes fountainTick{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}@keyframes waterJet{0%,100%{opacity:.55;transform:scaleY(.65)}50%{opacity:1;transform:scaleY(1.18)}}@keyframes waterDrop{0%,100%{transform:translateY(5px) scale(.8);opacity:.35}50%{transform:translateY(-8px) scale(1.15);opacity:1}}
+@media(max-width:700px){.fountain-entry{transform:translate(-50%,-50%) scale(.82)}.fountain-entry:hover{transform:translate(-50%,-53%) scale(.86)}}
+</style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>
 <header class="header"><div class="brand"><span class="brand-icon">🏝️</span><div><h1>學習島</h1><p>每天一小步，能力大冒險！</p></div></div><a class="teacher-points-link" href="./teacher-points.html" aria-label="開啟教師積分管理">👩‍🏫 教師積分管理</a>
@@ -853,6 +866,12 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
 <section class="village v-en"><span class="trees">🌲 🌳</span><div class="buildings"><div class="house">🔤</div><div class="house">🗣️</div></div><button class="village-label" onclick="openVillage('en')">🔤 英文村</button></section>
 <section class="village v-special"><span class="trees">🌳 🌲</span><div class="buildings"><div class="house">🤝</div><div class="house">💡</div></div><button class="village-label" onclick="openVillage('special')">🤝 特需村</button></section>
 
+<a class="fountain-entry" href="./student-checkin-test.html" aria-label="進入學生打卡中心" title="學生打卡中心">
+ <span class="fountain-spray spray-left"></span><span class="fountain-spray spray-right"></span>
+ <span class="fountain-clock">⏰</span>
+ <span class="fountain-bowl"><i></i><b></b><em></em></span>
+ <span class="fountain-label">學生打卡中心</span>
+</a>
 <a class="island-shop" href="./shop.html" aria-label="進入歡樂積分商店"><div class="shop-roof"></div><div class="shop-front"><span class="shop-door">🚪</span><span class="shop-gift">🎁</span><span class="shop-sign">🏪 商店</span></div><span class="shop-caption">積分兌換獎勵</span></a>
 </div>
 

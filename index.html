@@ -1062,8 +1062,8 @@ if(canvas){
   const parts=scene.children.splice(firstChild),group=new THREE.Group();group.position.set(x,0,z);group.scale.setScalar(.72);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;group.add(part)});
   group.userData.isBookshop=true;
-  const bookHit=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.66),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
-  bookHit.position.set(0,.93,.965);bookHit.userData.clickTarget='bookshop';group.add(bookHit);group.userData.signHit=bookHit;
+  const bookHit=new THREE.Mesh(new THREE.PlaneGeometry(1.65,.46),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
+  bookHit.position.set(0,.93,.942);bookHit.userData.clickTarget='bookshop';group.add(bookHit);group.userData.signHit=bookHit;
   scene.add(group);
  }
  function kahootOperaStage(x,z){
@@ -1121,8 +1121,8 @@ if(canvas){
   const stageGroup=new THREE.Group();stageGroup.position.set(x,0,z);stageGroup.scale.setScalar(.62);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;stageGroup.add(part)});
   stageGroup.userData.isKahootStage=true;
-  const stageHit=new THREE.Mesh(new THREE.PlaneGeometry(1.82,.72),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
-  stageHit.position.set(0,1.52,1.72);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);stageGroup.userData.signHit=stageHit;
+  const stageHit=new THREE.Mesh(new THREE.PlaneGeometry(1.48,.49),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
+  stageHit.position.set(0,1.52,1.707);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);stageGroup.userData.signHit=stageHit;
   scene.add(stageGroup);
 }
 function chineseStreet(x,z){

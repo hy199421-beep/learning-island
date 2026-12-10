@@ -1061,7 +1061,10 @@ if(canvas){
   sign.position.set(x,.93,z+.94);scene.add(sign);
   const parts=scene.children.splice(firstChild),group=new THREE.Group();group.position.set(x,0,z);group.scale.setScalar(.72);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;group.add(part)});
-  group.userData.isBookshop=true;scene.add(group);
+  group.userData.isBookshop=true;
+  const bookHit=new THREE.Mesh(new THREE.BoxGeometry(5.8,4.2,4.8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
+  bookHit.position.set(0,1.85,0);bookHit.userData.clickTarget='bookshop';group.add(bookHit);
+  scene.add(group);
  }
  function kahootOperaStage(x,z){
   const firstChild=scene.children.length;
@@ -1117,7 +1120,10 @@ if(canvas){
   const parts=scene.children.splice(firstChild);
   const stageGroup=new THREE.Group();stageGroup.position.set(x,0,z);stageGroup.scale.setScalar(.62);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;stageGroup.add(part)});
-  stageGroup.userData.isKahootStage=true;scene.add(stageGroup);
+  stageGroup.userData.isKahootStage=true;
+  const stageHit=new THREE.Mesh(new THREE.BoxGeometry(7.2,6.1,6.6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
+  stageHit.position.set(0,2.25,0);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);
+  scene.add(stageGroup);
 }
 function chineseStreet(x,z){
  const start=scene.children.length,wall=mat(0xf0dfbd),red=mat(0x9c4938),wood=mat(0x70452f),g1=mat(0x277b65),g2=mat(0x398d75),gold=mat(0xe5bd65);

@@ -1230,7 +1230,7 @@ function researchLab(x,z){
    scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
    const w=hit.geometry.parameters.width||1,h=hit.geometry.parameters.height||1;
    const pts=[[-w/2,-h/2,0],[w/2,-h/2,0],[w/2,h/2,0],[-w/2,h/2,0]];
-   const projected=pts.map(p=>{const v=hit.localToWorld(new THREE.Vector3(...p));v.project(camera);return {x:(v.x+1)*innerWidth/2,y:(1-v.y)*innerHeight/2}});
+   const projected=pts.map(p=>{const v=hit.localToWorld(new THREE.Vector3(...p));v.project(camera);const rect=canvas.getBoundingClientRect();return {x:rect.left+(v.x+1)*rect.width/2,y:rect.top+(1-v.y)*rect.height/2}});
    const xs=projected.map(p=>p.x),ys=projected.map(p=>p.y);
    const pad=18,left=Math.min(...xs)-pad,right=Math.max(...xs)+pad,top=Math.min(...ys)-pad,bottom=Math.max(...ys)+pad;
    return event.clientX>=left&&event.clientX<=right&&event.clientY>=top&&event.clientY<=bottom;

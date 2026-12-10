@@ -816,7 +816,7 @@ body.cn-open .back{
   body.cn-open .topic .cn-status{display:none}
 }
 
-body.cn-zoomed .center{visibility:hidden;pointer-events:none}body.cn-zoomed .village-label{opacity:.35}</style></head>
+body.cn-zoomed .island-shop{visibility:hidden;opacity:0;pointer-events:none}body.cn-zoomed .village-label{opacity:.35}</style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>
 <header class="header"><div class="brand"><span class="brand-icon">🏝️</span><div><h1>學習島</h1><p>每天一小步，能力大冒險！</p></div></div><a class="teacher-points-link" href="./teacher-points.html" aria-label="開啟教師積分管理">👩‍🏫 教師積分管理</a>
@@ -1018,7 +1018,7 @@ if(canvas){
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,18,24);camera.lookAt(0,0,0);
  const homeCamera={position:new THREE.Vector3(0,18,24),target:new THREE.Vector3(0,0,0)};
  let cameraTween=null;
- window.zoomChineseVillage=()=>{cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-6,10,8),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,.5,-5)}};
+ window.zoomChineseVillage=()=>{cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-6,10,14),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,.5,-5)}};
  window.resetVillageCamera=()=>{document.body.classList.remove('cn-zoomed');cameraTween={start:performance.now(),duration:850,fromPos:camera.position.clone(),toPos:homeCamera.position.clone(),fromTarget:new THREE.Vector3(-6,.5,-5),toTarget:homeCamera.target.clone()}};
 
  scene.add(new THREE.HemisphereLight(0xffffff,0x65834d,2.1));
@@ -1145,7 +1145,7 @@ function researchLab(x,z){
  }
  function cart(x,z){box(x,.3,z,.65,.35,.42,mat(0xb73d2c));box(x,.55,z,.64,.12,.43,mat(0xf8eee0));for(let i=0;i<3;i++)box(x-.2+i*.2,.63,z,.09,.12,.44,mat(0xc83d32));for(const dx of [-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.08,8),mat(0x332d29));w.rotation.z=Math.PI/2;w.position.set(x+dx,.12,z);scene.add(w)}}
  const zones=[{x:-6,z:-5,c:0x24796a,wall:0xe5f2e8,roof:0x175f56},{x:6,z:-5,c:0x315fbd,wall:0xe5ebf7,roof:0x2459b4},{x:-6,z:5,c:0x7040b6,wall:0xe8e0f4,roof:0x6337a4},{x:6,z:5,c:0xb95032,wall:0xf3dfbd,roof:0xb94c2e}];
- zones.forEach((q,i)=>{const platform=new THREE.Mesh(new THREE.CylinderGeometry(i===0?4.15:3.35,i===0?4.3:3.5,.48,8),mat(q.c));platform.position.set(q.x,.03,q.z);platform.rotation.y=Math.PI/8;platform.castShadow=true;platform.receiveShadow=true;scene.add(platform);const top=new THREE.Mesh(new THREE.CylinderGeometry(i===0?3.95:3.15,i===0?3.95:3.15,.12,8),mat(q.wall));top.position.set(q.x,.32,q.z);top.rotation.y=Math.PI/8;scene.add(top);if(i===0){traditionalAcademy(q.x-1.65,.55+q.z-.25);kahootOperaStage(q.x+1.65,.55+q.z+.35)}else if(i===1){researchLab(q.x,.55+q.z);cart(q.x-.1,q.z+1.55)}else{house(q.x-.85,.55+q.z,q.wall,q.roof);house(q.x+.85,.45+q.z,q.wall,q.roof);cart(q.x-.1,q.z+1.55)}tree(q.x-2.65,q.z-1.9,.8);tree(q.x+2.6,q.z+1.7,.75)});
+ zones.forEach((q,i)=>{const platform=new THREE.Mesh(new THREE.CylinderGeometry(i===0?4.15:3.35,i===0?4.3:3.5,.48,8),mat(q.c));platform.position.set(q.x,.03,q.z);platform.rotation.y=Math.PI/8;platform.castShadow=true;platform.receiveShadow=true;scene.add(platform);const top=new THREE.Mesh(new THREE.CylinderGeometry(i===0?3.95:3.15,i===0?3.95:3.15,.12,8),mat(q.wall));top.position.set(q.x,.32,q.z);top.rotation.y=Math.PI/8;scene.add(top);if(i===0){traditionalAcademy(q.x-2.25,.55+q.z-.25);kahootOperaStage(q.x+2.25,.55+q.z+.35)}else if(i===1){researchLab(q.x,.55+q.z);cart(q.x-.1,q.z+1.55)}else{house(q.x-.85,.55+q.z,q.wall,q.roof);house(q.x+.85,.45+q.z,q.wall,q.roof);cart(q.x-.1,q.z+1.55)}tree(q.x-2.65,q.z-1.9,.8);tree(q.x+2.6,q.z+1.7,.75)});
  // 四座村莊各加入一位低多邊形 3D 可愛島民
  const islandResidents=[];
  function addResident(x,z,bodyColor,bellyColor,accent,kind){

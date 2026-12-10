@@ -1062,8 +1062,8 @@ if(canvas){
   const parts=scene.children.splice(firstChild),group=new THREE.Group();group.position.set(x,0,z);group.scale.setScalar(.72);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;group.add(part)});
   group.userData.isBookshop=true;
-  const bookHit=new THREE.Mesh(new THREE.BoxGeometry(5.8,4.2,4.8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
-  bookHit.position.set(0,2.75,0);bookHit.userData.clickTarget='bookshop';group.add(bookHit);
+  const bookHit=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.66),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
+  bookHit.position.set(0,.93,.965);bookHit.userData.clickTarget='bookshop';group.add(bookHit);group.userData.signHit=bookHit;
   scene.add(group);
  }
  function kahootOperaStage(x,z){
@@ -1121,8 +1121,8 @@ if(canvas){
   const stageGroup=new THREE.Group();stageGroup.position.set(x,0,z);stageGroup.scale.setScalar(.62);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;stageGroup.add(part)});
   stageGroup.userData.isKahootStage=true;
-  const stageHit=new THREE.Mesh(new THREE.BoxGeometry(7.2,6.1,6.6),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
-  stageHit.position.set(0,2.25,0);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);
+  const stageHit=new THREE.Mesh(new THREE.PlaneGeometry(1.82,.72),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
+  stageHit.position.set(0,1.52,1.72);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);stageGroup.userData.signHit=stageHit;
   scene.add(stageGroup);
 }
 function chineseStreet(x,z){
@@ -1160,7 +1160,7 @@ function researchLab(x,z){
  }
  function cart(x,z){box(x,.3,z,.65,.35,.42,mat(0xb73d2c));box(x,.55,z,.64,.12,.43,mat(0xf8eee0));for(let i=0;i<3;i++)box(x-.2+i*.2,.63,z,.09,.12,.44,mat(0xc83d32));for(const dx of [-.22,.22]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.11,.11,.08,8),mat(0x332d29));w.rotation.z=Math.PI/2;w.position.set(x+dx,.12,z);scene.add(w)}}
  const zones=[{x:-6,z:-5,c:0x24796a,wall:0xe5f2e8,roof:0x175f56},{x:6,z:-5,c:0x315fbd,wall:0xe5ebf7,roof:0x2459b4},{x:-6,z:5,c:0x7040b6,wall:0xe8e0f4,roof:0x6337a4},{x:6,z:5,c:0xb95032,wall:0xf3dfbd,roof:0xb94c2e}];
- zones.forEach((q,i)=>{const platform=new THREE.Mesh(new THREE.CylinderGeometry(i===0?4.15:3.35,i===0?4.3:3.5,.48,8),mat(q.c));platform.position.set(q.x,.03,q.z);platform.rotation.y=Math.PI/8;platform.castShadow=true;platform.receiveShadow=true;scene.add(platform);const top=new THREE.Mesh(new THREE.CylinderGeometry(i===0?3.95:3.15,i===0?3.95:3.15,.12,8),mat(q.wall));top.position.set(q.x,.32,q.z);top.rotation.y=Math.PI/8;scene.add(top);if(i===0){traditionalAcademy(q.x-2.25,.55+q.z-.25);kahootOperaStage(q.x+2.25,.55+q.z+.35)}else if(i===1){researchLab(q.x,.55+q.z);cart(q.x-.1,q.z+1.55)}else{house(q.x-.85,.55+q.z,q.wall,q.roof);house(q.x+.85,.45+q.z,q.wall,q.roof);cart(q.x-.1,q.z+1.55)}tree(q.x-2.65,q.z-1.9,.8);tree(q.x+2.6,q.z+1.7,.75)});
+ zones.forEach((q,i)=>{const platform=new THREE.Mesh(new THREE.CylinderGeometry(i===0?4.15:3.35,i===0?4.3:3.5,.48,8),mat(q.c));platform.position.set(q.x,.03,q.z);platform.rotation.y=Math.PI/8;platform.castShadow=true;platform.receiveShadow=true;scene.add(platform);const top=new THREE.Mesh(new THREE.CylinderGeometry(i===0?3.95:3.15,i===0?3.95:3.15,.12,8),mat(q.wall));top.position.set(q.x,.32,q.z);top.rotation.y=Math.PI/8;scene.add(top);if(i===0){traditionalAcademy(q.x-2.25,.55+q.z-.25);kahootOperaStage(q.x+2.25,.55+q.z+.35)}else if(i===1){researchLab(q.x,.55+q.z);cart(q.x-.1,q.z+1.55)}else{house(q.x-.85,.55+q.z,q.wall,q.roof);house(q.x+.85,.45+q.z,q.wall,q.roof);cart(q.x-.1,q.z+1.55)}tree(q.x-2.65,q.z-1.9,.8);if(i===0)tree(q.x+4.35,q.z+2.15,.62);else tree(q.x+2.6,q.z+1.7,.75)});
  // 四座村莊各加入一位低多邊形 3D 可愛島民
  const islandResidents=[];
  function addResident(x,z,bodyColor,bellyColor,accent,kind){
@@ -1227,11 +1227,11 @@ function researchLab(x,z){
   raycaster.setFromCamera(pointer,camera);
   const bookshop=scene.children.find(o=>o.userData&&o.userData.isBookshop);
   const theatre=scene.children.find(o=>o.userData&&o.userData.isKahootStage);
-  if(bookshop&&raycaster.intersectObject(bookshop,true).length){
+  if(bookshop&&bookshop.userData.signHit&&raycaster.intersectObject(bookshop.userData.signHit,false).length){
    if(!document.body.classList.contains('cn-zoomed')){openVillage('cn');return;}
    document.body.classList.remove('cn-zoomed');openVillage('cn',true);return;
   }
-  if(theatre&&raycaster.intersectObject(theatre,true).length){
+  if(theatre&&theatre.userData.signHit&&raycaster.intersectObject(theatre.userData.signHit,false).length){
    if(!document.body.classList.contains('cn-zoomed')){openVillage('cn');return;}
    window.location.href='kahoot.html';return;
   }

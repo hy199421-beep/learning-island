@@ -1018,7 +1018,7 @@ if(canvas){
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,18,24);camera.lookAt(0,0,0);
  const homeCamera={position:new THREE.Vector3(0,18,24),target:new THREE.Vector3(0,0,0)};
  let cameraTween=null;
- window.zoomChineseVillage=()=>{cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-6,10,14),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,.5,-5)}};
+ window.zoomChineseVillage=()=>{cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-6,6.2,8.5),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,1.15,-5.25)}};
  window.resetVillageCamera=()=>{document.body.classList.remove('cn-zoomed');cameraTween={start:performance.now(),duration:850,fromPos:camera.position.clone(),toPos:homeCamera.position.clone(),fromTarget:new THREE.Vector3(-6,.5,-5),toTarget:homeCamera.target.clone()}};
 
  scene.add(new THREE.HemisphereLight(0xffffff,0x65834d,2.1));

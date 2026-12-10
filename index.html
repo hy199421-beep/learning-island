@@ -1063,7 +1063,7 @@ if(canvas){
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;group.add(part)});
   group.userData.isBookshop=true;
   const bookHit=new THREE.Mesh(new THREE.BoxGeometry(5.8,4.2,4.8),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide}));
-  bookHit.position.set(0,1.85,0);bookHit.userData.clickTarget='bookshop';group.add(bookHit);
+  bookHit.position.set(0,2.75,0);bookHit.userData.clickTarget='bookshop';group.add(bookHit);
   scene.add(group);
  }
  function kahootOperaStage(x,z){

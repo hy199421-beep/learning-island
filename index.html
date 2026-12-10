@@ -816,7 +816,16 @@ body.cn-open .back{
   body.cn-open .topic .cn-status{display:none}
 }
 
-body.cn-zoomed .island-shop{visibility:hidden;opacity:0;pointer-events:none}body.cn-zoomed .village-label{opacity:.35}</style></head>
+body.cn-zoomed .island-shop,
+body.cn-zoomed .center,
+body.cn-zoomed .character-row,
+body.cn-zoomed .quest-banner,
+body.cn-zoomed .bottom,
+body.cn-zoomed .tree-deco,
+body.cn-zoomed .village-label,
+body.cn-zoomed .header,
+body.cn-zoomed .welcome,
+body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;pointer-events:none!important}</style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>
 <header class="header"><div class="brand"><span class="brand-icon">🏝️</span><div><h1>學習島</h1><p>每天一小步，能力大冒險！</p></div></div><a class="teacher-points-link" href="./teacher-points.html" aria-label="開啟教師積分管理">👩‍🏫 教師積分管理</a>
@@ -1018,8 +1027,8 @@ if(canvas){
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,18,24);camera.lookAt(0,0,0);
  const homeCamera={position:new THREE.Vector3(0,18,24),target:new THREE.Vector3(0,0,0)};
  let cameraTween=null;
- window.zoomChineseVillage=()=>{cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-6,6.2,8.5),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,1.15,-5.25)}};
- window.resetVillageCamera=()=>{document.body.classList.remove('cn-zoomed');cameraTween={start:performance.now(),duration:850,fromPos:camera.position.clone(),toPos:homeCamera.position.clone(),fromTarget:new THREE.Vector3(-6,.5,-5),toTarget:homeCamera.target.clone()}};
+ window.zoomChineseVillage=()=>{if(typeof islandResidents!=='undefined')islandResidents.forEach(r=>r.root.visible=false);cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-6,6.2,8.5),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,1.15,-5.25)}};
+ window.resetVillageCamera=()=>{document.body.classList.remove('cn-zoomed');if(typeof islandResidents!=='undefined')islandResidents.forEach(r=>r.root.visible=true);cameraTween={start:performance.now(),duration:850,fromPos:camera.position.clone(),toPos:homeCamera.position.clone(),fromTarget:new THREE.Vector3(-6,.5,-5),toTarget:homeCamera.target.clone()}};
 
  scene.add(new THREE.HemisphereLight(0xffffff,0x65834d,2.1));
  const sun=new THREE.DirectionalLight(0xfff3d6,3.2);sun.position.set(-8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);

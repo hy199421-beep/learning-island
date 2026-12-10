@@ -1220,6 +1220,24 @@ function researchLab(x,z){
  // 讓戲曲舞台可直接點選，其餘場景不攔截頁面操作。
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  canvas.style.pointerEvents='auto';canvas.style.cursor='pointer';
+ // 使用文件層級的螢幕座標判定招牌點擊，避免 canvas 層級或 3D 遮擋造成無法點選。
+ document.addEventListener('pointerdown',event=>{
+  if(!document.body.classList.contains('cn-zoomed'))return;
+  const bookshop=scene.children.find(o=>o.userData&&o.userData.isBookshop);
+  const theatre=scene.children.find(o=>o.userData&&o.userData.isKahootStage);
+  const hitScreen=(root)=>{
+   const hit=root&&root.userData&&root.userData.signHit;if(!hit)return false;
+   scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);
+   const w=hit.geometry.parameters.width||1,h=hit.geometry.parameters.height||1;
+   const pts=[[-w/2,-h/2,0],[w/2,-h/2,0],[w/2,h/2,0],[-w/2,h/2,0]];
+   const projected=pts.map(p=>{const v=hit.localToWorld(new THREE.Vector3(...p));v.project(camera);return {x:(v.x+1)*innerWidth/2,y:(1-v.y)*innerHeight/2}});
+   const xs=projected.map(p=>p.x),ys=projected.map(p=>p.y);
+   const pad=18,left=Math.min(...xs)-pad,right=Math.max(...xs)+pad,top=Math.min(...ys)-pad,bottom=Math.max(...ys)+pad;
+   return event.clientX>=left&&event.clientX<=right&&event.clientY>=top&&event.clientY<=bottom;
+  };
+  if(hitScreen(bookshop)){document.body.classList.remove('cn-zoomed');openVillage('cn',true);return;}
+  if(hitScreen(theatre)){window.location.href='kahoot.html';return;}
+ },true);
  canvas.addEventListener('pointerdown',event=>{
   const rect=canvas.getBoundingClientRect();
   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;

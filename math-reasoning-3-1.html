@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>九年級數學 3-1｜推理與證明</title>
+<meta name="claude:search" content="國中數學「推理與證明」逐步引導練習頁：五題幾何與代數證明（全等、相似、對摺、奇偶數、角度和），每題拆成小步驟，選對才進下一步，附提示按鈕與完整證明筆記。又稱：證明題鷹架、全等相似練習。">
+<style>
+:root{--bg:#f4f8fc;--card:#fff;--ink:#1f2933;--mut:#5b6b7a;--line:#d5e0ea;--btn:#1f6fb2;--btnink:#fff;--ok:#1d7a3a;--okbg:#e2f5e8;--bad:#a8321f;--badbg:#fbe6e1;--hi:#fff4cc;--fig:#1f2933}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10171e;--card:#19232d;--ink:#eaf1f7;--mut:#a6b6c4;--line:#334555;--btn:#6db3f2;--btnink:#0b2236;--ok:#7fd69a;--okbg:#1d3a28;--bad:#ff9d8a;--badbg:#442420;--hi:#3b3414;--fig:#eaf1f7}}
+:root[data-theme="dark"]{--bg:#10171e;--card:#19232d;--ink:#eaf1f7;--mut:#a6b6c4;--line:#334555;--btn:#6db3f2;--btnink:#0b2236;--ok:#7fd69a;--okbg:#1d3a28;--bad:#ff9d8a;--badbg:#442420;--hi:#3b3414;--fig:#eaf1f7}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.75 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;touch-action:manipulation}
+main{max-width:1180px;margin:0 auto;padding:16px}
+h1{margin:4px 0;font-size:28px}
+.sub{margin:0 0 10px;color:var(--mut)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px}
+details summary{font-weight:700;cursor:pointer;min-height:40px}
+.tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:10px 0}
+.tab{min-height:54px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:inherit;font-weight:800;cursor:pointer}
+.tab.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+.given{background:var(--hi);font-size:21px}
+.given b{display:inline-block;min-width:3.2em}
+svg{display:block;margin:6px auto;max-width:100%;height:auto;max-height:230px}
+svg .l{stroke:var(--fig);stroke-width:2;fill:none}
+svg .d{stroke:var(--mut);stroke-width:2;stroke-dasharray:6 4;fill:none}
+svg .r{stroke:var(--btn);stroke-width:3;fill:none}
+svg text{fill:var(--fig);font-size:16px;font-weight:700}
+.st{border-left:6px solid var(--btn)}
+.st.done{border-left-color:var(--ok)}
+.q{font-size:21px;font-weight:700;margin:0 0 8px}
+.opts{display:grid;gap:10px}
+.opt{min-height:58px;text-align:left;padding:8px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:20px;cursor:pointer}
+.opt.bad{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+.ans{background:var(--okbg);color:var(--ok);border-radius:12px;padding:8px 12px;font-weight:700}
+.hint{background:var(--hi);border-radius:12px;padding:8px 12px;margin-top:8px}
+.msg{color:var(--bad);font-weight:700;margin-top:8px}
+.hb{margin-top:10px;min-height:46px;padding:0 16px;border:2px solid var(--btn);border-radius:12px;background:transparent;color:var(--btn);font:inherit;font-weight:700;cursor:pointer}
+.pf{border:2px solid var(--ok);background:var(--okbg)}
+.pf h2{margin:0 0 6px;font-size:22px;color:var(--ok)}
+.pf p{margin:2px 0}
+.nx{display:block;width:100%;min-height:56px;margin-top:6px;border:0;border-radius:14px;background:var(--btn);color:var(--btnink);font:inherit;font-size:21px;font-weight:800;cursor:pointer}
+.c1{--c:#e8590c}.c2{--c:#1c7ed6}.c3{--c:#2f9e44}.c4{--c:#ae3ec9}
+.k{font-style:normal;font-weight:800;color:var(--c)}
+[data-n]{fill:none;stroke:none}
+[data-n].c1,[data-n].c2,[data-n].c3,[data-n].c4{stroke:var(--c);stroke-width:5;stroke-linecap:round}
+.pg.c1,.pg.c2,.pg.c3,.pg.c4{fill:var(--c);fill-opacity:.3;stroke:none}
+.dot{stroke:var(--fig);stroke-width:2}
+.dot.c1,.dot.c2,.dot.c3,.dot.c4{fill:var(--c);stroke:var(--c)}
+.fig svg{max-height:200px}
+@media (max-width:859px){.lcol .fig{display:none}}
+@media (min-width:860px){
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:16px;align-items:start}
+.lcol{position:sticky;top:calc(env(safe-area-inset-top,0px) + 10px);max-height:calc(100vh - 20px);overflow:auto}
+.lcol .fig svg{max-height:340px}
+.st .fig{display:none}
+}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px}
+.mode{min-height:50px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;font:inherit;font-weight:800;cursor:pointer}
+.mode.on{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+svg text.nn{font-size:14px;font-weight:600}
+.opts.im{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt.imo{text-align:center;padding:6px 8px}
+.imo svg{max-height:150px;margin:0 auto}
+.imo span{display:block;font-size:17px;color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>📐 九年級數學 3-1｜推理與證明</h1>
+<p class="sub" id="sub">本單元以分步引導練習推理與證明，選對才能進入下一步；卡住時可使用提示。</p>
+<div class="modes"><button class="mode on" id="m0" data-m="0">🟢 基礎題（提示多）</button><button class="mode" id="m1" data-m="1">🔴 進階變化題（文字提示少）</button></div>
+<div class="card"><details><summary>🧰 小錦囊（忘記時打開看）</summary>
+<p><b>全等性質</b>：SSS（三邊）、SAS（兩邊夾角）、ASA（兩角夾邊）、AAS（兩角一邊）。全等後「對應邊、對應角相等」。<br>
+<b>相似性質</b>：AA（兩組角相等）。相似後「對應邊成比例」。<br>
+<b>平行線</b>：內錯角相等。　<b>兩直線相交</b>：對頂角相等。<br>
+<b>對摺</b>：摺過去會完全重合，所以角相等、邊相等。<br>
+<b>奇偶數</b>：偶數＝2k，奇數＝2k＋1（k 是整數）。</p></details></div>
+<div class="tabs" id="tabs"></div>
+<div id="stage"></div>
+</main>
+<script>
+var PB=[
+{n:"①",t:"全等：證邊相等",g:["已知","△ABC 中，AB＝AC，BD⊥AC 於 D，CE⊥AB 於 E。","求證","BD＝CE。"],
+svg:'<svg viewBox="0 0 240 180"><polygon data-n="abd" class="pg" points="120,20 30,150 152,66"/><polygon data-n="ace" class="pg" points="120,20 210,150 88,66"/><polygon data-n="bcd" class="pg" points="30,150 210,150 152,66"/><polygon data-n="abc" class="pg" points="120,20 30,150 210,150"/><path class="l" d="M120 20L30 150H210ZM30 150L152 66M210 150L88 66"/><path data-n="ab" d="M120 20L30 150"/><path data-n="ac" d="M120 20L210 150"/><path data-n="bd" d="M30 150L152 66"/><path data-n="ce" d="M210 150L88 66"/><path data-n="angA" d="M104 43A28 28 0 0 0 136 43"/><path data-n="angD" d="M145 56L135 63L142 73"/><path data-n="angE" d="M95 56L105 63L98 73"/><text x="114" y="14">A</text><text x="14" y="164">B</text><text x="214" y="164">C</text><text x="158" y="64">D</text><text x="68" y="64">E</text></svg>',
+st:[
+{q:"想證 BD＝CE，要找哪兩個三角形全等？",o:["△ABD 與 △ACE","△ABD 與 △BCD","△ABC 與 △ACE"],a:0,im:[{abd:"c1",ace:"c2"},{abd:"c1",bcd:"c2"},{abc:"c1",ace:"c2"}],h:"BD 和 CE 各在哪個三角形裡？",e:"BD 在 △ABD，CE 在 △ACE。"},
+{q:"條件①：△ABD 與 △ACE 有一個共同的角，是哪個？",o:["∠B","∠A","∠C"],a:1,h:"兩個三角形都有頂點 A。",e:"∠A＝∠A（共同角）。"},
+{q:"條件②：BD⊥AC、CE⊥AB，所以 ∠ADB＝∠AEC＝幾度？",o:["60°","180°","90°"],a:2,h:"垂直就是直角。",e:"∠ADB＝∠AEC＝90°。"},
+{q:"條件③：已知 AB＝AC。兩個角加一個邊，是哪個全等性質？",o:["SSS","AAS","SAS"],a:1,h:"有「角、角、邊」三個條件。",e:"兩角一邊，所以用 AAS 全等性質。"},
+{q:"全等之後，為什麼 BD＝CE？",o:["對頂角相等","內錯角相等","對應邊相等"],a:2,h:"BD 與 CE 是全等三角形裡位置相同的邊。",e:"全等三角形的對應邊相等。"}],
+pf:["在 △ABD 與 △ACE 中，","∠A＝∠A（共同角）","∠ADB＝∠AEC＝90°","AB＝AC（已知）","∴ △ABD≅△ACE（AAS 全等性質）","故 BD＝CE（對應邊相等）。"]},
+{n:"②",t:"相似：證兩倍",g:["已知","平行四邊形 ABCD 中，E 為 BC 的中點，AE 與 BD 交於 F。","求證","AF＝2EF。"],
+svg:'<svg viewBox="0 0 280 160"><polygon data-n="fad" class="pg" points="103,97 70,30 250,30"/><polygon data-n="feb" class="pg" points="103,97 120,130 30,130"/><polygon data-n="fab" class="pg" points="103,97 70,30 30,130"/><polygon data-n="fed" class="pg" points="103,97 120,130 250,30"/><polygon data-n="abe" class="pg" points="70,30 30,130 120,130"/><polygon data-n="cdb" class="pg" points="210,130 250,30 30,130"/><path class="l" d="M70 30H250L210 130H30ZM70 30L120 130M30 130L250 30"/><path data-n="af" d="M70 30L103 97"/><path data-n="ef" d="M103 97L120 130"/><path data-n="ad" d="M70 30H250"/><path data-n="eb" d="M30 130H120"/><path data-n="afd" d="M95 81A18 18 0 0 1 120 90"/><path data-n="efb" d="M112 113A18 18 0 0 1 87 104"/><path data-n="daf" d="M92 30A22 22 0 0 1 80 50"/><path data-n="bef" d="M98 130A22 22 0 0 1 110 110"/><text x="60" y="24">A</text><text x="254" y="24">D</text><text x="214" y="150">C</text><text x="14" y="148">B</text><text x="114" y="150">E</text><text x="106" y="90">F</text></svg>',
+st:[
+{q:"想證 AF＝2EF，要找哪兩個三角形相似？",o:["△FAB 與 △FED","△FAD 與 △FEB","△ABE 與 △CDB"],a:1,im:[{fab:"c1",fed:"c2"},{fad:"c1",feb:"c2"},{abe:"c1",cdb:"c2"}],h:"AF 在 △FAD，EF 在 △FEB。",e:"AF 在 △FAD、EF 在 △FEB，就證這兩個相似。"},
+{q:"∠AFD 與 ∠EFB 是什麼角？",o:["內錯角","同位角","對頂角"],a:2,h:"AE 和 BD 兩條線交叉在 F。",e:"∠AFD＝∠EFB（對頂角相等）。"},
+{q:"因為 AD∥BC，∠DAF 與 ∠BEF 是什麼角？",o:["內錯角","對頂角","同旁內角"],a:0,h:"兩條平行線被 AE 這條線切過，找 Z 字形。",e:"∠DAF＝∠BEF（內錯角相等）。"},
+{q:"有兩組角相等，用哪個相似性質？",o:["SAS 相似","AA 相似","SSS 相似"],a:1,h:"兩個角，就是 A、A。",e:"△FAD～△FEB（AA 相似性質）。"},
+{q:"對應邊成比例：AF：EF＝AD：EB。因為 E 是 BC 中點，且 AD＝BC，所以 AD：EB＝？",o:["1：2","1：1","2：1"],a:2,h:"BC 是 EB 的 2 倍，AD＝BC。",e:"AD：EB＝2：1，所以 AF：EF＝2：1，即 AF＝2EF。"}],
+pf:["在 △FAD 與 △FEB 中，","∠AFD＝∠EFB（對頂角相等）","∠DAF＝∠BEF（AD∥BC，內錯角相等）","∴ △FAD～△FEB（AA 相似性質）","AF：EF＝AD：EB（對應邊成比例）","又 AD＝BC＝2EB，所以 AF：EF＝2：1","故 AF＝2EF。"]},
+{n:"③",t:"對摺：證邊相等",g:["已知","長方形 ABCD 沿對角線 BD 摺疊，C 點摺到 C′ 點，BC′ 交 AD 於 E。","求證","BE＝DE。"],
+svg:'<svg viewBox="20 -50 260 210"><polygon data-n="ebd" class="pg" points="125,30 50,130 250,30"/><path class="l" d="M50 30V130H250V30ZM50 130L250 30"/><path class="d" d="M50 130L170 -30L250 30"/><path data-n="ad" d="M50 30H250"/><path data-n="bc" d="M50 130H250"/><path data-n="be" d="M50 130L125 30"/><path data-n="de" d="M125 30H250"/><path data-n="dbc" d="M80 130A30 30 0 0 0 77 117"/><path data-n="dbe" d="M86 112A40 40 0 0 0 74 98"/><path data-n="edb" d="M220 30A30 30 0 0 0 223 43"/><text x="34" y="26">A</text><text x="34" y="150">B</text><text x="254" y="150">C</text><text x="254" y="26">D</text><text x="164" y="-38">C′</text><text x="116" y="22">E</text></svg>',
+st:[
+{q:"對摺後 C′ 在直線 BE 上。∠DBC 與 ∠DBE 的關係是？",o:["互補","相等","不一定"],a:1,h:"摺過去會完全重合。",e:"∠DBE＝∠DBC（對摺，角度重合）。"},
+{q:"長方形的 AD∥BC，∠EDB 與 ∠DBC 是什麼角？",o:["內錯角","對頂角","同位角"],a:0,h:"兩條平行線被 BD 切過，找 Z 字形。",e:"∠EDB＝∠DBC（內錯角相等）。"},
+{q:"∠DBE 和 ∠EDB 都等於 ∠DBC，所以它們？",o:["互餘","相等","不相等"],a:1,h:"都等於同一個角。",e:"∠EDB＝∠DBE。"},
+{q:"△EBD 有兩個角相等，哪兩邊相等？（等角對等邊）",o:["BD＝BE","BD＝DE","BE＝DE"],a:2,h:"∠EDB 的對邊是 BE，∠DBE 的對邊是 DE。",e:"∠EDB 對邊 BE，∠DBE 對邊 DE，所以 BE＝DE。"}],
+pf:["∵ △BCD 對摺到 △BC′D","∴ ∠DBE＝∠DBC（對摺）","又 AD∥BC，∴ ∠EDB＝∠DBC（內錯角相等）","故 ∠EDB＝∠DBE","∴ BE＝DE（等角對等邊）。"]},
+{n:"④",t:"代數：奇偶數",g:["求證","連續兩個整數的和是奇數。"],svg:'<svg viewBox="0 0 300 125"><circle data-n="n" class="dot" cx="50" cy="35" r="14"/><circle data-n="n" class="dot" cx="90" cy="35" r="14"/><circle data-n="n" class="dot" cx="130" cy="35" r="14"/><circle data-n="n" class="dot" cx="170" cy="35" r="14"/><circle data-n="m" class="dot" cx="50" cy="90" r="14"/><circle data-n="m" class="dot" cx="90" cy="90" r="14"/><circle data-n="m" class="dot" cx="130" cy="90" r="14"/><circle data-n="m" class="dot" cx="170" cy="90" r="14"/><circle data-n="one" class="dot" cx="210" cy="90" r="14"/><text x="195" y="41">n</text><text x="236" y="96">n＋1</text></svg>',
+st:[
+{q:"設較小的整數是 n，那較大的（連續）整數是？",o:["n＋1","n＋2","2n"],a:0,h:"連續就是只差 1。",e:"兩個連續整數：n 與 n＋1。"},
+{q:"兩數的和：n＋(n＋1)＝？",o:["2n","2n＋1","2n＋2"],a:1,h:"n 加 n 是 2n，再加 1。",e:"n＋(n＋1)＝2n＋1。"},
+{q:"n 是整數，2n 一定是什麼數？",o:["奇數","不一定","偶數"],a:2,h:"2 乘以任何整數，都是 2 的倍數。",e:"2n 是 2 的倍數，所以是偶數。"},
+{q:"偶數再加 1，也就是 2n＋1，是什麼數？",o:["奇數","偶數","不一定"],a:0,h:"偶數的下一個整數是奇數。",e:"2n＋1 是奇數，所以和是奇數。"}],
+pf:["設兩個連續整數為 n、n＋1（n 為整數）","和 ＝ n＋(n＋1) ＝ 2n＋1","其中 2n 為偶數，得 2n＋1 為奇數","故連續兩個整數的和為奇數。"]},
+{n:"⑤",t:"輔助線：角度和",g:["已知","P 為 △ABC 內部一點，連接 BC。","求證","∠BPC＝∠BAC＋∠ABP＋∠ACP。"],
+svg:'<svg viewBox="0 0 260 200"><polygon data-n="abc" class="pg" points="130,20 30,175 230,175"/><polygon data-n="pbc" class="pg" points="130,108 30,175 230,175"/><path class="l" d="M130 20L30 175M130 20L230 175M30 175L130 108L230 175"/><path class="d" d="M30 175H230"/><path data-n="a1" d="M112 49A34 34 0 0 0 148 49"/><path data-n="a2" d="M52 141A40 40 0 0 1 63 153"/><path data-n="a4" d="M73 146A52 52 0 0 1 82 175"/><path data-n="a3" d="M208 141A40 40 0 0 0 197 153"/><path data-n="a5" d="M187 146A52 52 0 0 0 178 175"/><path data-n="bpc" d="M110 121A24 24 0 0 0 150 121"/><text x="124" y="14">A</text><text x="14" y="190">B</text><text x="234" y="190">C</text><text x="124" y="98">P</text><text class="nn" x="125" y="68">1</text><text class="nn" x="68" y="134">2</text><text class="nn" x="90" y="164">4</text><text class="nn" x="184" y="134">3</text><text class="nn" x="164" y="164">5</text></svg>',
+st:[
+{q:"先看大三角形 △ABC。B 點的角（∠ABC）是由哪兩個小角合起來的？請點圖片。",o:["∠1＋∠2","∠2＋∠4","∠3＋∠5"],a:1,im:[{a1:"c1",a2:"c1"},{a2:"c1",a4:"c1"},{a3:"c1",a5:"c1"}],h:"線 BP 把 B 點的角切成兩塊，都在 B 點。",e:"∠ABC＝∠2＋∠4。"},
+{q:"C 點的角（∠ACB）是由哪兩個小角合起來的？請點圖片。",o:["∠1＋∠3","∠2＋∠4","∠3＋∠5"],a:2,im:[{a1:"c1",a3:"c1"},{a2:"c1",a4:"c1"},{a3:"c1",a5:"c1"}],h:"線 CP 把 C 點的角切成兩塊，都在 C 點。",e:"∠ACB＝∠3＋∠5。"},
+{q:"△ABC 的三個角是 ∠1、(∠2＋∠4)、(∠3＋∠5)。∠1＋∠2＋∠3＋∠4＋∠5＝？",o:["90°","360°","180°"],a:2,h:"三角形的內角和是固定的。",e:"∠1＋∠2＋∠3＋∠4＋∠5＝180°（三角形內角和）。"},
+{q:"再看小三角形 △PBC，三個角是 ∠4、∠5、∠BPC。∠4＋∠5＋∠BPC＝？",o:["180°","90°","360°"],a:0,h:"一樣是三角形的內角和。",e:"∠4＋∠5＋∠BPC＝180°（三角形內角和）。"},
+{q:"兩個式子都等於 180°，所以 ∠1＋∠2＋∠3＋∠4＋∠5＝∠4＋∠5＋∠BPC。兩邊同時減掉 ∠4＋∠5，剩下 ∠BPC＝？",o:["∠2＋∠3","∠1＋∠4＋∠5","∠1＋∠2＋∠3"],a:2,h:"左邊拿掉 ∠4 和 ∠5，還剩下哪些角？",e:"∠BPC＝∠1＋∠2＋∠3。"},
+{q:"最後把 ∠1、∠2、∠3 換回原本的名字。哪一組對應是對的？",o:["∠1＝∠BAC、∠2＝∠ACP、∠3＝∠ABP","∠1＝∠BAC、∠2＝∠ABP、∠3＝∠ACP","∠1＝∠ABP、∠2＝∠BAC、∠3＝∠ACP"],a:1,h:"∠1 在頂點 A；∠2 在 B 點、靠近 A 那一邊；∠3 在 C 點、靠近 A 那一邊。",e:"∠1＝∠BAC，∠2＝∠ABP，∠3＝∠ACP，所以 ∠BPC＝∠BAC＋∠ABP＋∠ACP。"}],
+pf:["在 △ABC 中，∠1＋∠2＋∠3＋∠4＋∠5＝180°（內角和）","在 △PBC 中，∠4＋∠5＋∠BPC＝180°（內角和）","因此 ∠1＋∠2＋∠3＋∠4＋∠5＝∠4＋∠5＋∠BPC","兩邊同時減去 ∠4＋∠5，得 ∠BPC＝∠1＋∠2＋∠3","故 ∠BPC＝∠BAC＋∠ABP＋∠ACP。"]}
+];
+var T1={abd:"c1",ace:"c2"},T2={fad:"c1",feb:"c2",afd:"c3",efb:"c3"},T3={fad:"c1",feb:"c2",afd:"c3",efb:"c3",daf:"c4",bef:"c4"};
+function M(a,b){var o={},k;for(k in a){o[k]=a[k]}for(k in b){o[k]=b[k]}return o}
+var HB=[
+[{c:{bd:"c1",ce:"c2"},w:{BD:"c1",CE:"c2","△ABD":"c1","△ACE":"c2"}},
+{c:M(T1,{angA:"c3"}),w:{"△ABD":"c1","△ACE":"c2"}},
+{c:M(T1,{angD:"c3",angE:"c3"}),w:{"∠ADB":"c1","∠AEC":"c2",BD:"c1",CE:"c2"}},
+{c:M(T1,{angA:"c3",angD:"c3",angE:"c3",ab:"c4",ac:"c4"}),w:{"AB＝AC":"c4"}},
+{c:M(T1,{bd:"c1",ce:"c2"}),w:{BD:"c1",CE:"c2","△ABD":"c1","△ACE":"c2"}}],
+[{c:{af:"c1",ef:"c2"},w:{AF:"c1",EF:"c2","△FAD":"c1","△FEB":"c2"}},
+{c:{fad:"c1",feb:"c2",afd:"c3",efb:"c3"},w:{"∠AFD":"c3","∠EFB":"c3"}},
+{c:T3,w:{"∠DAF":"c4","∠BEF":"c4"}},
+{c:T3,w:{}},
+{c:{fad:"c1",feb:"c2",ad:"c1",eb:"c2",af:"c1",ef:"c2"},w:{AF:"c1",EF:"c2",AD:"c1",EB:"c2"}}],
+[{c:{dbc:"c1",dbe:"c1"},w:{"∠DBC":"c1","∠DBE":"c1"}},
+{c:{edb:"c2",dbc:"c2",ad:"c4",bc:"c4"},w:{"∠EDB":"c2","∠DBC":"c2","AD∥BC":"c4"}},
+{c:{dbe:"c2",edb:"c2",dbc:"c2"},w:{"∠DBE":"c2","∠EDB":"c2","∠DBC":"c2"}},
+{c:{ebd:"c3",be:"c1",de:"c2",edb:"c1",dbe:"c2"},w:{"△EBD":"c3","∠EDB":"c1","∠DBE":"c2",BE:"c1",DE:"c2"}}],
+[{c:{n:"c1",m:"c2",one:"c2"},w:{"n＋1":"c2",n:"c1"}},
+{c:{n:"c3",m:"c3",one:"c1"},w:{}},
+{c:{n:"c3",m:"c3"},w:{"2n":"c3"}},
+{c:{n:"c3",m:"c3",one:"c1"},w:{"2n":"c3"}}],
+[{c:{},w:{}},
+{c:{},w:{}},
+{c:{abc:"c3",a1:"c4",a2:"c1",a4:"c1",a3:"c2",a5:"c2"},w:{"△ABC":"c3"}},
+{c:{pbc:"c3",a4:"c1",a5:"c2",bpc:"c4"},w:{"△PBC":"c3","∠BPC":"c4"}},
+{c:{a1:"c4",a2:"c1",a3:"c2",bpc:"c3"},w:{"∠BPC":"c3","∠1":"c4","∠2":"c1","∠3":"c2"}},
+{c:{a1:"c4",a2:"c1",a3:"c2"},w:{"∠1":"c4","∠2":"c1","∠3":"c2","∠BAC":"c4","∠ABP":"c1","∠ACP":"c2"}}]
+];
+function col(s,w){var k=Object.keys(w||{}).sort(function(a,b){return b.length-a.length});if(!k.length){return s}var re=new RegExp(k.map(function(x){return x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}).join("|"),"g");return s.replace(re,function(m){return '<i class="k '+w[m]+'">'+m+'</i>'})}
+function D(n,xs,y){return xs.map(function(x){return '<circle data-n="'+n+'" class="dot" cx="'+x+'" cy="'+y+'" r="14"/>'}).join("")}
+var PA=[
+{n:"進①",t:"全等延伸：AE＝AD、BE＝CD",g:["已知","△ABC 中，AB＝AC，BD⊥AC 於 D，CE⊥AB 於 E（和基礎①同一張圖）。","求證","AE＝AD，且 BE＝CD。"],svg:PB[0].svg.replace("</svg>",'<path data-n="ae" d="M120 20L88 66"/><path data-n="ad" d="M120 20L152 66"/><path data-n="be" d="M30 150L88 66"/><path data-n="cd" d="M210 150L152 66"/></svg>'),
+st:[
+{q:"AE 在 △ACE 裡，AD 在 △ABD 裡。要證 AE＝AD，先證哪兩個三角形全等？",o:["△ABD 與 △BCD","△ABD 與 △ACE","△ABC 與 △ADE"],a:1,h:"AD 和 AE 各屬於哪個三角形？",e:"先證 △ABD≅△ACE（基礎①證過）。"},
+{q:"△ABD 與 △ACE：AB＝AC（已知）、∠A＝∠A（共同角）、∠ADB＝∠AEC＝90°。用哪個全等性質？",o:["SSS","SAS","AAS"],a:2,h:"兩個角、一個邊。",e:"AAS 全等性質，所以 △ABD≅△ACE。"},
+{q:"全等之後，哪兩條邊是對應邊（所以相等）？",o:["AD 與 CE","AD 與 AE","BD 與 AE"],a:1,h:"頂點對應：A↔A、B↔C、D↔E。",e:"AD 對應 AE，所以 AD＝AE。"},
+{q:"再證 BE＝CD：BE＝AB－AE，CD＝AC－AD。因為 AB＝AC、AE＝AD，所以？",o:["BE＝CD（相等的數減相等的數，差相等）","BE＝AB","BE＞CD"],a:0,h:"相同的數，減去相同的數。",e:"BE＝AB－AE＝AC－AD＝CD。"}],
+pf:["在 △ABD 與 △ACE 中，","AB＝AC（已知）","∠A＝∠A（共同角）","∠ADB＝∠AEC＝90°","∴ △ABD≅△ACE（AAS 全等性質）","故 AD＝AE（對應邊相等）","BE＝AB－AE＝AC－AD＝CD。"]},
+{n:"進②",t:"相似延伸：求 BF",g:["已知","平行四邊形 ABCD 中，E 為 BC 的中點，AE 與 BD 交於 F，BD＝12（和基礎②同一張圖）。","求","BF 是多少？"],svg:PB[1].svg.replace("</svg>",'<path data-n="bf" d="M30 130L103 97"/><path data-n="fd" d="M103 97L250 30"/></svg>'),
+st:[
+{q:"BF 和 FD 分別在哪兩個三角形裡？要用哪兩個三角形相似？",o:["△FAB 與 △FED","△FAD 與 △FEB","△ABD 與 △EBD"],a:1,h:"FB 在 △FEB，FD 在哪個三角形？",e:"FD 在 △FAD，FB 在 △FEB，用 △FAD～△FEB（基礎②證過）。"},
+{q:"E 是 BC 的中點，AD＝BC，所以 AD：EB＝？",o:["1：2","2：1","1：1"],a:1,h:"BC 是 EB 的幾倍？",e:"AD：EB＝BC：EB＝2：1。"},
+{q:"對應邊成比例：FD：FB＝AD：EB＝2：1。所以 FD 和 BF 的關係是？",o:["FD＝BF","FD＝2BF","BF＝2FD"],a:1,h:"比是 2：1，哪一條比較長？",e:"FD＝2BF。"},
+{q:"BD＝BF＋FD＝BF＋2BF＝3BF＝12，所以 BF＝？",o:["3","4","6"],a:1,h:"12 除以 3。",e:"BF＝12÷3＝4。"}],
+pf:["△FAD～△FEB（AA 相似性質）","AD：EB＝BC：EB＝2：1","FD：FB＝AD：EB＝2：1，所以 FD＝2BF","BD＝BF＋FD＝3BF＝12","故 BF＝4。"]},
+{n:"進③",t:"對摺延伸：求角度",g:["已知","長方形 ABCD 沿對角線 BD 摺疊，C 點摺到 C′，BC′ 交 AD 於 E，∠DBC＝30°（和基礎③同一張圖）。","求","∠BED 是幾度？"],svg:PB[2].svg.replace("</svg>",'<path data-n="bed" d="M151 30A26 26 0 0 1 109 51"/></svg>'),
+st:[
+{q:"對摺後，∠DBE 和 ∠DBC 一樣大。∠DBE＝？",o:["30°","60°","90°"],a:0,h:"對摺會完全重合。",e:"∠DBE＝∠DBC＝30°（對摺）。"},
+{q:"AD∥BC，∠EDB 與 ∠DBC 是內錯角。∠EDB＝？",o:["60°","30°","150°"],a:1,h:"內錯角相等。",e:"∠EDB＝∠DBC＝30°。"},
+{q:"在 △EBD 中，∠BED＝180°－∠DBE－∠EDB＝？",o:["100°","110°","120°"],a:2,h:"180°－30°－30°。",e:"∠BED＝180°－30°－30°＝120°。"}],
+pf:["∠DBE＝∠DBC＝30°（對摺）","∠EDB＝∠DBC＝30°（AD∥BC，內錯角相等）","∠BED＝180°－30°－30°＝120°（△EBD 內角和）。"]},
+{n:"進④",t:"代數延伸：連續三個整數",g:["求證","連續三個整數的和是 3 的倍數。"],svg:'<svg viewBox="0 0 330 150">'+D("r1",[50,90,130,170],30)+D("r2",[50,90,130,170],75)+D("x2",[210],75)+D("r3",[50,90,130,170],120)+D("x3",[210,250],120)+'<text x="198" y="36">n</text><text x="236" y="81">n＋1</text><text x="278" y="126">n＋2</text></svg>',
+st:[
+{q:"設連續三個整數中最小的是 n，另外兩個是？",o:["n＋2、n＋4","n＋1、n＋2","2n、3n"],a:1,h:"連續就是一個比一個多 1。",e:"三個連續整數：n、n＋1、n＋2。"},
+{q:"n＋(n＋1)＋(n＋2)＝？",o:["3n＋1","3n＋2","3n＋3"],a:2,h:"3 個 n，再加 1＋2。",e:"和＝3n＋3。"},
+{q:"3n＋3 每一項都有 3，提出 3 之後是？",o:["3(n＋1)","3(n＋3)","3n(n＋1)"],a:0,h:"每一項都除以 3。",e:"3n＋3＝3(n＋1)。"},
+{q:"n＋1 是整數，所以 3(n＋1) 是？",o:["偶數","3 的倍數","不一定"],a:1,h:"3 乘以任何整數。",e:"3 乘以整數，是 3 的倍數。"}],
+pf:["設三個連續整數為 n、n＋1、n＋2（n 為整數）","和＝n＋(n＋1)＋(n＋2)＝3n＋3","＝3(n＋1)，其中 n＋1 為整數","故連續三個整數的和是 3 的倍數。"]},
+{n:"進⑤",t:"角度和延伸：求角度",g:["已知","P 為 △ABC 內部一點，連接 BC，∠BPC＝130°，∠BAC＝60°，∠ABP＝40°（和基礎⑤同一張圖）。","求","∠ACP 是幾度？"],svg:PB[4].svg.replace(/<text class="nn"[^>]*>\d<\/text>/g,""),
+st:[
+{q:"已知 ∠BPC＝∠BAC＋∠ABP＋∠ACP（基礎⑤證過）。代入數字，哪一個式子是對的？",o:["130°＝60°－40°＋∠ACP","130°＝60°＋40°＋∠ACP","60°＝130°＋40°＋∠ACP"],a:1,h:"照原式，把 ∠BPC、∠BAC、∠ABP 的度數放進去。",e:"130°＝60°＋40°＋∠ACP。"},
+{q:"先把已知的兩個角加起來：60°＋40°＝？",o:["90°","100°","110°"],a:1,h:"60＋40。",e:"60°＋40°＝100°，所以 130°＝100°＋∠ACP。"},
+{q:"130°＝100°＋∠ACP，所以 ∠ACP＝130°－100°＝？",o:["20°","40°","30°"],a:2,h:"130－100。",e:"∠ACP＝30°。"}],
+pf:["∠BPC＝∠BAC＋∠ABP＋∠ACP（基礎⑤）","130°＝60°＋40°＋∠ACP","130°＝100°＋∠ACP","∠ACP＝130°－100°＝30°。"]}
+];
+var DOT={r1:"c3",r2:"c3",r3:"c3",x2:"c3",x3:"c3"};
+var HA=[
+[{c:{ae:"c2",ad:"c1"},w:{AE:"c2",AD:"c1","△ACE":"c2","△ABD":"c1"}},
+{c:{abd:"c1",ace:"c2",angA:"c3",angD:"c3",angE:"c3",ab:"c4",ac:"c4"},w:{"△ABD":"c1","△ACE":"c2","AB＝AC":"c4","∠A＝∠A":"c3","∠ADB＝∠AEC":"c3"}},
+{c:{abd:"c1",ace:"c2",ad:"c1",ae:"c2"},w:{}},
+{c:{be:"c1",cd:"c1",ae:"c3",ad:"c3"},w:{BE:"c1",CD:"c1",AE:"c3",AD:"c3"}}],
+[{c:{bf:"c2",fd:"c1"},w:{BF:"c2",FD:"c1"}},
+{c:{fad:"c1",feb:"c2",ad:"c1",eb:"c2"},w:{AD:"c1",EB:"c2"}},
+{c:{fad:"c1",feb:"c2",fd:"c1",bf:"c2",ad:"c1",eb:"c2"},w:{FD:"c1",FB:"c2",BF:"c2",AD:"c1",EB:"c2"}},
+{c:{bf:"c2",fd:"c1"},w:{BF:"c2",FD:"c1"}}],
+[{c:{dbc:"c1",dbe:"c1"},w:{"∠DBE":"c1","∠DBC":"c1"}},
+{c:{edb:"c2",dbc:"c2",ad:"c4",bc:"c4"},w:{"∠EDB":"c2","∠DBC":"c2","AD∥BC":"c4"}},
+{c:{ebd:"c3",dbe:"c1",edb:"c2",bed:"c4"},w:{"△EBD":"c3","∠BED":"c4","∠DBE":"c1","∠EDB":"c2"}}],
+[{c:{r1:"c1",r2:"c2",x2:"c2",r3:"c4",x3:"c4"},w:{n:"c1"}},
+{c:{r1:"c3",r2:"c3",r3:"c3",x2:"c1",x3:"c1"},w:{}},
+{c:DOT,w:{}},
+{c:DOT,w:{}}],
+[{c:{bpc:"c3",a1:"c4",a2:"c1",a3:"c2"},w:{"∠BPC":"c3","∠BAC":"c4","∠ABP":"c1","∠ACP":"c2"}},
+{c:{a1:"c4",a2:"c1"},w:{"60°":"c4","40°":"c1"}},
+{c:{bpc:"c3",a3:"c2"},w:{"130°":"c3","∠ACP":"c2"}}]
+];
+var P=PB,HL=HB,MODE=0,PROGS=[[0,0,0,0,0],[0,0,0,0,0]],prog=PROGS[0],cur=0,wrong=0;
+function setMode(m){MODE=m;P=m?PA:PB;HL=m?HA:HB;prog=PROGS[m];cur=0;$("m0").className="mode"+(m?"":" on");$("m1").className="mode"+(m?" on":"");$("sub").textContent=m?"進階題：由基礎題變化而來，圖有顏色提示，文字提示比較少；卡住就按「💡 提示」，答錯 3 次也會自動出現提示。":"每題分成小步驟。選對了才會往下走；卡住就按「💡 提示」。";render();window.scrollTo(0,0)}
+function $(i){return document.getElementById(i)}
+function tabs(){$("tabs").style.gridTemplateColumns="repeat("+P.length+",1fr)";$("tabs").innerHTML=P.map(function(p,i){return '<button class="tab'+(i===cur?" on":"")+'" data-t="'+i+'">'+(prog[i]>=p.st.length?"✔":p.n)+'</button>'}).join("")}
+function stepHTML(j){
+var p=P[cur],s=p.st[j],w=HL[cur][j].w;
+if(j<prog[cur]){return '<div class="card st done"><p class="q">第 '+(j+1)+' 步：'+col(s.q,w)+'</p><div class="ans">✅ '+s.o[s.a]+'<br>'+col(s.e,w)+'</div></div>'}
+return '<div class="card st" id="act"><p class="q">第 '+(j+1)+' 步：'+col(s.q,w)+'</p>'+(s.im?'':'<div class="fig">'+p.svg+'</div>')+'<div class="opts'+(s.im?' im':'')+'">'+s.o.map(function(t,k){return '<button class="opt'+(s.im?' imo':'')+'" data-k="'+k+'">'+(s.im?p.svg+'<span>'+t+'</span>':t)+'</button>'}).join("")+'</div><div id="fx"></div><button class="hb" id="hb">💡 提示</button></div>'}
+function render(){
+var p=P[cur],h='<div class="split"><div class="lcol"><div class="card given"><h2 style="margin:0 0 4px;font-size:22px">'+p.n+' '+p.t+'</h2>';
+for(var i=0;i<p.g.length;i+=2){h+='<div><b>'+p.g[i]+'：</b>'+p.g[i+1]+'</div>'}
+h+='<div id="lf" class="fig">'+p.svg+'</div></div></div><div class="rcol">';
+for(var j=0;j<=Math.min(prog[cur],p.st.length-1);j++){h+=stepHTML(j)}
+if(prog[cur]>=p.st.length){
+h+='<div class="card pf"><h2>🎉 完成！完整證明</h2>'+p.pf.map(function(l){return '<p>'+l+'</p>'}).join("")+'</div>';
+if(cur<P.length-1){h+='<button class="nx" data-t="'+(cur+1)+'">下一題 ➜</button>'}else if(!MODE){h+='<button class="nx" data-m="1">🔴 去挑戰進階題 ➜</button>'}
+}
+h+='</div></div>';$("stage").innerHTML=h;wrong=0;tabs();
+var A=$("act"),L=$("lf"),H=HL[cur][Math.min(prog[cur],p.st.length-1)].c;[L,A].forEach(function(r){if(!r){return}for(var n in H){[].forEach.call(r.querySelectorAll('[data-n="'+n+'"]'),function(el){el.classList.add(H[n])})}});if(A){var S=P[cur].st[prog[cur]];if(S.im){S.im.forEach(function(m,k){var b=A.querySelector('.opt[data-k="'+k+'"]');for(var q in m){[].forEach.call(b.querySelectorAll('[data-n="'+q+'"]'),function(el){el.classList.add(m[q])})}})}}
+}
+function go(i){cur=i;render();window.scrollTo(0,0)}
+document.addEventListener("click",function(e){
+var mm=e.target.closest("[data-m]");if(mm){return setMode(+mm.dataset.m)}
+var t=e.target.closest("[data-t]");if(t){return go(+t.dataset.t)}
+if(e.target.id==="hb"){var s=P[cur].st[prog[cur]];$("fx").innerHTML='<div class="hint">💡 '+col(s.h,HL[cur][prog[cur]].w)+'</div>';return}
+var b=e.target.closest(".opt");if(!b){return}
+var s2=P[cur].st[prog[cur]];
+if(+b.dataset.k===s2.a){prog[cur]++;render();var a=$("act");if(a){a.scrollIntoView({block:"center",behavior:"smooth"})}else{window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}}
+else{b.classList.add("bad");b.disabled=true;wrong++;$("fx").innerHTML='<div class="msg">再想想看～</div>'+(wrong>=(MODE?3:2)?'<div class="hint">💡 '+col(s2.h,HL[cur][prog[cur]].w)+'</div>':"")}
+});
+render();
+</script>
+</body>
+</html>

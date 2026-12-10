@@ -888,8 +888,26 @@ const quiz=[
 let activeQuiz=0,answered=false,currentVillage='';
 let activeQuestions=quiz;const store=JSON.parse(localStorage.getItem('learningIsland')||'{"stars":0,"done":0,"today":0}');
 function sync(){document.getElementById('stars').textContent=store.stars;document.getElementById('done').textContent=store.done;document.getElementById('today').textContent=store.today}
-function openVillage(key){currentVillage=key;document.body.classList.toggle('cn-open',key==='cn');document.body.classList.toggle('math-open',key==='math');document.getElementById('cnDetail').classList.remove('show');const d=data[key];const lines={cn:'語文精靈：出發去文字森林，找找文章裡的寶藏！',math:'數學博士：準備好了嗎？一起破解數字謎題！',en:'語文精靈：Let’s go！今天來收集英文單字吧！',special:'勇氣夥伴：每一次練習，都是更棒的自己！'};const buddyLineElement=document.getElementById('buddyLine');if(buddyLineElement)buddyLineElement.innerHTML=lines[key];document.getElementById('modalTitle').textContent=d.title;document.getElementById('subline').textContent=d.desc;document.getElementById('practice').classList.remove('show');const box=document.getElementById('topics');box.innerHTML='';d.topics.forEach((t,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+t[0]+'</span><span><strong>'+t[1]+'</strong><small>'+t[2]+'</small></span>';b.onclick=()=>key==='cn'?openLesson(i):(key==='math'&&i===2?openMathChapters():startPractice(i));if(key==='cn'){b.innerHTML='<span class="cn-code">L0'+(i+1)+'</span><span class="emoji">'+t[0]+'</span><strong>'+t[1]+'</strong><span class="cn-status">● ● ● ●<br>未修練</span>'}box.appendChild(b)});document.getElementById('modal').classList.add('show')}
-function closeModal(){document.getElementById('modal').classList.remove('show');document.body.classList.remove('cn-open','math-open');document.getElementById('topics').style.display='grid';document.getElementById('cnDetail').classList.remove('show')}
+function openVillage(key,fromChoice=false){
+if(key==='cn'&&!fromChoice){
+ window.zoomChineseVillage?.();
+ currentVillage='cn';
+ document.body.classList.remove('cn-open','math-open');
+ document.getElementById('modalTitle').textContent='📚 國文村';
+ document.getElementById('subline').textContent='歡迎來到國文村！請選擇想前往的地方。';
+ const topics=document.getElementById('topics');topics.innerHTML='';
+ const choices=[
+  {emoji:'📚',title:'國文書坊',desc:'閱讀課文、國字注音與課程練習',action:()=>openVillage('cn',true)},
+  {emoji:'🎭',title:'Kahoot 劇院',desc:'進入測驗專區，參加課堂闖關',action:()=>window.location.href='kahoot.html'}
+ ];
+ choices.forEach(item=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+item.emoji+'</span><span><strong>'+item.title+'</strong><small>'+item.desc+'</small></span>';b.addEventListener('click',item.action);topics.appendChild(b)});
+ document.getElementById('practice').classList.remove('show');
+ document.getElementById('cnDetail').classList.remove('show');
+ document.getElementById('modal').classList.add('show');
+ return;
+}
+currentVillage=key;document.body.classList.toggle('cn-open',key==='cn');document.body.classList.toggle('math-open',key==='math');document.getElementById('cnDetail').classList.remove('show');const d=data[key];const lines={cn:'語文精靈：出發去文字森林，找找文章裡的寶藏！',math:'數學博士：準備好了嗎？一起破解數字謎題！',en:'語文精靈：Let’s go！今天來收集英文單字吧！',special:'勇氣夥伴：每一次練習，都是更棒的自己！'};const buddyLineElement=document.getElementById('buddyLine');if(buddyLineElement)buddyLineElement.innerHTML=lines[key];document.getElementById('modalTitle').textContent=d.title;document.getElementById('subline').textContent=d.desc;document.getElementById('practice').classList.remove('show');const box=document.getElementById('topics');box.innerHTML='';d.topics.forEach((t,i)=>{const b=document.createElement('button');b.className='topic';b.innerHTML='<span class="emoji">'+t[0]+'</span><span><strong>'+t[1]+'</strong><small>'+t[2]+'</small></span>';b.onclick=()=>key==='cn'?openLesson(i):(key==='math'&&i===2?openMathChapters():startPractice(i));if(key==='cn'){b.innerHTML='<span class="cn-code">L0'+(i+1)+'</span><span class="emoji">'+t[0]+'</span><strong>'+t[1]+'</strong><span class="cn-status">● ● ● ●<br>未修練</span>'}box.appendChild(b)});document.getElementById('modal').classList.add('show')}
+function closeModal(){document.getElementById('modal').classList.remove('show');document.body.classList.remove('cn-open','math-open');document.getElementById('topics').style.display='grid';document.getElementById('cnDetail').classList.remove('show');window.resetVillageCamera?.()}
 
 function openLesson(i){
  const lesson=data.cn.topics[i];
@@ -1010,6 +1028,11 @@ if(canvas){
  renderer.outputColorSpace=THREE.SRGBColorSpace;
  const scene=new THREE.Scene();scene.background=null;
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,18,24);camera.lookAt(0,0,0);
+ const homeCamera={position:new THREE.Vector3(0,18,24),target:new THREE.Vector3(0,0,0)};
+ let cameraTween=null;
+ window.zoomChineseVillage=()=>{cameraTween={start:performance.now(),duration:1050,fromPos:camera.position.clone(),toPos:new THREE.Vector3(-10.5,9.2,3.8),fromTarget:new THREE.Vector3(0,0,0),toTarget:new THREE.Vector3(-6,.5,-5)}};
+ window.resetVillageCamera=()=>{cameraTween={start:performance.now(),duration:850,fromPos:camera.position.clone(),toPos:homeCamera.position.clone(),fromTarget:new THREE.Vector3(-6,.5,-5),toTarget:homeCamera.target.clone()}};
+
  scene.add(new THREE.HemisphereLight(0xffffff,0x65834d,2.1));
  const sun=new THREE.DirectionalLight(0xfff3d6,3.2);sun.position.set(-8,16,10);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);scene.add(sun);
  const mat=(color,roughness=1)=>new THREE.MeshStandardMaterial({color,roughness,flatShading:true});
@@ -1206,6 +1229,12 @@ function researchLab(x,z){
  });
  function animate(t){
   requestAnimationFrame(animate);
+  if(cameraTween){
+   const p=Math.min(1,(performance.now()-cameraTween.start)/cameraTween.duration),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+   camera.position.lerpVectors(cameraTween.fromPos,cameraTween.toPos,e);
+   const target=new THREE.Vector3().lerpVectors(cameraTween.fromTarget,cameraTween.toTarget,e);camera.lookAt(target);
+   if(p>=1)cameraTween=null;
+  }
   body.position.y=1+Math.sin(t*.0018)*.07;
   islandResidents.forEach((r,i)=>{
    const wave=t*.0017+r.phase;

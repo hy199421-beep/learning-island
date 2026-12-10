@@ -1057,13 +1057,13 @@ if(canvas){
   ctx.strokeStyle='#e8c77e';ctx.lineWidth=10;ctx.strokeRect(8,8,624,164);
   ctx.fillStyle='#fff0d1';ctx.font='bold 92px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('國文書坊',320,92);
   const signTexture=new THREE.CanvasTexture(signCanvas);signTexture.colorSpace=THREE.SRGBColorSpace;
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.65,.46),new THREE.MeshStandardMaterial({map:signTexture}));
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(2.05,.72),new THREE.MeshStandardMaterial({map:signTexture}));
   sign.position.set(x,.93,z+.94);scene.add(sign);
   const parts=scene.children.splice(firstChild),group=new THREE.Group();group.position.set(x,0,z);group.scale.setScalar(.72);
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;group.add(part)});
   group.userData.isBookshop=true;
   const bookHit=new THREE.Mesh(new THREE.PlaneGeometry(1.65,.46),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
-  bookHit.position.set(0,.93,.942);bookHit.userData.clickTarget='bookshop';group.add(bookHit);group.userData.signHit=bookHit;
+  bookHit.position.set(0,.93,1.04);bookHit.userData.clickTarget='bookshop';group.add(bookHit);group.userData.signHit=bookHit;
   scene.add(group);
  }
  function kahootOperaStage(x,z){
@@ -1102,7 +1102,7 @@ if(canvas){
   ctx.fillStyle='#fff0c2';ctx.font='bold 112px Arial, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Kahoot',320,116);
   const signTexture=new THREE.CanvasTexture(signCanvas);signTexture.colorSpace=THREE.SRGBColorSpace;
   const signMat=new THREE.MeshStandardMaterial({map:signTexture,roughness:.7});
-  const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.48,.49),signMat);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.9,.66),signMat);
   sign.position.set(x,1.52,z+1.705);sign.castShadow=true;scene.add(sign);
   // 兩側小燈籠
   for(const dx of [-1.92,1.92]){
@@ -1122,7 +1122,7 @@ if(canvas){
   parts.forEach(part=>{part.position.x-=x;part.position.z-=z;stageGroup.add(part)});
   stageGroup.userData.isKahootStage=true;
   const stageHit=new THREE.Mesh(new THREE.PlaneGeometry(1.48,.49),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false,side:THREE.DoubleSide,depthTest:false}));
-  stageHit.position.set(0,1.52,1.707);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);stageGroup.userData.signHit=stageHit;
+  stageHit.position.set(0,1.52,1.82);stageHit.userData.clickTarget='theatre';stageGroup.add(stageHit);stageGroup.userData.signHit=stageHit;
   scene.add(stageGroup);
 }
 function chineseStreet(x,z){
@@ -1220,18 +1220,18 @@ function researchLab(x,z){
  // 讓戲曲舞台可直接點選，其餘場景不攔截頁面操作。
  const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();
  canvas.style.pointerEvents='auto';canvas.style.cursor='pointer';
- canvas.addEventListener('click',event=>{
+ canvas.addEventListener('pointerdown',event=>{
   const rect=canvas.getBoundingClientRect();
   pointer.x=((event.clientX-rect.left)/rect.width)*2-1;
   pointer.y=-((event.clientY-rect.top)/rect.height)*2+1;
   raycaster.setFromCamera(pointer,camera);
   const bookshop=scene.children.find(o=>o.userData&&o.userData.isBookshop);
   const theatre=scene.children.find(o=>o.userData&&o.userData.isKahootStage);
-  if(bookshop&&bookshop.userData.signHit&&raycaster.intersectObject(bookshop.userData.signHit,false).length){
+  if(bookshop&&bookshop.userData.signHit&&raycaster.intersectObject(bookshop.userData.signHit,true).length){
    if(!document.body.classList.contains('cn-zoomed')){openVillage('cn');return;}
    document.body.classList.remove('cn-zoomed');openVillage('cn',true);return;
   }
-  if(theatre&&theatre.userData.signHit&&raycaster.intersectObject(theatre.userData.signHit,false).length){
+  if(theatre&&theatre.userData.signHit&&raycaster.intersectObject(theatre.userData.signHit,true).length){
    if(!document.body.classList.contains('cn-zoomed')){openVillage('cn');return;}
    window.location.href='kahoot.html';return;
   }

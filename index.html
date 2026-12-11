@@ -993,37 +993,20 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
  }
 }
 
-/* 2026-12-11: stronger depth for central plaza buildings */
+/* 2026-12-11: restore shop appearance and center both plaza buildings */
 @media(min-width:701px){
- .island-shop{left:48.5%!important;top:41.5%!important;z-index:9!important}
- .island-shop .sale-shop-art{
-   transform:perspective(420px) rotateY(-25deg) rotateZ(-1deg) scale(.56)!important;
-   transform-origin:bottom center!important;
-   filter:drop-shadow(10px 8px 0 rgba(40,75,55,.20)) drop-shadow(0 9px 7px rgba(35,55,40,.32))!important;
- }
- .island-shop .sale-shop-art:before{
-   content:"";position:absolute;z-index:-1;right:4%;top:18%;width:20%;height:70%;
-   background:linear-gradient(90deg,#087d72,#075b55);
-   clip-path:polygon(0 0,100% 12%,100% 100%,0 88%);
-   transform:skewY(-7deg);border-radius:4px;
- }
- .fountain-entry{left:55%!important;top:41%!important;width:165px!important;height:230px!important;z-index:10!important}
- .checkin-clocktower{width:130px!important;height:178px!important;margin-bottom:22px!important;filter:drop-shadow(7px 8px 0 rgba(111,73,36,.18))!important}
+ .island-shop{left:47.5%!important;top:48%!important;z-index:9!important}
+ .island-shop .sale-shop-art{transform:scale(.78)!important;transform-origin:bottom center!important;margin-bottom:-26px!important;filter:drop-shadow(0 5px 2px #34552f55)!important}
+ .island-shop .sale-shop-art:before{content:none!important}
+ .fountain-entry{left:55%!important;top:48%!important;width:165px!important;height:230px!important;z-index:10!important}
+ .checkin-clocktower{width:125px!important;height:170px!important;margin-bottom:22px!important;filter:drop-shadow(5px 6px 0 rgba(111,73,36,.16))!important}
 }
 @media(max-width:700px){
- .island-shop{left:48%!important;top:44%!important;z-index:9!important}
- .island-shop .sale-shop-art{
-   transform:perspective(420px) rotateY(-22deg) scale(.54)!important;
-   transform-origin:bottom center!important;
-   filter:drop-shadow(8px 7px 0 rgba(40,75,55,.20)) drop-shadow(0 8px 6px rgba(35,55,40,.30))!important;
- }
- .island-shop .sale-shop-art:before{
-   content:"";position:absolute;z-index:-1;right:4%;top:18%;width:20%;height:70%;
-   background:linear-gradient(90deg,#087d72,#075b55);
-   clip-path:polygon(0 0,100% 12%,100% 100%,0 88%);transform:skewY(-7deg);
- }
- .fountain-entry{left:55%!important;top:44%!important;width:145px!important;height:205px!important;z-index:10!important}
- .checkin-clocktower{width:116px!important;height:158px!important;margin-bottom:20px!important}
+ .island-shop{left:47%!important;top:48%!important;z-index:9!important}
+ .island-shop .sale-shop-art{transform:scale(.72)!important;transform-origin:bottom center!important;margin-bottom:-24px!important;filter:drop-shadow(0 5px 2px #34552f55)!important}
+ .island-shop .sale-shop-art:before{content:none!important}
+ .fountain-entry{left:55%!important;top:48%!important;width:145px!important;height:205px!important;z-index:10!important}
+ .checkin-clocktower{width:112px!important;height:153px!important;margin-bottom:20px!important}
 }
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>

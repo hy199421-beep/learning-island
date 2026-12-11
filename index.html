@@ -938,6 +938,13 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
  .sale-shop-photo{width:100%!important;height:auto!important;object-fit:contain!important}
  .checkin-clocktower{width:90px!important;height:123px!important;object-fit:contain!important}
 }
+
+/* Final shop click target fix */
+@media(min-width:701px){
+ .island-shop{z-index:60!important;pointer-events:auto!important;cursor:pointer!important}
+ .island-shop .sale-shop-art,.island-shop .sale-shop-photo,.island-shop .shop-caption{pointer-events:none!important}
+ .sale-shop-photo{image-rendering:auto!important}
+}
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>

@@ -891,6 +891,46 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
 .island-shop .shop-caption{position:relative;z-index:7;margin-top:0;padding:4px 10px;border:2px solid #c18b4e;border-radius:18px;background:linear-gradient(#fff8dc,#f2d18a);color:#6c4528;font-weight:900;white-space:nowrap;box-shadow:0 3px 0 #9b693c}
 @media(max-width:700px){.island-shop{left:35%;top:49%;width:150px}.sale-shop-art{transform:scale(.72);transform-origin:bottom center;margin-bottom:-38px}.island-shop .shop-caption{font-size:10px;padding:3px 7px}}
 
+
+/* 首頁改為參考圖的全景式 3D 廣場配置 */
+@media(min-width:701px){
+ html,body{width:100%;height:100%;margin:0;overflow:hidden}
+ .game{height:100vh;min-height:680px;overflow:hidden}
+ .island{width:100%;max-width:none;height:100vh;min-height:680px;margin:0;padding:0;overflow:hidden;clip-path:none}
+ .island:before{inset:1% 1.2% 1.5%;border-width:13px;border-radius:48% 52% 45% 55%/35% 40% 60% 65%}
+ #world3d{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+ .header{display:none!important}
+ .welcome{position:absolute;top:3.5%;left:0;width:100%;margin:0;z-index:8;pointer-events:none}
+ .welcome h2{display:none}
+ .welcome p{margin:0;color:#426b3c;font-size:18px;font-weight:900;text-shadow:0 1px 2px #fff8}
+ .author-flight{display:none!important}
+ .villages{position:absolute;inset:0;width:100%;max-width:none;height:100%;margin:0;z-index:5;pointer-events:none}
+ .village{width:34%;height:215px;min-width:0;pointer-events:none}
+ .v-cn{top:12%;left:3%;right:auto;bottom:auto}
+ .v-math{top:12%;right:3%;left:auto;bottom:auto}
+ .v-en{bottom:1.5%;left:3%;right:auto;top:auto}
+ .v-special{bottom:1.5%;right:3%;left:auto;top:auto}
+ .village-label{pointer-events:auto;bottom:0;padding:9px 21px;font-size:clamp(18px,2vw,25px)}
+ .fountain-entry{left:55%;top:42%;width:135px;height:205px;z-index:7}
+ .checkin-clocktower{width:112px;height:154px;margin-bottom:24px}
+ .fountain-label{font-size:15px}
+ .island-shop{left:44%;top:43%;width:150px;z-index:7}
+ .sale-shop-art{transform:scale(.78);transform-origin:bottom center;margin-bottom:-28px}
+ .island-shop .shop-caption{font-size:14px;padding:4px 10px}
+ .tree-deco{z-index:2}
+ .quest-banner,.character-row,.bottom{display:none!important}
+}
+@media(max-width:700px){
+ .island{min-height:100vh;height:auto;overflow:hidden}
+ .welcome{margin-top:8px}
+ .welcome h2{display:none}
+ .welcome p{font-size:14px}
+ .author-flight{display:flex}
+ .villages{position:relative;inset:auto;width:auto;height:auto;margin:22px auto 30px}
+ .fountain-entry{position:relative;left:auto;top:auto;transform:none;margin:0 auto 12px}
+ .island-shop{position:relative;left:auto;top:auto;transform:none;margin:0 auto 12px}
+}
+
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>

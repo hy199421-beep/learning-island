@@ -931,6 +931,13 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
  .island-shop{position:relative;left:auto;top:auto;transform:none;margin:0 auto 12px}
 }
 
+
+/* 2026-12-11: final desktop image-size overrides (avoid earlier duplicate CSS rules) */
+@media(min-width:701px){
+ .sale-shop-art{width:210px!important;transform:scale(.68)!important;transform-origin:bottom center!important;margin-bottom:-34px!important}
+ .sale-shop-photo{width:100%!important;height:auto!important;object-fit:contain!important}
+ .checkin-clocktower{width:90px!important;height:123px!important;object-fit:contain!important}
+}
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>

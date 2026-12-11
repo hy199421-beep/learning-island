@@ -976,6 +976,22 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
 @media(max-width:700px){
  .island-shop{left:46%!important;top:47%!important}
 }
+
+/* 2026-12-11: move shop toward plaza center and angle facade slightly right */
+@media(min-width:701px){
+ .island-shop{left:49%!important;top:44%!important}
+ .island-shop .sale-shop-art{
+   transform:perspective(700px) rotateY(12deg) scale(.56)!important;
+   transform-origin:bottom center!important;
+ }
+}
+@media(max-width:700px){
+ .island-shop{left:48%!important;top:47%!important}
+ .island-shop .sale-shop-art{
+   transform:perspective(700px) rotateY(10deg) scale(.54)!important;
+   transform-origin:bottom center!important;
+ }
+}
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>

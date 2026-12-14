@@ -899,7 +899,10 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
  .island{width:100%;max-width:none;height:100vh;min-height:680px;margin:0;padding:0;overflow:hidden;clip-path:none}
  .island:before{inset:1% 1.2% 1.5%;border-width:13px;border-radius:48% 52% 45% 55%/35% 40% 60% 65%}
  #world3d{position:absolute;inset:0;width:100%;height:100%;z-index:0}
- .header{display:none!important}
+ /* 教師積分入口獨立浮在右上角，保留原首頁視覺 */
+  .header{display:flex!important;position:absolute;top:18px;left:24px;right:24px;width:auto;max-width:none;margin:0;justify-content:flex-end;align-items:flex-start;z-index:30;pointer-events:none}
+  .header .brand{display:none!important}
+  .header .teacher-points-link{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto;position:relative;z-index:31}
  .welcome{position:absolute;top:3.5%;left:0;width:100%;margin:0;z-index:8;pointer-events:none}
  .welcome h2{display:none}
  .welcome p{margin:0;color:#426b3c;font-size:18px;font-weight:900;text-shadow:0 1px 2px #fff8}

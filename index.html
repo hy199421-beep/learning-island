@@ -1011,6 +1011,36 @@ body.cn-zoomed .author-flight{visibility:hidden!important;opacity:0!important;po
  .fountain-entry{left:55%!important;top:48%!important;width:145px!important;height:205px!important;z-index:10!important}
  .checkin-clocktower{width:112px!important;height:153px!important;margin-bottom:20px!important}
 }
+
+/* 2026-12-16: enable desktop vertical scrolling so lower villages remain reachable */
+@media(min-width:701px){
+ html,body{
+   height:auto!important;
+   min-height:100%!important;
+   overflow-x:hidden!important;
+   overflow-y:auto!important;
+ }
+ .game{
+   height:auto!important;
+   min-height:115vh!important;
+   overflow:visible!important;
+ }
+ .island{
+   height:115vh!important;
+   min-height:900px!important;
+   overflow:visible!important;
+ }
+ .villages{
+   height:100%!important;
+   overflow:visible!important;
+ }
+ .v-en,.v-special{
+   bottom:8%!important;
+ }
+ #world3d{
+   height:100%!important;
+ }
+}
 </style></head>
 <body><main class="game"><div class="sky"></div><span class="cloud c1">☁</span><span class="cloud c2">☁</span>
 <div class="island"><canvas id="world3d" aria-hidden="true"></canvas>

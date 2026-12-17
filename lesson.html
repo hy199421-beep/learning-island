@@ -560,6 +560,7 @@ const params=new URLSearchParams(location.search);
 const key=params.get('lesson')||'ailian';
 const isAilian=key==='ailian';
 const isBird=key==='bird';
+const isWater=key==='water-source';
 const shapeMeaningFrame=document.querySelector('#shapeMeaning iframe');
 if(isAilian) shapeMeaningFrame.src='./xiangsi-character-detective.html?v=20261124';
 else if(isBird) shapeMeaningFrame.src='./bird-shape-meaning.html?v=20261124';
@@ -655,8 +656,20 @@ function showTrainingVictory(){
 }
 
 document.querySelector('.tabs button[data-tab="meaning"]').textContent='📚 解釋';
-document.getElementById('lessonTitle').textContent=isAilian?'愛蓮說':(isBird?'鳥':'生命中的碎珠');
-let sections=isAilian?{
+document.getElementById('lessonTitle').textContent=isWater?'找尋失落的水源':(isAilian?'愛蓮說':(isBird?'鳥':'生命中的碎珠'));
+let sections=isWater?{
+ text:`<h3>《找尋失落的水源》｜沉浸式閱讀練習</h3>
+ <p class="muted">作者：亞榮隆‧撒可努（排灣族原住民作家）</p>
+ <p>跟著故事線索探索水源，閱讀每一段情節並完成理解挑戰。</p>
+ <section class="note" style="margin:18px 0;padding:18px;text-align:center;background:linear-gradient(135deg,#eaf6f3,#d8e9df);border:2px solid #9abcae;border-radius:16px">
+  <h3 style="margin:0 0 8px">💧 開始閱讀闖關</h3>
+  <p style="margin:0 0 14px">可以直接在下方進行遊戲；也可以開啟全螢幕，方便操作與投影。</p>
+  <a href="./water-source-game.html" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:12px 26px;border-radius:999px;background:linear-gradient(135deg,#397d78,#24564f);color:#fff;text-decoration:none;font-weight:900;box-shadow:0 4px 0 #1d443f">🎮 全螢幕開始練習</a>
+ </section>
+ <iframe title="找尋失落的水源沉浸式閱讀遊戲" src="./water-source-game.html" loading="lazy" allow="fullscreen" style="display:block;width:100%;height:min(78vh,900px);min-height:640px;border:2px solid #c9a65e;border-radius:16px;background:#0a1020"></iframe>`,
+ zhuyin:`<p class="muted">本課目前以沉浸式閱讀遊戲作為主要練習。</p>`,
+ meaning:`<p class="muted">請先完成「課文」分頁中的閱讀闖關。</p>`
+}:isAilian?{
 text:`<h3>《愛蓮說》｜周敦頤</h3><div class="poem">水陸草木之花，可愛者甚蕃。
 晉陶淵明獨愛菊；自李唐來，世人甚愛牡丹。
 予獨愛蓮之出淤泥而不染，濯清漣而不妖，
@@ -727,6 +740,7 @@ if(isBird){
  };
 }
 for(const id of ['text','zhuyin','meaning'])document.getElementById(id).innerHTML=sections[id];
+if(isWater){document.querySelectorAll('.tabs button:not([data-tab="text"])').forEach(btn=>btn.hidden=true);document.getElementById('zhuyin').hidden=true;document.getElementById('meaning').hidden=true;document.getElementById('shapeMeaning').hidden=true;}
 
 /* 愛蓮說課文句子重組：點選詞語卡，依序放入句子格 */
 if(isAilian){

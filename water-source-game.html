@@ -167,7 +167,7 @@ body.team #menuKey{display:none!important}
 <div id="tut" class="ov hide"><h1>操作說明</h1><p>電腦：W A S D 或方向鍵移動，按住滑鼠拖曳轉視角，靠近發亮的按鈕後按 E 或直接點它。</p><p>手機：左下搖桿移動（拖越遠越快），拖曳畫面轉視角，點發亮的按鈕。</p><p>答錯會扣體力，體力歸零要重玩這一關。</p><button id="tutB" class="go">知道了</button></div>
 <div id="title" class="ov"><h1>找尋失落的水源</h1><p>作者：亞榮隆‧撒可努（排灣族原住民作家）</p><p>沉浸式閱讀遊戲・全文 10 段</p><button id="tNew" class="go">開始遊戲</button><button id="tCont" class="go hide">繼續遊戲</button><button id="tTeam" class="go">👥 搶答模式（全班投影）</button><button id="tKey" class="tbtn plain">🔑 教師密碼</button></div>
 <div id="teams" class="hide"></div><div id="tpath" class="hide"></div><div id="tchars" class="hide"></div><div id="tside" class="hide"><button id="tKey2">🔑</button><button id="tSnd">🔊</button><button id="tFs">⛶</button><button id="tSk">⏭</button><button id="tHm">🏠</button></div>
-<div id="tsetup" class="ov hide"><h1>搶答模式</h1><div class="box" style="max-width:640px;text-align:left;line-height:1.8">每一段先看課文故事，再回答問題。<br>輪到的那一位先答，老師點選答案；答錯了，其他位可以舉手搶答。<br>答完會出現課文線索。<br>分數：擷取 1・推論 2・詮釋 2・統整 3・評鑑 3。</div><div class="box"><div>人數　<span id="tN"></span></div><div>長度　<span id="tS"></span></div><div id="tNames"></div></div><button id="tGo" class="go">▶ 出發！</button><button id="tBack" class="tbtn plain">回標題</button></div>
+<div id="tsetup" class="ov hide"><h1>搶答模式</h1><div class="box" style="max-width:640px;text-align:left;line-height:1.8">每一段先看課文故事，再回答問題。<br>輪到的那一位先答，老師點選答案；答錯了，其他位可以舉手搶答。<br>答完會出現課文線索。<br>分數：擷取 1・推論 2・詮釋 2・統整 3・評鑑 3；生字語詞：字音 1・詞義 2。</div><div class="box"><div>人數　<span id="tN"></span></div><div>長度　<span id="tS"></span></div><div id="tNames"></div></div><button id="tGo" class="go">▶ 出發！</button><button id="tBack" class="tbtn plain">回標題</button></div>
 <div id="tfinal" class="ov hide"></div>
 <div id="cert" class="ov hide"><h1>🎓 通關證書</h1><p>恭喜你完成〈找尋失落的水源〉全部十段！</p><div id="certIn"><input id="certName" placeholder="輸入你的名字" maxlength="8"><button id="certMk" class="tbtn go2">產生證書</button></div><img id="certImg" class="hide" alt="通關證書"><div><button id="certDl" class="tbtn go2 hide">⬇ 下載證書</button><button id="certBk" class="tbtn plain">回標題</button></div></div>
 <div id="pw" class="ov hide"><h1>教師密碼</h1><p>輸入密碼後，可以直接選擇任何一段。</p><input id="teacherPw" type="password" placeholder="教師密碼" maxlength="20" autocomplete="off"><p id="pwMsg" style="color:var(--bad)"></p><div><button id="pwOk" class="tbtn go2">確認</button><button id="pwNo" class="tbtn plain">取消</button></div></div>
@@ -210,7 +210,8 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：作者在黑夜裡聽到了什麼？',options:['蟲鳴聲','從天上傳來的聲音','從地下傳來的聲響','大地呼吸的氣聲','國家音樂廳的演奏','父親的歌聲'],answer:[0,1,2,3],hint:'把整段課文讀完，找找每一種聲音從哪裡來。',ref:'我確信自然和土地呼吸的氣聲隨著蟲鳴的叫聲，而有律動、節奏，蟲鳴聲間接地拉高代表著大地吐出的聲音。我合眼佇立著，朝天的耳朵正聆聽由天飛來的聲音，朝地的耳朵聽著由地傳來的聲響，'},
  {type:'choice',level:'評鑑',q:'作者用「國家音樂廳」來比黑夜的聲音。這樣寫有什麼好處？',options:['讓讀者更容易想像聲音有多動人','讓讀者以為作者天天去音樂廳','讓讀者覺得黑夜裡很危險可怕','讓讀者知道音樂廳要怎麼走'],answer:0,hint:'想想：音樂廳的演奏通常給人什麼感覺？',ref:'這勝過在國家音樂廳般的一切感受。'}]},
 {id:1,name:'黑夜的凝視',env:'night',quest:'凝視黑夜',obj:'繼續往前走，慢慢張開眼睛。',prompt:'凝視黑夜',cut:'慢慢張開眼睛，看看黑夜……',open:true,
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:.05,target:()=>V(0,1.4,-9),para:'第二段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:.05,target:()=>V(0,1.4,-9),para:'第二段',vocab:[
+ {type:'choice',level:'字詞',kind:'詞義',q:'「背離」是什麼意思？',options:['背棄遠離','靠近陪伴','背著東西離開','回頭看看'],answer:0,hint:'看祖父說的話：我們一直在「背離」自然，自然卻還在等我們。',ref:'只是我們一直在背離她而已，'}],
  text:'我慢慢地張開眼睛，<br>像聽了一場完美的演奏，<br>凝視著周圍，<br>朝著視覺穿不過的黑夜，<br>她的靜，好美……<br>就如同父親所說的，<br>當你開始熟悉黑夜後，<br>你就會知道<br>怎麼去貫穿黑夜的美。<br>祖父曾說過：<br><em>「自然從未啞過，</em><br>只是我們一直在背離她而已，<br>我們不敢用真實去面對她，<br>我們脫離了與她的歸屬感，<br>讓自己獨享一切。<br>自然看在眼裡，<br><em>她不說，但她在等，</em><br>她等得很辛苦，<br>因為我們已經遺忘了<br>與她溝通的那個語言。」',
  inspect:[{at:()=>V(0,1.4,-11),tag:'黑夜',cap:'遠處的林子黑黑的，靜靜的。',snd:'hush'},
   {at:()=>V(-1.3,2,-6),tag:'父親的話',cap:'想起父親說過的話……',snd:'dad',fx:'dad'},
@@ -224,7 +225,12 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：祖父說我們對自然做了哪些事？',options:['每天都去陪伴她','一直在背離她','不敢用真實面對她','常常聽她說話','脫離了與她的歸屬感','讓自己獨享一切'],answer:[1,2,4,5],hint:'把祖父說的話從頭讀到尾，一句一句找。',ref:'自然從未啞過，只是我們一直在背離她而已，我們不敢用真實去面對她，我們脫離了與她的歸屬感，讓自己獨享一切。'},
  {type:'choice',level:'評鑑',q:'祖父把自然說成「她」，還說她「等得很辛苦」。這樣寫有什麼效果？',options:['讓自然像親人，讀者更容易有感覺','讓讀者以為自然真的是個老婆婆','讓讀者覺得自然很愛生氣、難相處','讓讀者知道祖父想搬到別的地方'],answer:0,hint:'想想：我們會為誰「等得很辛苦」而心疼？',ref:'自然看在眼裡，她不說，但她在等，她等得很辛苦，'}]},
 {id:2,name:'水源地',env:'spring',water:true,quest:'找尋水源地',obj:'沿著小徑往前走，看看水源地。',prompt:'看看水源地',cut:'離開主林道，走進小徑，去找水源地……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.8,-9),para:'第三段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.8,-9),para:'第三段',vocab:[
+ {type:'choice',level:'字詞',kind:'詞義',q:'「卡瑪」是什麼意思？',options:['排灣族語，父親','排灣族語，母親','排灣族語，祖父','排灣族語，朋友'],answer:0,hint:'想想：作者問了「卡瑪」之後，是誰回答他？',ref:'我問卡瑪：「這就是水源地，不會吧？」父親見我搖頭'},
+ {type:'choice',level:'字詞',kind:'詞義',q:'「很難置信」的「置信」是什麼意思？',options:['相信','懷疑','害怕','生氣'],answer:0,hint:'想想：作者看到水源地的水那麼少，會「很難」怎麼樣？',ref:'父親見我搖頭很難置信的樣子，'},
+ {type:'choice',level:'字詞',kind:'詞義',q:'「彌足珍貴」是什麼意思？',options:['更加值得珍惜寶貴','一點也不重要','價錢非常便宜','很容易就能得到'],answer:0,hint:'想想：父親說這麼一點點的水，對口乾的人怎麼樣？',ref:'她是很彌足珍貴的，'},
+ {type:'choice',level:'字詞',kind:'字音',q:'「彌足珍貴」的注音是哪一個？',options:['ㄇㄧˊ ㄗㄨˊ ㄓㄣ ㄍㄨㄟˋ','ㄇㄧˇ ㄗㄨˊ ㄓㄣ ㄍㄨㄟˋ','ㄇㄧˊ ㄗㄨˋ ㄓㄣ ㄍㄨㄟˋ','ㄇㄧˊ ㄗㄨˊ ㄓㄣˊ ㄍㄨㄟˋ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'她是很彌足珍貴的，'},
+ {type:'choice',level:'字詞',kind:'字音',q:'「芋葉」的注音是哪一個？',options:['ㄩˋ ㄧㄝˋ','ㄩˊ ㄧㄝˋ','ㄩˋ ㄧㄝˊ','ㄩˇ ㄧㄝˋ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'就如你口乾後芋葉上的那個水滴一樣，'}],
  text:'不一會兒，<br>我們便離開了主林道，<br>斜切進父親採黃藤心的小徑。<br>來到水源地後，<br>我竟然呆住地想笑，<br>又說不出話來。<br>我問卡瑪：<br>「這就是水源地，不會吧？」<br>父親見我搖頭<br>很難置信的樣子，<br>說道：<br>「兒子，別小看這麼一點點的水量，<br><em>她是很彌足珍貴的，</em><br>就如你口乾後<br>芋葉上的那個水滴一樣，<br>在這麼大的獵場裡，<br>也就只有這裡有水源，<br>在附近耕作或打獵的人<br>都來這裡用水，<br><em>這裡是獵場裡唯一的水源地。</em>',
  inspect:[{at:()=>V(0,.7,-9.2),tag:'水源地',cap:'水從石縫裡，一滴一滴流出來。',snd:'trickle',fx:'spring'},
   {at:()=>V(1.1,.9,-6.5),tag:'芋葉',cap:'芋葉上，有一顆小小的水滴。',snd:'drip',fx:'leaf'},
@@ -250,7 +256,9 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：課文說了這個水源地的哪些事？',options:['獵場裡只有這裡有水源','這裡有一座大水庫','水量只有一點點','父親把水源地賣給別人','附近耕作或打獵的人都來這裡用水','水量很大，足夠整個部落用'],answer:[0,2,4],hint:'把父親說的話從頭讀到尾，一句一句找。',ref:'別小看這麼一點點的水量，她是很彌足珍貴的，就如你口乾後芋葉上的那個水滴一樣，在這麼大的獵場裡，也就只有這裡有水源，在附近耕作或打獵的人都來這裡用水，這裡是獵場裡唯一的水源地。'},
  {type:'choice',level:'評鑑',q:'父親說「別小看這麼一點點的水量」。你覺得這句話有什麼用處？',options:['提醒我們水少也很珍貴，不能小看','要大家把水源地的水全部帶走','要大家以後都不要再來水源地','告訴大家水源地快要乾掉了'],answer:0,hint:'想想：父親為什麼要作者別小看它？',ref:'別小看這麼一點點的水量，她是很彌足珍貴的，'}]},
 {id:3,name:'乾涸的水源',env:'night',quest:'乾涸的水源',obj:'走近水源地，看看這裡有什麼不一樣。',prompt:'看看水源地',cut:'水源地的下方，有一段很久以前的故事……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.05,target:()=>V(0,.8,-9),para:'第四段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.05,target:()=>V(0,.8,-9),para:'第四段',vocab:[
+ {type:'choice',level:'字詞',kind:'字音',q:'「遷移」的注音是哪一個？',options:['ㄑㄧㄢ ㄧˊ','ㄑㄧㄢˊ ㄧˊ','ㄑㄧㄢ ㄧˋ','ㄑㄩㄢ ㄧˊ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'但部落遷走之後，'},
+ {type:'choice',level:'字詞',kind:'字音',q:'「挖掘」的注音是哪一個？',options:['ㄨㄚ ㄐㄩㄝˊ','ㄨㄚˊ ㄐㄩㄝˊ','ㄨㄚ ㄐㄩㄝˋ','ㄨㄚ ㄐㄩㄝˇ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'在原來的水源地挖掘，'}],
  text:'水源地的下方<br>原來有個大部落，<br>那時的水量很大，<br>足夠供給整個部落的人飲用。<br>但部落遷走之後，<br><em>水也停了，</em><br>這幾年有些人<br>在原來的水源地挖掘，<br>想再找一個水源頭出來，<br>但就是挖不到。<br>我曾經聽說<br>有一個很老的老獵人來到這裡，<br>他是原來那個舊部落的人，<br>因為他想念自己的老家，<br>就回來想回憶過去的情景。<br>當他走到水源地時，<br>看見水源地不再有水源流出，<br>就對著水源說：<br>『我們的離開讓你難過，<br>不告而別是我們的錯，<br>我們並未帶走你，<br>那是因為你屬於這裡。<br>我知道你難過、孤單，<br>不再讓人記起，<br>我是你的朋友，<br>沒有遺忘你，<br>我還是來看你，<br><em>我知道你在聽我說話……』</em>',
  inspect:[{at:()=>V(-1.4,.9,-5),tag:'石頭圈',cap:'地上留著一圈一圈的石頭。',snd:'hush',fx:'village'},
   {at:()=>V(.9,.3,-6),tag:'挖過的洞',cap:'地上有好多挖過的洞。',snd:'dig',fx:'dig'},
@@ -270,7 +278,12 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：課文說了水源地的哪些事？',options:['水源地的水被老獵人帶走了','以前水量很大，夠整個部落飲用','水源地下方蓋了一座新學校','部落遷走後，水也停了','有人在這裡挖掘，卻挖不到水源','水源地旁邊一直住著很多人'],answer:[1,3,4],hint:'把前三頁的課文一句一句讀完，再找。',ref:'水源地的下方原來有個大部落，那時的水量很大，足夠供給整個部落的人飲用。但部落遷走之後，水也停了，這幾年有些人在原來的水源地挖掘，想再找一個水源頭出來，但就是挖不到。'},
  {type:'choice',level:'評鑑',q:'老獵人對水源說話，像對朋友一樣。你覺得這樣寫有什麼效果？',options:['讓讀者感覺水源有生命，也有感情','讓讀者以為水源真的會說話回答他','讓讀者覺得老獵人自言自語很奇怪','讓讀者知道老獵人怕黑所以說話壯膽'],answer:0,hint:'想想：我們會對沒有感情的東西說「我是你的朋友」嗎？',ref:'我是你的朋友，沒有遺忘你，我還是來看你，我知道你在聽我說話……'}]},
 {id:4,name:'竹管與石板',env:'spring',water:true,quest:'竹管與石板',obj:'走近水源地，看看老獵人留下了什麼。',prompt:'看看竹管',cut:'老獵人的故事，還沒有說完……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-9),para:'第五段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-9),para:'第五段',vocab:[
+ {type:'choice',level:'字詞',kind:'詞義',q:'「打盹」的「盹」是什麼意思？',options:['時間很短的睡眠','睡了很久很久','醒來以後打哈欠','夜裡做的夢'],answer:0,hint:'想想：老獵人打了一個盹，是睡了一整晚，還是睡一下下？',ref:'之後，老獵人打了一個盹，'},
+ {type:'choice',level:'字詞',kind:'字音',q:'「打盹」的注音是哪一個？',options:['ㄉㄚˇ ㄉㄨㄣˇ','ㄉㄚˊ ㄉㄨㄣˇ','ㄉㄚˇ ㄉㄨㄣˋ','ㄉㄚˇ ㄉㄨㄣ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'之後，老獵人打了一個盹，'},
+ {type:'choice',level:'字詞',kind:'詞義',q:'「狩獵」是什麼意思？',options:['打獵','捕魚','採果子','種田'],answer:0,hint:'想想：老獵人、獵場、獵寮，都和什麼有關？',ref:'那是因為這麼一點點的水就已足夠讓在這裡工作、狩獵的人飲用了。'},
+ {type:'choice',level:'字詞',kind:'字音',q:'「狩獵」的注音是哪一個？',options:['ㄕㄡˋ ㄌㄧㄝˋ','ㄕㄡˇ ㄌㄧㄝˋ','ㄕㄡˋ ㄌㄧㄝˊ','ㄕㄡˋ ㄌㄧㄝˇ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'那是因為這麼一點點的水就已足夠讓在這裡工作、狩獵的人飲用了。'},
+ {type:'choice',level:'字詞',kind:'字音',q:'「蕨類」的注音是哪一個？',options:['ㄐㄩㄝˊ ㄌㄟˋ','ㄐㄩㄝˇ ㄌㄟˋ','ㄐㄩㄝˊ ㄌㄟˊ','ㄐㄧㄝˊ ㄌㄟˋ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'翻開長滿蕨類的土表，'}],
  text:'之後，老獵人打了一個盹，<br>聽見有人跟他說，<br>翻開長滿蕨類的土表，<br>在原有水口<br><em>插進一枝竹管就會有水。</em><br>果真，當老獵人正要起身離開時，<br>就聽見竹管裡<br>有如蜜蜂發出嗡嗡的聲音，<br>過不久水就從竹管中流出。<br>老獵人為了讓附近的人<br>知道這裡有水流出，<br>就在水滴落的地方<br>放了一塊石板，<br>石板下挖空，<br>讓水的滴落聲能起共鳴，<br>讓人來到這裡取水。」<br>父親用手指著，<br>要我看看水打在石板中的凹陷，<br>說道：<br>「那是一個真實的故事，<br>是一個存在的證明，<br>水源為什麼不大？<br>這裡的老獵人說：<br>『那是因為這麼一點點的水<br>就已足夠讓在這裡工作、<br>狩獵的人飲用了。』<br>這是自然定理，也是老獵人的約定。<br><em>兒子，夠用就好了。」</em>',
  inspect:[{at:()=>V(-.5,.75,-9),tag:'竹管',cap:'一枝竹管，插在石縫裡。',snd:'buzz',fx:'bamboo'},
   {at:()=>V(.5,.15,-8.8),tag:'石板',cap:'水滴在石板上，發出清脆的聲音。',snd:'echo',fx:'slab'},
@@ -289,7 +302,8 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：關於老獵人，課文說了哪些事？',options:['他把水源地的水全部帶回家','他打了一個盹，聽見有人跟他說話','他在水源地旁邊蓋了一間大房子','他在水口插進了一枝竹管','他叫大家不要再來取水','他放了一塊石板，讓人知道這裡有水'],answer:[1,3,5],hint:'把前三頁的課文一句一句讀完，再找。',ref:'之後，老獵人打了一個盹，聽見有人跟他說，翻開長滿蕨類的土表，在原有水口插進一枝竹管就會有水。果真，當老獵人正要起身離開時，就聽見竹管裡有如蜜蜂發出嗡嗡的聲音，過不久水就從竹管中流出。老獵人為了讓附近的人知道這裡有水流出，就在水滴落的地方放了一塊石板，'},
  {type:'choice',level:'評鑑',q:'你覺得父親為什麼要講老獵人的故事給作者聽？',options:['要讓作者明白，水少也夠用，要知足','要讓作者以後把水賣給別人','要讓作者不要再相信老人的話','要讓作者害怕，以後不敢再來'],answer:0,hint:'想想：父親最後對兒子說了哪一句話？',ref:'那是一個真實的故事，是一個存在的證明，水源為什麼不大？這裡的老獵人說：『那是因為這麼一點點的水就已足夠讓在這裡工作、狩獵的人飲用了。』'}]},
 {id:5,name:'竹管水道',env:'spring',water:true,quest:'竹管水道',obj:'走近水源地，看看老獵人做的竹管水道。',prompt:'看看水道',cut:'嘗一口老獵人引來的水……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-9),para:'第六段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-9),para:'第六段',vocab:[
+ {type:'choice',level:'字詞',kind:'詞義',q:'「上哇」是什麼意思？',options:['排灣族語，好吃','排灣族語，很冷','排灣族語，謝謝','排灣族語，再見'],answer:0,hint:'作者喝了水，說「水是甜的」，接著說「上哇！不賴呀」，是在稱讚什麼？',ref:'水是甜的，「嗯，上哇！不賴呀，卡瑪！」'}],
  text:'我張著口<br>接著由竹管流出的水，<br><em>水是甜的，</em><br>「嗯，上哇！<br>不賴呀，卡瑪！」<br>我看著獵人引水的傑作，<br>插出的竹管<br>用丫字型的樹幹撐著之後，<br>延伸出來的是<br>一個人身長切半的桂竹，<br>最後水細細地落在<br>水道的終點，<br>底下用山下帶來的<br>寶特瓶接水。<br>我看著周圍<br>躺落滿滿水的寶特瓶，<br><em>體會出老獵人對水</em><br><em>那般地珍惜，</em><br>和對自然土地<br>那份情感的真實。',
  inspect:[{at:()=>V(-.4,.75,-8.3),tag:'竹管水道',cap:'一條切半的竹子，讓水細細地流下來。',snd:'trickle',fx:'channel'},
   {at:()=>V(.45,.3,-7.1),tag:'寶特瓶',cap:'瓶子裡，裝滿了水。',snd:'drip',fx:'bottle'},
@@ -308,7 +322,8 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：老獵人的引水裝置有哪些東西？',options:['大水桶','丫字型的樹幹','抽水機','切半的桂竹','鐵水管','寶特瓶'],answer:[1,3,5],hint:'把第二頁到第三頁的課文一句一句讀完，再找。',ref:'插出的竹管用丫字型的樹幹撐著之後，延伸出來的是一個人身長切半的桂竹，最後水細細地落在水道的終點，底下用山下帶來的寶特瓶接水。'},
  {type:'choice',level:'評鑑',q:'作者說老獵人對水很珍惜。你覺得哪一個理由最能說明這一點？',options:['老獵人用寶特瓶把水一瓶瓶接好','老獵人讓水一直流到地上不管','老獵人把寶特瓶丟在水邊不管','老獵人只把水拿來洗衣服玩'],answer:0,hint:'想想：珍惜水的人，會怎麼對待水？',ref:'底下用山下帶來的寶特瓶接水。我看著周圍躺落滿滿水的寶特瓶，體會出老獵人對水那般地珍惜，'}]},
 {id:6,name:'春天的水',env:'day',water:true,quest:'春天的水',obj:'走近水道，聞一聞春天的水。',prompt:'聞一聞',cut:'春天來了，水也變得不一樣……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-8.5),para:'第七段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-8.5),para:'第七段',vocab:[
+ {type:'choice',level:'字詞',kind:'字音',q:'「灌溉」的注音是哪一個？',options:['ㄍㄨㄢˋ ㄍㄞˋ','ㄍㄨㄢˊ ㄍㄞˋ','ㄍㄨㄢˋ ㄍㄞˇ','ㄍㄨㄢˋ ㄍㄞ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'需要水的灌溉和滋潤，'}],
  text:'<em>「春天的水是甜的，是香的。」</em><br>父親問我：「聞到了嗎？」<br>「春天樹要發芽開花，<br>樹的樹根會呼吸、<br>眼睛會打開。<br>樹根呼吸後會變粗，<br>土地因而鬆動，<br>當樹根和土地戀愛後，<br>需要水的灌溉和滋潤，<br>這時候樹芽會開花，<br>由土地流出的水<br><em>是最香、最甜的。」</em>',
  inspect:[{at:()=>V(-1.4,1.8,-6),tag:'開花的樹',cap:'春天到了，花一朵一朵開了。',snd:'sky',fx:'bloom'},
   {at:()=>V(1.2,.25,-6.5),tag:'樹根',cap:'地底下，樹根好像在呼吸。',snd:'earth',fx:'root'},
@@ -325,7 +340,8 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：課文說春天的時候，樹會發生哪些事？',options:['樹葉會全部掉光','樹根會呼吸','樹會停止長大','土地會變得鬆動','樹根會越來越細','樹芽會開花'],answer:[1,3,5],hint:'把第二頁到第三頁的課文一句一句讀完，再找。',ref:'春天樹要發芽開花，樹的樹根會呼吸、眼睛會打開。樹根呼吸後會變粗，土地因而鬆動，當樹根和土地戀愛後，需要水的灌溉和滋潤，這時候樹芽會開花，'},
  {type:'choice',level:'評鑑',q:'父親用「戀愛」「眼睛會打開」來說樹根和土地。你覺得這樣說有什麼效果？',options:['讓大自然像人一樣有感情，更容易想像','讓讀者以為樹真的有眼睛會看人','讓讀者覺得春天的樹很可怕','讓讀者學會怎麼做科學實驗'],answer:0,hint:'想想：我們平常會用「戀愛」來說誰和誰？',ref:'樹的樹根會呼吸、眼睛會打開。樹根呼吸後會變粗，土地因而鬆動，當樹根和土地戀愛後，'}]},
 {id:7,name:'賣水的想法',env:'day',water:true,quest:'賣水的想法',obj:'走近水道，聽聽父親怎麼說。',prompt:'聽父親說',cut:'兒子突然有了一個好主意……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-8.5),para:'第八段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-8.5),para:'第八段',vocab:[
+ {type:'choice',level:'字詞',kind:'字音',q:'「黃藤」的注音是哪一個？',options:['ㄏㄨㄤˊ ㄊㄥˊ','ㄏㄨㄤˇ ㄊㄥˊ','ㄏㄨㄤˊ ㄊㄥˋ','ㄏㄨㄤ ㄊㄥˊ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'也不用那麼辛苦地採黃藤心去賣，'}],
  text:'我對父親說：<br>「卡瑪，這裡的水<br>比賣的水還要好喝，<br>我看你以後<br>也不用那麼辛苦地<br>採黃藤心去賣，<br>你就賣這裡的水好了。」<br>父親笑了一下，<br>對我說：<br>「來到這裡<br>飲用到水的人，<br>才能喝到最甜、<br>最有味道的水。<br><em>唯有付出</em><br><em>才能知道享用、</em><br><em>受益的感覺。</em><br>兒子，如果照你說的賣水，<br>那只能叫滿足，<br>永遠得不到被自然、<br>大地擁抱的那個親情。」',
  inspect:[{at:()=>V(1,.7,-6.5),tag:'黃藤心',cap:'籃子裡，裝著黃藤心。',snd:'hush',fx:'rattan'},
   {at:()=>V(-1.2,1.7,-6),tag:'卡瑪',cap:'父親笑了一下……',snd:'dad',fx:'dad'},
@@ -342,7 +358,8 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：課文中，父親說了哪些話？',options:['賣水比採黃藤心更好賺錢','來到這裡飲用到水的人，才能喝到最甜的水','這裡的水比賣的水難喝','唯有付出才能知道享用、受益的感覺','水源地應該蓋一間商店','照你說的賣水，只能叫滿足'],answer:[1,3,5],hint:'把父親說的話從頭讀到尾，一句一句找。',ref:'來到這裡飲用到水的人，才能喝到最甜、最有味道的水。唯有付出才能知道享用、受益的感覺。兒子，如果照你說的賣水，那只能叫滿足，'},
  {type:'choice',level:'評鑑',q:'父親不同意作者賣水的想法。你覺得哪一個說法最合理？',options:['合理，因為親自付出才能感受自然的擁抱','不合理，因為賺錢比感受自然更重要','不合理，因為買水比走路喝水更方便','合理，因為賣水一定可以賺到很多錢'],answer:0,hint:'想想：父親說，賣水只能得到什麼，卻得不到什麼？',ref:'兒子，如果照你說的賣水，那只能叫滿足，永遠得不到被自然、大地擁抱的那個親情。」'}]},
 {id:8,name:'彎腰喝水',env:'day',water:true,quest:'彎腰喝水',obj:'走近水道，彎下腰喝一口水。',prompt:'喝一口水',cut:'彎下腰，用手掌接一口水……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-8.5),para:'第九段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.1,target:()=>V(0,.6,-8.5),para:'第九段',vocab:[
+ {type:'choice',level:'字詞',kind:'字音',q:'「傾瀉」的注音是哪一個？（課文裡有「瀉」字）',options:['ㄑㄧㄥ ㄒㄧㄝˋ','ㄑㄧㄥˊ ㄒㄧㄝˋ','ㄑㄧㄥ ㄒㄧㄝˊ','ㄑㄧㄥˇ ㄒㄧㄝˋ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'待水瀉滿後，'}],
  text:'我知道父親的意思，<br>水是屬於這裡的，<br><em>那是大地給的</em><br><em>禮物和恩典，</em><br><em>只給予來到這裡的人。</em><br>我彎著腰，弓著身，<br>將手掌合併伸直，<br>接著由切半竹管<br>流下細水，<br>待水瀉滿後，<br>甘甜地喝了幾口，<br>又將水潑在臉上，<br>好涼、好涼，<br>被水輕吻的<br>感覺真好。',
  inspect:[{at:()=>V(-.4,.75,-8.3),tag:'水道',cap:'細細的水，從竹子裡流下來。',snd:'trickle',fx:'channel'},
   {at:()=>V(.2,.9,-7.2),tag:'手掌',cap:'彎下腰，把手掌合起來接水。',snd:'drip',fx:'hands'},
@@ -356,7 +373,8 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'multi',level:'統整',q:'選出全部：作者喝水時，做了哪些事？',options:['把水帶回家賣掉','彎著腰，弓著身','用杯子裝水','把手掌合併伸直接水','爬上樹摘果子','又將水潑在臉上'],answer:[1,3,5],hint:'把第二頁到第三頁的課文一句一句讀完，再找。',ref:'我彎著腰，弓著身，將手掌合併伸直，接著由切半竹管流下細水，待水瀉滿後，甘甜地喝了幾口，又將水潑在臉上，'},
  {type:'choice',level:'評鑑',q:'作者說水是「大地給的禮物和恩典」。你覺得這樣說好不好？',options:['很好，因為說成禮物，讓人更懂得珍惜','不好，因為水不是東西，不能說成禮物','不好，因為水可以用錢買，不是禮物','很好，因為這樣寫比較容易賣水'],answer:0,hint:'想想：我們收到禮物時，會怎麼對待它？',ref:'我知道父親的意思，水是屬於這裡的，那是大地給的禮物和恩典，只給予來到這裡的人。'}]},
 {id:9,name:'獵寮旁的水瓶',env:'day',quest:'獵寮旁的水瓶',obj:'走近獵寮，看看老獵人擺的水瓶。',prompt:'看看獵寮',cut:'回到主林道，經過老獵人的獵寮……',
- area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.05,target:()=>V(1,1,-8.5),para:'第十段',
+ area:{x0:-1.4,x1:1.4,z0:-3,z1:6},near:9,stand:{x:0,z:-1},pitch:-.05,target:()=>V(1,1,-8.5),para:'第十段',vocab:[
+ {type:'choice',level:'字詞',kind:'字音',q:'「工寮」的注音是哪一個？（課文裡有「獵寮」）',options:['ㄍㄨㄥ ㄌㄧㄠˊ','ㄍㄨㄥˊ ㄌㄧㄠˊ','ㄍㄨㄥ ㄌㄧㄠˇ','ㄍㄨㄥ ㄌㄧㄠˋ'],answer:0,hint:'仔細看每個字的聲調和符號。',ref:'又經過老獵人的獵寮，'}],
  text:'離開了父親<br>採黃藤心的路，<br>回到主林道，<br>又經過老獵人的獵寮，<br>看見老獵人<br>用寶特瓶裝著<br>由水源地帶回來的水，<br>珍惜地整齊<br>擺在獵寮旁，<br>我能體會老獵人<br><em>那種對自然恩典的感受，</em><br><em>那種回應自然的真實和歸屬。</em>',
  inspect:[{at:()=>V(1.9,1.3,-9.2),tag:'獵寮',cap:'路旁有一間小小的獵寮。',snd:'hush',fx:'hut'},
   {at:()=>V(-.1,.95,-7.2),tag:'寶特瓶',cap:'一排瓶子，整整齊齊。',snd:'drip',fx:'bottle'},
@@ -376,7 +394,7 @@ const ST=[{id:0,name:'黑夜森林',env:'night',quest:'黑夜森林',obj:'走向
  {type:'choice',level:'詮釋',q:'作者說「那種回應自然的真實和歸屬」。這是什麼意思？',options:['用真心回應大自然，覺得屬於這裡','老獵人想離開森林，搬到城市去','老獵人覺得大自然很危險，想遠離','老獵人要把森林的東西全部帶走'],answer:0,hint:'想想：老獵人一直守護水源，他和這片森林是什麼關係？',ref:'我能體會老獵人那種對自然恩典的感受，那種回應自然的真實和歸屬。'},
  {type:'multi',level:'統整',q:'選出全部：作者回家的路上，看到、經過了什麼？',options:['作者在獵寮裡住了一晚','作者回到了主林道','作者買了一瓶水回家','作者經過了老獵人的獵寮','作者在路上遇到大雨','作者看到瓶子整齊擺在獵寮旁'],answer:[1,3,5],hint:'把第一頁到第二頁的課文一句一句讀完，再找。',ref:'離開了父親採黃藤心的路，回到主林道，又經過老獵人的獵寮，看見老獵人用寶特瓶裝著由水源地帶回來的水，珍惜地整齊擺在獵寮旁，'},
  {type:'choice',level:'評鑑',q:'作者用老獵人的獵寮來結尾。你覺得這樣安排好不好？',options:['好，呼應前面老獵人珍惜水，結尾更有力量','不好，因為跟前面的內容完全沒關係','不好，因為結尾應該介紹更多人物','好，因為獵寮比水源地更重要'],answer:0,hint:'想想：結尾和前面老獵人的故事有什麼關係？',ref:'我能體會老獵人那種對自然恩典的感受，那種回應自然的真實和歸屬。'}]}];
-{let n=0,ci=0;const cp=[2,0,3,1],LV=['擷取訊息','推論','詮釋','統整','評鑑'];ST.forEach((s,i)=>{s.act=1;s.qn=i+1;(s.steps||[]).sort((a,b)=>LV.indexOf(a.level)-LV.indexOf(b.level)).forEach(q=>{q.no=++n;if(q.type==='choice'){const t=cp[ci++%4],a=q.options.splice(q.answer,1)[0];q.options.splice(t,0,a);q.answer=t;q.pos=t}})})}
+{let n=0,ci=0,cv=0;const cp=[2,0,3,1],LV=['擷取訊息','推論','詮釋','統整','評鑑'];ST.forEach((s,i)=>{s.act=1;s.qn=i+1;(s.vocab||[]).forEach(q=>{const t=cp[cv++%4],a=q.options.splice(q.answer,1)[0];q.options.splice(t,0,a);q.answer=t;q.pos=t});(s.steps||[]).sort((a,b)=>LV.indexOf(a.level)-LV.indexOf(b.level)).forEach(q=>{q.no=++n;if(q.type==='choice'){const t=cp[ci++%4],a=q.options.splice(q.answer,1)[0];q.options.splice(t,0,a);q.answer=t;q.pos=t}})})}
 const G={mode:'title',station:0,hp:100,feathers:[],mistakes:0,totalMistakes:0,ko:0,cleared:new Set(),unlocked:false};
 const certs=()=>{try{return JSON.parse(localStorage.getItem(CERT_KEY)||'[]')}catch(e){return[]}};
 G.unlocked=certs().length>0;
@@ -486,19 +504,19 @@ let pg=0,segs=[];
 function page(){const s=ST[G.station],n=Math.ceil(segs.length/4);if(TM.on)tBg(pg);$('#dlgP').textContent=s.para+'・'+(pg+1)+'/'+n;$('#dlgT').innerHTML=segs.slice(pg*4,pg*4+4).map(x=>'<div>'+x+'</div>').join('');$('#dlgB').textContent=pg>=n-1?(TM.on?'開始答題 ▶':(s.dialogBtn||'接受挑戰')):'下一頁'}
 function showText(){const s=ST[G.station];G.mode='text';tags.forEach(b=>b.remove());tags=[];segs=s.text.split('<br>');pg=0;page();show('#dlg')}
 $('#dlgB').onclick=()=>{if((pg+1)*4<segs.length){pg++;page();return}show('#dlg',false);if(TM.on)return tQuiz();G.mode='quiz';qi=0;runStep()};
-function runStep(){const s=ST[G.station],q=(TM.on?TM.queue:s.steps)[qi];if(!q)return TM.on?tEnd():finish();
- qw=0;show('#qR',false);$('#qLv').textContent='第 '+q.no+' 題・'+q.level;$('#qQ').textContent=q.q+(q.sentence?'\n'+q.sentence:'')+(q.type==='multi'?'\n（共 '+q.options.length+' 個選項，要選出 '+q.answer.length+' 個）':'');$('#qH').textContent='';
+function runStep(){const s=ST[G.station],q=(TM.on?TM.queue:(s.vocab||[]).concat(s.steps))[qi];if(!q)return TM.on?tEnd():finish();
+ qw=0;show('#qR',false);$('#qLv').textContent=q.level==='字詞'?'生字語詞・'+q.kind:'第 '+q.no+' 題・'+q.level;$('#qQ').textContent=q.q+(q.sentence?'\n'+q.sentence:'')+(q.type==='multi'?'\n（共 '+q.options.length+' 個選項，要選出 '+q.answer.length+' 個）':'');$('#qH').textContent='';
  const box=$('#qO');box.innerHTML='';(q.type==='tf'?['○ 正確','✕ 錯誤']:q.type==='fill'?q.tiles:q.options.map((t,i)=>'ABCDEF'[i]+'. '+t)).forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=q.type==='multi'?()=>{b.classList.toggle('sel');box.lastChild.textContent='確認答案（已選 '+box.querySelectorAll('.sel').length+' 個）'}:()=>pick(q,i,b);box.append(b)});if(q.type==='multi'){const c=document.createElement('button');c.className='go';c.textContent='確認答案（已選 0 個）';c.onclick=()=>pickMulti(q,c);box.append(c)}show('#qz');if(TM.on)tMeta(q)}
 function pick(q,i,b){judge(q,q.type==='tf'?(i===0)===q.answer:q.type==='fill'?q.tiles[i]===q.answer:i===q.answer,b)}
 function pickMulti(q,c){const bs=[...$('#qO').children].slice(0,-1),sel=bs.map((b,i)=>b.classList.contains('sel')?i:-1).filter(i=>i>=0);judge(q,sel.length===q.answer.length&&sel.every((v,i)=>v===q.answer[i]),c)}
 function judge(q,ok,b){if(TM.on)return tjudge(q,ok,b);
- if(ok){b.classList.add('ok');$('#qO').querySelectorAll('.sel').forEach(x=>x.classList.add('ok'));[...$('#qO').children].forEach(x=>x.disabled=true);if(!qw)G.feathers[G.station]=(G.feathers[G.station]||0)+1;toast(qw?'答對了！':'答對了！水滴 +1');SND.correct();updateHUD();qi++;setTimeout(()=>{show('#qz',false);runStep()},1000);return}
+ if(ok){b.classList.add('ok');$('#qO').querySelectorAll('.sel').forEach(x=>x.classList.add('ok'));[...$('#qO').children].forEach(x=>x.disabled=true);if(!qw&&q.level!=='字詞')G.feathers[G.station]=(G.feathers[G.station]||0)+1;toast(qw||q.level==='字詞'?'答對了！':'答對了！水滴 +1');SND.correct();updateHUD();qi++;setTimeout(()=>{show('#qz',false);runStep()},1000);return}
  SND.wrong();qw=1;G.hp=Math.max(0,G.hp-20);G.mistakes++;G.totalMistakes++;b.classList.add('no');if(q.type!=='multi')b.disabled=true;else setTimeout(()=>b.classList.remove('no'),500);$('#qH').textContent='提示：'+q.hint;$('#qR').innerHTML='<b>對照課文：</b><br>'+(q.ref||ST[G.station].text.replace(/<[^>]+>/g,''));show('#qR');updateHUD();
  if(G.hp<=0){G.ko++;toast('體力歸零，這一關重新挑戰');setTimeout(()=>{G.hp=100;G.mistakes=0;G.feathers[G.station]=0;qi=0;updateHUD();runStep()},1500)}}
 function finish(){const st=G.station;G.cleared.add(st);save();renderSide();show('#qz',false);G.mode='done';
  SND.clear();$('#doneT').textContent='水滴 '+G.feathers[st]+'／'+ST[st].steps.length+'，失誤 '+G.mistakes+' 次。';$('#done h1').textContent='第 '+(st+1)+' 段完成';show('#doneN',!ST[st+1]);show('#next',!!ST[st+1]);if(ST[st+1])show('#done');else{G.fin=true;save();showCert()}}
 $('#again').onclick=()=>{G.hp=100;G.feathers[G.station]=0;enterStation(G.station)};
-const TC=['#e2553a','#4d9de0','#3fae7a','#e8b928','#c062c9','#ef8a3c'],PTS={'擷取訊息':1,'推論':2,'詮釋':2,'統整':3,'評鑑':3},LVL=['擷取訊息','推論','詮釋','統整','評鑑'],TI=['🌙','👀','💧','🏚','🎋','🧴','🌸','🧺','🤲','🛖'],TCH={0:['me'],1:['me','grand'],2:['me','dad'],3:['dad','hunter'],4:['hunter','dad'],5:['me','dad'],6:['me','dad'],7:['me','dad'],8:['me','dad'],9:['me','hunter']},TSZ={s:['短版','每段 3 題（擷取、詮釋、評鑑）'],m:['一節課','每段 5 題（五個層次各 1 題）'],l:['全部','每段 6 題全上']};
+const TC=['#e2553a','#4d9de0','#3fae7a','#e8b928','#c062c9','#ef8a3c'],PTS={'擷取訊息':1,'推論':2,'詮釋':2,'統整':3,'評鑑':3},LVL=['擷取訊息','推論','詮釋','統整','評鑑'],TI=['🌙','👀','💧','🏚','🎋','🧴','🌸','🧺','🤲','🛖'],TCH={0:['me'],1:['me','grand'],2:['me','dad'],3:['dad','hunter'],4:['hunter','dad'],5:['me','dad'],6:['me','dad'],7:['me','dad'],8:['me','dad'],9:['me','hunter']},TSZ={s:['短版','每段 3 題（擷取、詮釋、評鑑）＋生字語詞'],m:['一節課','每段 5 題（五個層次各 1 題）＋生字語詞'],l:['全部','每段 6 題全上＋生字語詞']};
 try{Object.assign(TM.cfg,JSON.parse(localStorage.getItem('reading3d-team')||'{}'))}catch(e){}
 TM.cfg.names=(TM.cfg.names||[]).map(n=>/^第\d組$/.test(n)?n.replace('組','位'):n);
 function tSetup(){$('#tN').innerHTML=[2,3,4,5,6].map(n=>`<button class='opt ${n===TM.cfg.n?'on':''}' data-n='${n}'>${n} 位</button>`).join('');$('#tS').innerHTML=Object.entries(TSZ).map(([k,v])=>`<button class='opt ${k===TM.cfg.size?'on':''}' data-s='${k}'>${v[0]}<small>${v[1]}</small></button>`).join('');$('#tNames').innerHTML=Array.from({length:TM.cfg.n},(_,i)=>`<input data-i='${i}' maxlength='8' value='${TM.cfg.names[i]||'第'+(i+1)+'位'}' style='border-left:12px solid ${TC[i]}'>`).join('')}
@@ -523,9 +541,11 @@ const TBG=['night','night','rock','ruins',['dig','dig','basin','basin','basin','
 function tBg(p){const m=TBG[G.station]||'night',k=Array.isArray(m)?m[Math.min(p,m.length-1)]:m;setBgi(k)}
 function tStage(i){const s=ST[i],c=$('#cut');TM.stage=i;G.station=i;$('#cutN').textContent='第 '+(i+1)+' 段';$('#cutT').textContent=s.name;$('#cutS').textContent=s.cut||'';c.style.transition='none';c.style.opacity=1;show('#cut');['#dlg','#qz','#tfinal'].forEach(x=>show(x,false));document.body.classList.remove('qopen');SND.hush();tPath();renderTeams();
  setTimeout(()=>{G.mode='team';ambStart();waterAmb(!!s.water);tChars(i);c.style.transition='opacity .9s';c.style.opacity=0;setTimeout(()=>show('#cut',false),950);segs=s.text.split('<br>');pg=0;page();show('#dlg')},2400)}
-function pickT(s){const L={s:['擷取訊息','詮釋','評鑑'],m:LVL,l:null}[TM.cfg.size],st=s.steps;if(!L)return st.slice();const out=[];L.forEach(l=>{const q=st.find(x=>x.level===l&&!out.includes(x));if(q)out.push(q)});return out.sort((a,b)=>a.no-b.no)}
+const pq=q=>q.level==='字詞'?(q.kind==='詞義'?2:1):PTS[q.level];
+function pickT(s){const vq=s.vocab||[];return vq.concat(pickT0(s))}
+function pickT0(s){const L={s:['擷取訊息','詮釋','評鑑'],m:LVL,l:null}[TM.cfg.size],st=s.steps;if(!L)return st.slice();const out=[];L.forEach(l=>{const q=st.find(x=>x.level===l&&!out.includes(x));if(q)out.push(q)});return out.sort((a,b)=>a.no-b.no)}
 function tQuiz(){TM.queue=pickT(ST[TM.stage]);qi=0;G.mode='team';runStep()}
-function tMeta(q){TM.q=q;TM.tried=new Set();TM.steal=null;const t=TM.teams[TM.turn];document.body.classList.add('qopen');renderTeams();$('#qLv').innerHTML=`<span class='chip kd'>${q.level}・${PTS[q.level]} 分</span><span class='chip'>📝 學習單第 ${q.no} 題</span><span class='chip'>第 ${qi+1}/${TM.queue.length} 題</span><span class='chip' style='background:${t.c};color:#fff'>輪到：${t.name}</span>`;$('#qH').innerHTML=`請 <b style='color:${t.c}'>${t.name}</b> 回答。`;$('#tb').innerHTML=''}
+function tMeta(q){TM.q=q;TM.tried=new Set();TM.steal=null;const t=TM.teams[TM.turn];document.body.classList.add('qopen');renderTeams();$('#qLv').innerHTML=`<span class='chip kd'>${q.level}・${pq(q)} 分</span><span class='chip'>${q.level==='字詞'?'📖 生字語詞・'+q.kind:'📝 學習單第 '+q.no+' 題'}</span><span class='chip'>第 ${qi+1}/${TM.queue.length} 題</span><span class='chip' style='background:${t.c};color:#fff'>輪到：${t.name}</span>`;$('#qH').innerHTML=`請 <b style='color:${t.c}'>${t.name}</b> 回答。`;$('#tb').innerHTML=''}
 function tEnd(){show('#qz',false);document.body.classList.remove('qopen');if(TM.stage+1<ST.length)tStage(TM.stage+1);else tFinal()}
 const tOpts=()=>{const c=[...$('#qO').children];return TM.q&&TM.q.type==='multi'?c.slice(0,-1):c},okIdx=q=>q.type==='tf'?[q.answer?0:1]:q.type==='fill'?[q.tiles.indexOf(q.answer)]:q.type==='multi'?q.answer:[q.answer];
 function tRef(q){$('#qR').innerHTML='<b>對照課文：</b><br>'+(q.ref||'');show('#qR',!!q.ref)}
@@ -533,7 +553,7 @@ function tPts(i,n){TM.teams[i].pts+=n;renderTeams();$('#tm'+i).classList.add('bu
 function tNext(){$('#tb').innerHTML=`<button class='tbtn go2' id='tNx'>${qi+1>=TM.queue.length?'這一段完成 ▶':'下一題 ▶'}</button>`;$('#tNx').onclick=()=>{SND.click();TM.turn=(TM.turn+1)%TM.teams.length;qi++;runStep()}}
 function tReveal(q){[...$('#qO').children].forEach(x=>x.disabled=true);const os=tOpts();okIdx(q).forEach(i=>{os[i].classList.remove('no');os[i].classList.add('ok')});$('#qH').innerHTML='正確答案已標示，這題沒有人拿分。';tRef(q);tNext()}
 function tjudge(q,ok,b){const ti=TM.steal!=null?TM.steal:TM.turn,t=TM.teams[ti],os=tOpts();
- if(ok){[...$('#qO').children].forEach(x=>x.disabled=true);okIdx(q).forEach(i=>os[i].classList.add('ok'));b.classList.add('ok');SND.correct();tPts(ti,PTS[q.level]);tAct('jump');window.confetti&&confetti({particleCount:90,spread:80,origin:{y:.5}});$('#qH').innerHTML=`✅ <b style='color:${t.c}'>${t.name}</b> 答對了！+${PTS[q.level]} 分`+(TM.steal!=null?'（搶答成功）':'');tRef(q);tNext();return}
+ if(ok){[...$('#qO').children].forEach(x=>x.disabled=true);okIdx(q).forEach(i=>os[i].classList.add('ok'));b.classList.add('ok');SND.correct();tPts(ti,pq(q));tAct('jump');window.confetti&&confetti({particleCount:90,spread:80,origin:{y:.5}});$('#qH').innerHTML=`✅ <b style='color:${t.c}'>${t.name}</b> 答對了！+${pq(q)} 分`+(TM.steal!=null?'（搶答成功）':'');tRef(q);tNext();return}
  SND.wrong();TM.tried.add(ti);tAct('shk');
  if(q.type==='multi'){os.forEach(x=>x.classList.remove('sel'));b.classList.add('no');setTimeout(()=>b.classList.remove('no'),500)}else{b.classList.add('no');b.disabled=true}
  tRef(q);
